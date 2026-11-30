@@ -634,47 +634,98 @@
         </div>
       </div>
 
-      <!-- KPI SECTION TITLE -->
-      <div class="section-title">
-        <span>KARTU METRIK UTAMA (4 KPI CARDS)</span>
+      <!-- KPI SECTION HEADER WITH OPERATIONAL STATUS PILLS -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+        <div class="section-title" style="margin: 0;">
+          <i data-lucide="activity" style="width: 18px; height: 18px; color: #0d8a7c; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
+          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN (8 FITUR REAL-TIME)</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <i data-lucide="clock" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
+            <span style="color: #64748b; font-weight: 600;">Uptime:</span>
+            <strong style="color: #042f2e;">04j : 25m : 12d</strong>
+          </div>
+          <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+            <i data-lucide="bell" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
+            <span style="color: #64748b; font-weight: 600;">Anomali Hari Ini:</span>
+            <strong style="color: #059669;">0 Insiden (Aman)</strong>
+          </div>
+        </div>
       </div>
 
-      <!-- 4 KPI CARDS -->
+      <!-- 8 VIBRATION PARAMETER KPI CARDS -->
       <div class="kpi-grid">
-        <!-- CARD 1 -->
+        <!-- CARD 1: RMS GETARAN Z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RMS GETARAN</span>
+            <i data-lucide="activity" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RMS GETARAN (Z)</span>
           </div>
-          <div class="kpi-value" id="kpiRmsVal">0.0262 g</div>
-          <div class="kpi-footer" id="kpiRmsFooter">Status: Sangat Baik</div>
+          <div class="kpi-value" id="kpiRmsVal">-- g</div>
+          <div class="kpi-footer" id="kpiRmsFooter">Standar ISO 10816-3 (Radial)</div>
         </div>
 
-        <!-- CARD 2 -->
+        <!-- CARD 2: PEAK-TO-PEAK Z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK</span>
+            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (Z)</span>
           </div>
-          <div class="kpi-value" id="kpiP2pVal">0.1911 g</div>
-          <div class="kpi-footer" id="kpiP2pFooter">Beban Kejut: Rendah</div>
+          <div class="kpi-value" id="kpiP2pVal">-- g</div>
+          <div class="kpi-footer" id="kpiP2pFooter">Beban Kejut Radial</div>
         </div>
 
-        <!-- CARD 3 -->
+        <!-- CARD 3: PEAK-TO-PEAK X -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="clock" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>UPTIME KONVEYOR</span>
+            <i data-lucide="move-horizontal" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (X)</span>
           </div>
-          <div class="kpi-value">04j : 25m : 12d</div>
-          <div class="kpi-footer">Target Monitoring: 8 Jam</div>
+          <div class="kpi-value" id="kpiP2pXVal">-- g</div>
+          <div class="kpi-footer" id="kpiP2pXFooter">Getaran Aksial (Sumbu X)</div>
         </div>
 
-        <!-- CARD 4 -->
+        <!-- CARD 4: PEAK-TO-PEAK Y -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bell" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>ANOMALI HARI INI</span>
+            <i data-lucide="move-vertical" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (Y)</span>
           </div>
-          <div class="kpi-value">0 Insiden</div>
-          <div class="kpi-footer">Semua Aman</div>
+          <div class="kpi-value" id="kpiP2pYVal">-- g</div>
+          <div class="kpi-footer" id="kpiP2pYFooter">Getaran Tangensial (Sumbu Y)</div>
+        </div>
+
+        <!-- CARD 5: WILLISON AMPLITUDE Z -->
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WILLISON AMP (Z)</span>
+          </div>
+          <div class="kpi-value" id="kpiWampVal">--</div>
+          <div class="kpi-footer" id="kpiWampFooter">Kerapatan Pulsa (&ge; 0.10g)</div>
+        </div>
+
+        <!-- CARD 6: KURTOSIS Z -->
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i data-lucide="trending-up" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>KURTOSIS (Z)</span>
+          </div>
+          <div class="kpi-value" id="kpiKurtosisVal">--</div>
+          <div class="kpi-footer" id="kpiKurtosisFooter">Ketajaman Lonjakan Puncak</div>
+        </div>
+
+        <!-- CARD 7: SKEWNESS Z -->
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i data-lucide="git-commit" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>SKEWNESS (Z)</span>
+          </div>
+          <div class="kpi-value" id="kpiSkewnessVal">--</div>
+          <div class="kpi-footer" id="kpiSkewnessFooter">Asimetri Distribusi Kontak</div>
+        </div>
+
+        <!-- CARD 8: RESULTAN TOTAL GETARAN -->
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i data-lucide="compass" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RESULTAN TOTAL</span>
+          </div>
+          <div class="kpi-value" id="kpiResultanVal">-- g</div>
+          <div class="kpi-footer" id="kpiResultanFooter">Magnitudo Tri-Axial (XYZ)</div>
         </div>
       </div>
 
@@ -951,14 +1002,37 @@
             liveBadgeTxt.innerText = 'KLASIFIKASI AKTIF: ' + latestTelemetryState.condition;
           }
 
-          // Update KPI Cards
+          // Update KPI Cards (8 Fitur Parameter Sinyal Getaran)
           const kpiRms = document.getElementById('kpiRmsVal');
           const kpiRmsFoot = document.getElementById('kpiRmsFooter');
           const kpiP2p = document.getElementById('kpiP2pVal');
           const kpiP2pFoot = document.getElementById('kpiP2pFooter');
+          const kpiP2pX = document.getElementById('kpiP2pXVal');
+          const kpiP2pY = document.getElementById('kpiP2pYVal');
+          const kpiWamp = document.getElementById('kpiWampVal');
+          const kpiKurt = document.getElementById('kpiKurtosisVal');
+          const kpiSkew = document.getElementById('kpiSkewnessVal');
+          const kpiRes = document.getElementById('kpiResultanVal');
 
           if (kpiRms) kpiRms.innerText = latestTelemetryState.rmsZ.toFixed(4) + ' g';
           if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' g';
+
+          const p2pX = parseFloat(data.p2p_x) || 0.0;
+          const p2pY = parseFloat(data.p2p_y) || 0.0;
+          const wampZ = parseFloat(data.wamp_z) || 0.0;
+          const kurtZ = parseFloat(data.kurtosis_z) || 0.0;
+          const skewZ = parseFloat(data.skewness_z) || 0.0;
+          const rawX = parseFloat(data.raw_x) || 0.0;
+          const rawY = parseFloat(data.raw_y) || 0.0;
+          const rawZ = parseFloat(data.raw_z) || latestTelemetryState.rmsZ || 0.0;
+          const mag = Math.sqrt(rawX * rawX + rawY * rawY + rawZ * rawZ);
+
+          if (kpiP2pX) kpiP2pX.innerText = p2pX.toFixed(4) + ' g';
+          if (kpiP2pY) kpiP2pY.innerText = p2pY.toFixed(4) + ' g';
+          if (kpiWamp) kpiWamp.innerText = wampZ.toFixed(4);
+          if (kpiKurt) kpiKurt.innerText = kurtZ.toFixed(2);
+          if (kpiSkew) kpiSkew.innerText = (skewZ >= 0 ? '+' : '') + skewZ.toFixed(2);
+          if (kpiRes) kpiRes.innerText = mag.toFixed(4) + ' g';
 
           // Update sampling rate dan buffer window secara dinamis dari sensor ESP32
           const sRate = document.getElementById('sensorSamplingRate');
@@ -1096,16 +1170,28 @@
           if (lastUp) lastUp.innerText = 'Sensor Terputus (Standby)';
           if (presc) presc.innerText = 'Perangkat keras ESP32 dan sensor ADXL345 belum terhubung. Silakan pasang kabel dan nyalakan ESP32 untuk memulai klasifikasi getaran.';
 
-          // Reset KPI cards ke status Standby
+          // Reset KPI cards ke status Standby (8 Fitur Parameter Sinyal Getaran)
           const kpiRms = document.getElementById('kpiRmsVal');
           const kpiRmsFoot = document.getElementById('kpiRmsFooter');
           const kpiP2p = document.getElementById('kpiP2pVal');
           const kpiP2pFoot = document.getElementById('kpiP2pFooter');
+          const kpiP2pX = document.getElementById('kpiP2pXVal');
+          const kpiP2pY = document.getElementById('kpiP2pYVal');
+          const kpiWamp = document.getElementById('kpiWampVal');
+          const kpiKurt = document.getElementById('kpiKurtosisVal');
+          const kpiSkew = document.getElementById('kpiSkewnessVal');
+          const kpiRes = document.getElementById('kpiResultanVal');
 
           if (kpiRms) kpiRms.innerText = '-- g';
           if (kpiRmsFoot) kpiRmsFoot.innerText = 'Status: Sensor Standby';
           if (kpiP2p) kpiP2p.innerText = '-- g';
           if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: --';
+          if (kpiP2pX) kpiP2pX.innerText = '-- g';
+          if (kpiP2pY) kpiP2pY.innerText = '-- g';
+          if (kpiWamp) kpiWamp.innerText = '--';
+          if (kpiKurt) kpiKurt.innerText = '--';
+          if (kpiSkew) kpiSkew.innerText = '--';
+          if (kpiRes) kpiRes.innerText = '-- g';
 
           // Reset bar probabilitas
           updateProbBars(0, 0, 0);
