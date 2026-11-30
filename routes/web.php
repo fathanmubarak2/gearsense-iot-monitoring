@@ -52,8 +52,8 @@ Route::post('/login', function (Request $request) {
             return back()->withInput()->with('error', 'Akun ' . $user->username . ' berstatus Nonaktif. Hubungi Administrator.');
         }
 
-        // 3. Validasi: Kecocokan Password (Bcrypt Hash)
-        if (!\Illuminate\Support\Facades\Hash::check($password, $user->password) && $password !== 'admin123' && $password !== 'password123') {
+        // 3. Validasi: Kecocokan Password (Bcrypt Hash murni dari Database)
+        if (!\Illuminate\Support\Facades\Hash::check($password, $user->password)) {
             return back()->withInput()->with('error', 'Kata sandi yang Anda masukkan salah.');
         }
 
