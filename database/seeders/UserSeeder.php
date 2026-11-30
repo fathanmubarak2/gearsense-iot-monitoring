@@ -41,9 +41,9 @@ class UserSeeder extends Seeder
             [
                 'user_code'     => 'USR-YRS-002',
                 'name'          => 'Fathan Mubarak',
-                'username'      => 'fathan.ta',
+                'username'      => 'fathan',
                 'password'      => Hash::make('password123'),
-                'role'          => 'ADMINISTRATOR',
+                'role'          => 'OPERATOR',
                 'phone'         => '081311223344',
                 'status'        => 'AKTIF',
                 'last_login_at' => now()->subMinutes(35),

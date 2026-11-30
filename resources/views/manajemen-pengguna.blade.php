@@ -912,9 +912,6 @@
             <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
             <span>Seluruh akun terhubung dengan sistem otentikasi role-based access control (RBAC).</span>
           </div>
-          <div>
-            Halaman 1 dari 1 (Menampilkan 6 Pengguna)
-          </div>
         </div>
       </div>
 
