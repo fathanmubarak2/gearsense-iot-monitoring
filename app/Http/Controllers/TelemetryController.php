@@ -128,6 +128,7 @@ class TelemetryController extends Controller
             'fis_score'         => (float)($telemetry->fis_score ?? 0),
             'confidence_score'  => (float)($telemetry->confidence_score ?? 0),
             'sampling_rate_hz'  => 50,
+            'anomalies_today'   => VibrationTelemetry::whereDate('recorded_at', Carbon::today())->whereIn('condition', ['SCORING', 'DAMAGED'])->count(),
             'status'            => 'ONLINE',
             'is_online'         => true,
             'cached_at'         => $nowTimestamp,
@@ -161,12 +162,15 @@ class TelemetryController extends Controller
             $cached['diff_seconds'] = round($diffSeconds, 2);
             $cached['is_online']    = $isOnline;
             $cached['status']       = $isOnline ? 'ONLINE' : 'OFFLINE';
+            $cached['anomalies_today'] = VibrationTelemetry::whereDate('recorded_at', Carbon::today())->whereIn('condition', ['SCORING', 'DAMAGED'])->count();
             if (!$isOnline) {
                 $cached['condition'] = 'OFFLINE';
             }
 
             return response()->json($cached);
         }
+
+        $anomaliesToday = VibrationTelemetry::whereDate('recorded_at', Carbon::today())->whereIn('condition', ['SCORING', 'DAMAGED'])->count();
 
         // Fallback jika cache kosong: Baca dari database
         $latestRow = VibrationTelemetry::orderBy('id', 'desc')->first();
@@ -202,6 +206,7 @@ class TelemetryController extends Controller
                 'fis_score'         => $isOnline ? (float)$latestRow->fis_score : 0.0,
                 'confidence_score'  => $isOnline ? (float)$latestRow->confidence_score : 0.0,
                 'sampling_rate_hz'  => 50,
+                'anomalies_today'   => $anomaliesToday,
                 'status'            => $isOnline ? 'ONLINE' : 'OFFLINE',
                 'is_online'         => $isOnline,
                 'diff_seconds'      => $diffSeconds,
@@ -209,15 +214,16 @@ class TelemetryController extends Controller
         }
 
         return response()->json([
-            'status'       => 'OFFLINE',
-            'is_online'    => false,
-            'node_code'    => 'ESP32-GEARSENSE-01',
-            'ip_address'   => $nodeIp,
-            'condition'    => 'STANDBY',
-            'raw_z'        => 0.0,
-            'raw_x'        => 0.0,
-            'raw_y'        => 0.0,
-            'diff_seconds' => 999,
+            'status'          => 'OFFLINE',
+            'is_online'       => false,
+            'node_code'       => 'ESP32-GEARSENSE-01',
+            'ip_address'      => $nodeIp,
+            'condition'       => 'STANDBY',
+            'raw_z'           => 0.0,
+            'raw_x'           => 0.0,
+            'raw_y'           => 0.0,
+            'diff_seconds'    => 999,
+            'anomalies_today' => $anomaliesToday,
         ]);
     }
 

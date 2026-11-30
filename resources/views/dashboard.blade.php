@@ -644,12 +644,14 @@
           <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="clock" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
             <span style="color: #64748b; font-weight: 600;">Uptime:</span>
-            <strong style="color: #042f2e;">04j : 25m : 12d</strong>
+            <strong id="kpiUptimeVal" style="color: #64748b;">00j : 00m : 00d (Standby)</strong>
           </div>
           <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="bell" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
             <span style="color: #64748b; font-weight: 600;">Anomali Hari Ini:</span>
-            <strong style="color: #059669;">0 Insiden (Aman)</strong>
+            <strong id="kpiAnomaliVal" style="color: {{ ($anomaliesToday ?? 0) > 0 ? '#dc2626' : '#059669' }};">
+              {{ $anomaliesToday ?? 0 }} Insiden {{ ($anomaliesToday ?? 0) > 0 ? '(Perlu Cek)' : '(Semua Aman)' }}
+            </strong>
           </div>
         </div>
       </div>
@@ -958,6 +960,28 @@
 
     let previousCondition = '';
 
+    // UPTIME KONVEYOR STOPWATCH ENGINE
+    let conveyorUptimeSeconds = 0;
+
+    function formatConveyorUptime(totalSecs) {
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      return ('0' + h).slice(-2) + 'j : ' + ('0' + m).slice(-2) + 'm : ' + ('0' + s).slice(-2) + 'd';
+    }
+
+    // Ticker stopwatch berjalan setiap 1 detik saat node ESP32 online
+    setInterval(function() {
+      if (latestTelemetryState.isOnline) {
+        conveyorUptimeSeconds++;
+        const el = document.getElementById('kpiUptimeVal');
+        if (el) {
+          el.innerText = formatConveyorUptime(conveyorUptimeSeconds) + ' (Beroperasi)';
+          el.style.color = '#042f2e';
+        }
+      }
+    }, 1000);
+
     /**
      * FUNGSI: fetchLiveTelemetryDashboard()
      * TUJUAN: Mengambil data telemetri getaran riil dari ESP32 & ADXL345 via API /api/telemetry/latest (RAM Cache <1ms)
@@ -1033,6 +1057,26 @@
           if (kpiKurt) kpiKurt.innerText = kurtZ.toFixed(2);
           if (kpiSkew) kpiSkew.innerText = (skewZ >= 0 ? '+' : '') + skewZ.toFixed(2);
           if (kpiRes) kpiRes.innerText = mag.toFixed(4) + ' g';
+
+          // Update Anomali Hari Ini & Status Uptime secara dinamis
+          const anomEl = document.getElementById('kpiAnomaliVal');
+          if (anomEl && typeof data.anomalies_today !== 'undefined') {
+            const anomCount = parseInt(data.anomalies_today) || 0;
+            if (anomCount > 0) {
+              anomEl.innerText = anomCount + ' Insiden (Perlu Cek)';
+              anomEl.style.color = '#dc2626';
+            } else {
+              anomEl.innerText = '0 Insiden (Semua Aman)';
+              anomEl.style.color = '#059669';
+            }
+          }
+
+          const upEl = document.getElementById('kpiUptimeVal');
+          if (upEl && conveyorUptimeSeconds === 0) {
+            conveyorUptimeSeconds = 1;
+            upEl.innerText = formatConveyorUptime(conveyorUptimeSeconds) + ' (Beroperasi)';
+            upEl.style.color = '#042f2e';
+          }
 
           // Update sampling rate dan buffer window secara dinamis dari sensor ESP32
           const sRate = document.getElementById('sensorSamplingRate');
@@ -1192,6 +1236,21 @@
           if (kpiKurt) kpiKurt.innerText = '--';
           if (kpiSkew) kpiSkew.innerText = '--';
           if (kpiRes) kpiRes.innerText = '-- g';
+
+          // Reset Uptime & Anomali ke status Standby
+          const upEl = document.getElementById('kpiUptimeVal');
+          if (upEl) {
+            upEl.innerText = '00j : 00m : 00d (Standby)';
+            upEl.style.color = '#64748b';
+          }
+          conveyorUptimeSeconds = 0;
+
+          const anomEl = document.getElementById('kpiAnomaliVal');
+          if (anomEl && typeof data !== 'undefined' && typeof data.anomalies_today !== 'undefined') {
+            const anomCount = parseInt(data.anomalies_today) || 0;
+            anomEl.innerText = anomCount + ' Insiden ' + (anomCount > 0 ? '(Perlu Cek)' : '(Semua Aman)');
+            anomEl.style.color = anomCount > 0 ? '#dc2626' : '#059669';
+          }
 
           // Reset bar probabilitas
           updateProbBars(0, 0, 0);

@@ -93,7 +93,10 @@ Route::post('/login', function (Request $request) {
 
 // Halaman Dashboard Monitoring Utama
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $anomaliesToday = \App\Models\VibrationTelemetry::whereDate('recorded_at', \Carbon\Carbon::today())
+        ->whereIn('condition', ['SCORING', 'DAMAGED'])
+        ->count();
+    return view('dashboard', compact('anomaliesToday'));
 })->name('dashboard');
 
 // Halaman Live Monitoring Getaran Real-Time
