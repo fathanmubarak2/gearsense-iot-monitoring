@@ -691,7 +691,7 @@
           </div>
           <div class="hero-details-row">
             <span class="label">• Total Rekaman Data Tersimpan :</span>
-            <span class="value" id="totalRecordsText"><strong>{{ number_format($totalCount) }} Data Telemetri</strong> (Node ESP32 Aktif)</span>
+            <span class="value" id="totalRecordsText"><strong id="totalRecordsCountVal">{{ number_format($totalCount) }} Data Telemetri</strong> (<span id="nodeStatusSubText" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }}; font-weight: 600;">Node ESP32 {{ !empty($isOnline) ? 'Aktif' : 'Offline' }}</span>)</span>
           </div>
         </div>
       </div>
@@ -730,13 +730,13 @@
           <div class="kpi-footer" style="color: #d97706;" id="summaryAnomalyFoot">{{ number_format($scoringCount) }} Terkikis, {{ number_format($damagedCount) }} Rusak (Damaged)</div>
         </div>
 
-        <!-- CARD 4: RUNNING TIME -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
-          <div class="kpi-header" style="color: #065f46;">
+        <!-- CARD 4: STATUS PERANGKAT (REAL-TIME ONLINE/OFFLINE) -->
+        <div class="kpi-card" id="summaryDeviceCard" style="background: {{ !empty($isOnline) ? '#f0fdfa' : '#fef2f2' }}; box-shadow: 0 0 0 1px {{ !empty($isOnline) ? '#059669' : '#ef4444' }} inset, 0 8px 20px -2px {{ !empty($isOnline) ? 'rgba(5, 150, 105, 0.20)' : 'rgba(239, 68, 68, 0.20)' }}, 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+          <div class="kpi-header" id="summaryDeviceHeader" style="color: {{ !empty($isOnline) ? '#065f46' : '#991b1b' }};">
             <span>⏱️ STATUS PERANGKAT</span>
           </div>
-          <div class="kpi-value" style="color: #065f46;" id="summaryUptime">ONLINE</div>
-          <div class="kpi-footer" style="color: #059669;">Node ESP32 Aktif &amp; Terhubung</div>
+          <div class="kpi-value" style="color: {{ !empty($isOnline) ? '#065f46' : '#991b1b' }};" id="summaryUptime">{{ !empty($isOnline) ? 'ONLINE' : 'OFFLINE' }}</div>
+          <div class="kpi-footer" id="summaryDeviceFooter" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }};">{{ !empty($isOnline) ? 'Node ESP32 Aktif & Terhubung' : 'Node ESP32 Standby / Terputus' }}</div>
         </div>
       </div>
 
@@ -1852,6 +1852,53 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
 
+        // 1. Selalu perbarui status perangkat (ONLINE / OFFLINE) secara Real-Time
+        if (data && typeof data.is_online !== 'undefined') {
+          const summaryUptime = document.getElementById('summaryUptime');
+          const summaryDeviceCard = document.getElementById('summaryDeviceCard');
+          const summaryDeviceHeader = document.getElementById('summaryDeviceHeader');
+          const summaryDeviceFooter = document.getElementById('summaryDeviceFooter');
+          const nodeStatusSubText = document.getElementById('nodeStatusSubText');
+
+          if (data.is_online) {
+            if (summaryUptime) {
+              summaryUptime.innerText = 'ONLINE';
+              summaryUptime.style.color = '#065f46';
+            }
+            if (summaryDeviceCard) {
+              summaryDeviceCard.style.background = '#f0fdfa';
+              summaryDeviceCard.style.boxShadow = '0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05)';
+            }
+            if (summaryDeviceHeader) summaryDeviceHeader.style.color = '#065f46';
+            if (summaryDeviceFooter) {
+              summaryDeviceFooter.innerText = 'Node ESP32 Aktif & Terhubung';
+              summaryDeviceFooter.style.color = '#059669';
+            }
+            if (nodeStatusSubText) {
+              nodeStatusSubText.innerText = 'Node ESP32 Aktif';
+              nodeStatusSubText.style.color = '#059669';
+            }
+          } else {
+            if (summaryUptime) {
+              summaryUptime.innerText = 'OFFLINE';
+              summaryUptime.style.color = '#991b1b';
+            }
+            if (summaryDeviceCard) {
+              summaryDeviceCard.style.background = '#fef2f2';
+              summaryDeviceCard.style.boxShadow = '0 0 0 1px #ef4444 inset, 0 8px 20px -2px rgba(239, 68, 68, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05)';
+            }
+            if (summaryDeviceHeader) summaryDeviceHeader.style.color = '#991b1b';
+            if (summaryDeviceFooter) {
+              summaryDeviceFooter.innerText = 'Node ESP32 Standby / Terputus';
+              summaryDeviceFooter.style.color = '#dc2626';
+            }
+            if (nodeStatusSubText) {
+              nodeStatusSubText.innerText = 'Node ESP32 Offline';
+              nodeStatusSubText.style.color = '#dc2626';
+            }
+          }
+        }
+
         if (data.success && data.has_new && Array.isArray(data.new_records) && data.new_records.length > 0) {
           // Tambahkan baris baru ke tabel
           data.new_records.forEach(item => {
@@ -1879,9 +1926,9 @@
           }
 
           // Perbarui teks total rekaman
-          const totalRecordsText = document.getElementById('totalRecordsText');
-          if (totalRecordsText) {
-            totalRecordsText.innerHTML = `<strong>${data.total_count.toLocaleString('id-ID')} Data Telemetri</strong> (Node ESP32 Aktif)`;
+          const totalRecordsCountVal = document.getElementById('totalRecordsCountVal');
+          if (totalRecordsCountVal && data.total_count) {
+            totalRecordsCountVal.innerText = `${data.total_count.toLocaleString('id-ID')} Data Telemetri`;
           }
 
           // Perbarui KPI Summary Cards

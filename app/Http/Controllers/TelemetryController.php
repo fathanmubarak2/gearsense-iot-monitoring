@@ -294,10 +294,24 @@ class TelemetryController extends Controller
             $peakRmsVal = 0; $peakRmsTime = '-'; $avgRms24h = 0;
         }
 
+        // Cek status koneksi hardware node ESP32 secara akurat
+        $cached = Cache::get('latest_gearsense_telemetry');
+        $isOnline = false;
+        if ($cached && isset($cached['cached_at'])) {
+            $diffSeconds = microtime(true) - (float)$cached['cached_at'];
+            $isOnline = ($diffSeconds <= 2.5);
+        } else {
+            $latestRow = VibrationTelemetry::orderBy('id', 'desc')->first();
+            if ($latestRow && $latestRow->recorded_at) {
+                $diffSeconds = Carbon::now()->diffInSeconds($latestRow->recorded_at);
+                $isOnline = ($diffSeconds <= 3);
+            }
+        }
+
         return view('riwayat-pengukuran', compact(
             'telemetries', 'totalCount', 'normalCount', 'scoringCount', 'damagedCount',
             'chart24hLabels', 'chart24hRms', 'chartRtLabels', 'chartRtRms',
-            'peakRmsVal', 'peakRmsTime', 'avgRms24h'
+            'peakRmsVal', 'peakRmsTime', 'avgRms24h', 'isOnline'
         ));
     }
 
@@ -353,8 +367,24 @@ class TelemetryController extends Controller
             $damagedCount = VibrationTelemetry::where('condition', 'DAMAGED')->count();
             $latestId = VibrationTelemetry::max('id') ?? $lastId;
 
+            // Cek status koneksi hardware node ESP32 secara akurat
+            $cached = Cache::get('latest_gearsense_telemetry');
+            $isOnline = false;
+            if ($cached && isset($cached['cached_at'])) {
+                $diffSeconds = microtime(true) - (float)$cached['cached_at'];
+                $isOnline = ($diffSeconds <= 2.5);
+            } else {
+                $latestRow = VibrationTelemetry::orderBy('id', 'desc')->first();
+                if ($latestRow && $latestRow->recorded_at) {
+                    $diffSeconds = Carbon::now()->diffInSeconds($latestRow->recorded_at);
+                    $isOnline = ($diffSeconds <= 3);
+                }
+            }
+
             return response()->json([
                 'success'       => true,
+                'is_online'     => $isOnline,
+                'status'        => $isOnline ? 'ONLINE' : 'OFFLINE',
                 'has_new'       => count($formattedRows) > 0,
                 'latest_id'     => $latestId,
                 'total_count'   => $totalCount,
