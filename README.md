@@ -181,17 +181,3 @@ Buka browser pada: `http://localhost:8000` (atau IP laptop Anda pada jaringan lo
   "sampling_rate_hz": 200
 }
 ```
-
----
-
-## 🎓 Atribusi Akademik & Pengembang
-
-Projek ini dikembangkan sebagai bagian dari penelitian tugas akhir / skripsi:
-* **Institusi:** Program Studi Informatika / Teknik Informatika, Fakultas Teknologi Informasi, Universitas YARSI.
-* **Fokus Penelitian:** Sistem Monitoring Getaran Roda Gigi dan Klasifikasi Kerusakan Transmisi Konveyor Berbasis IoT (*Condition-Based Monitoring & Predictive Maintenance*).
-
----
-
-## 📄 Lisensi
-
-Projek ini dilisensikan di bawah lisensi [MIT License](LICENSE).
