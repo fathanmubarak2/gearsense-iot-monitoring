@@ -250,16 +250,23 @@ class DeviceController extends Controller
         DB::transaction(function () use ($node, $validated, $oldCode) {
             $newCode = $validated['node_code'];
 
-            $node->update([
+            $updateData = [
                 'node_code'        => $newCode,
                 'node_name'        => trim($validated['node_name']),
                 'sensor_model'     => trim($validated['sensor_model'] ?? '') ?: $node->sensor_model,
                 'i2c_address'      => trim($validated['i2c_address'] ?? '') ?: $node->i2c_address,
-                'ip_address'       => trim($validated['ip_address'] ?? '') ?: null,
-                'mac_address'      => trim($validated['mac_address'] ?? '') ?: null,
                 'firmware_version' => trim($validated['firmware_version'] ?? '') ?: $node->firmware_version,
                 'motor_speed_rpm'  => isset($validated['motor_speed_rpm']) ? (int) $validated['motor_speed_rpm'] : $node->motor_speed_rpm,
-            ]);
+            ];
+
+            if (array_key_exists('ip_address', $validated)) {
+                $updateData['ip_address'] = trim($validated['ip_address'] ?? '') ?: null;
+            }
+            if (array_key_exists('mac_address', $validated)) {
+                $updateData['mac_address'] = trim($validated['mac_address'] ?? '') ?: null;
+            }
+
+            $node->update($updateData);
 
             if ($oldCode !== $newCode) {
                 VibrationTelemetry::where('node_code', $oldCode)->update(['node_code' => $newCode]);

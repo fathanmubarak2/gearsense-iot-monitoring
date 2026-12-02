@@ -686,7 +686,7 @@
                 </th>
                 <th style="padding: 12px 14px; font-weight: 700;">Node ESP32 &amp; Unit Mesin</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Sensor &amp; Bus I2C</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Alamat IP &amp; MAC</th>
+                <th style="padding: 12px 14px; font-weight: 700;">Alamat IP (Otomatis)</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status Koneksi</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Data Telemetri &amp; Terakhir Aktif</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
@@ -735,8 +735,7 @@
                   </td>
 
                   <td style="padding: 14px; font-family: 'JetBrains Mono', monospace;">
-                    <div id="espIp-{{ $node->id }}" style="font-weight: 600; color: #0f172a; font-size: 12.5px;">{{ $node->ip_address ?: 'Otomatis saat kirim data' }}</div>
-                    <div style="font-size: 11.5px; color: #64748b;">MAC: {{ $node->mac_address ?: '-' }}</div>
+                    <div id="espIp-{{ $node->id }}" style="font-weight: 600; color: #0f172a; font-size: 12.5px;">{{ $node->ip_address ?: 'Terdeteksi otomatis' }}</div>
                   </td>
 
                   <td style="padding: 14px; text-align: center;">
@@ -765,8 +764,6 @@
                         'node_name' => $node->node_name,
                         'sensor_model' => $node->sensor_model,
                         'i2c_address' => $node->i2c_address,
-                        'ip_address' => $node->ip_address,
-                        'mac_address' => $node->mac_address,
                         'firmware_version' => $node->firmware_version,
                         'motor_speed_rpm' => $node->motor_speed_rpm,
                       ]) }})" title="Edit Node ESP32">
@@ -843,24 +840,15 @@
             <input type="text" id="formSensorModel" class="form-input" value="ADXL345 Tri-Axis Digital Accelerometer">
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
-            <div class="form-group">
-              <label class="form-label">Alamat IP (Opsional)</label>
-              <input type="text" id="formIpAddress" class="form-input" style="font-family: 'JetBrains Mono', monospace;" placeholder="192.168.1.106">
-            </div>
-            <div class="form-group">
-              <label class="form-label">MAC Address (Opsional)</label>
-              <input type="text" id="formMacAddress" class="form-input" style="font-family: 'JetBrains Mono', monospace;" placeholder="AA:BB:CC:DD:EE:FF">
-            </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <div class="form-group">
               <label class="form-label">RPM Motor Nominal</label>
               <input type="number" id="formMotorRpm" class="form-input" value="1450" min="0" max="10000">
             </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Versi Firmware ESP32</label>
-            <input type="text" id="formFirmwareVersion" class="form-input" style="font-family: 'JetBrains Mono', monospace;" value="v1.4.2-esp32">
+            <div class="form-group">
+              <label class="form-label">Versi Firmware ESP32</label>
+              <input type="text" id="formFirmwareVersion" class="form-input" style="font-family: 'JetBrains Mono', monospace;" value="v1.4.2-esp32">
+            </div>
           </div>
         </div>
 
@@ -1081,8 +1069,6 @@
       document.getElementById('formNodeName').value = '';
       document.getElementById('formSensorModel').value = 'ADXL345 Tri-Axis Digital Accelerometer';
       document.getElementById('formI2cAddress').value = '0x53';
-      document.getElementById('formIpAddress').value = '';
-      document.getElementById('formMacAddress').value = '';
       document.getElementById('formMotorRpm').value = '1450';
       document.getElementById('formFirmwareVersion').value = 'v1.4.2-esp32';
       document.getElementById('espModalBackdrop').classList.add('show');
@@ -1096,8 +1082,6 @@
       document.getElementById('formNodeName').value = node.node_name || '';
       document.getElementById('formSensorModel').value = node.sensor_model || 'ADXL345 Tri-Axis Digital Accelerometer';
       document.getElementById('formI2cAddress').value = node.i2c_address || '0x53';
-      document.getElementById('formIpAddress').value = node.ip_address || '';
-      document.getElementById('formMacAddress').value = node.mac_address || '';
       document.getElementById('formMotorRpm').value = node.motor_speed_rpm ?? 1450;
       document.getElementById('formFirmwareVersion').value = node.firmware_version || 'v1.4.2-esp32';
       document.getElementById('espModalBackdrop').classList.add('show');
@@ -1118,8 +1102,6 @@
         node_name: document.getElementById('formNodeName').value,
         sensor_model: document.getElementById('formSensorModel').value,
         i2c_address: document.getElementById('formI2cAddress').value,
-        ip_address: document.getElementById('formIpAddress').value,
-        mac_address: document.getElementById('formMacAddress').value,
         motor_speed_rpm: document.getElementById('formMotorRpm').value,
         firmware_version: document.getElementById('formFirmwareVersion').value,
       };
