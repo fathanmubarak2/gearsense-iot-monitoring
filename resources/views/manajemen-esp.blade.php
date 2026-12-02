@@ -352,8 +352,12 @@
       color: #991b1b;
     }
 
-    /* MODAL STYLES */
-    .modal-backdrop {
+    /* MODAL STYLES (Override Bootstrap 5 .modal-backdrop opacity: 0.5) */
+    .modal-backdrop,
+    #espModalBackdrop,
+    #deleteEspModalBackdrop,
+    #bulkDeleteEspModalBackdrop,
+    #snippetModalBackdrop {
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
@@ -365,14 +369,34 @@
       align-items: center !important;
       justify-content: center !important;
       z-index: 9999999 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      --bs-backdrop-opacity: 1 !important;
     }
 
-    .modal-backdrop.show {
+    .modal-backdrop.show,
+    #espModalBackdrop.show,
+    #deleteEspModalBackdrop.show,
+    #bulkDeleteEspModalBackdrop.show,
+    #snippetModalBackdrop.show {
       display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .modal-backdrop .modal-box,
+    #espModalBackdrop .modal-box,
+    #deleteEspModalBackdrop .modal-box,
+    #bulkDeleteEspModalBackdrop .modal-box,
+    #snippetModalBackdrop .modal-box {
+      opacity: 1 !important;
+      position: relative !important;
+      z-index: 10000000 !important;
+      pointer-events: auto !important;
     }
 
     .modal-box {
-      background: #ffffff;
+      background: #ffffff !important;
       border-radius: 20px;
       width: 580px;
       max-width: 95vw;
