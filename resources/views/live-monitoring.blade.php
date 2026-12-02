@@ -593,6 +593,17 @@
             <i data-lucide="clock" style="width: 17px; height: 17px;"></i>
             <span id="liveTimestamp">{{ \Carbon\Carbon::now("Asia/Jakarta")->translatedFormat("d M Y, H:i:s") }} WIB</span>
           </div>
+          <span class="separator">|</span>
+          <div class="item" style="gap: 8px;">
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
+            <select id="scopeNodeSelect" onchange="onScopeNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
+              <option value="ALL">Semua Node (Aktif)</option>
+              @foreach(($deviceNodes ?? collect([])) as $dn)
+                <option value="{{ $dn->node_code }}" {{ request('node_code') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
+              @endforeach
+            </select>
+          </div>
         </div>
       </div>
 
@@ -985,6 +996,10 @@
       }
     }
 
+    function onScopeNodeChange() {
+      fetchLiveTelemetryScope();
+    }
+
     async function fetchLiveTelemetryScope() {
       if (isStreamPaused || isFetchingScopeTelemetry || document.hidden) return;
       isFetchingScopeTelemetry = true;
@@ -1006,7 +1021,12 @@
       const footMag = document.getElementById('kpiMagFooter');
 
       try {
-        const response = await fetch('/api/telemetry/latest');
+        const nodeSel = document.getElementById('scopeNodeSelect');
+        const selectedNode = nodeSel ? nodeSel.value : 'ALL';
+        const url = selectedNode && selectedNode !== 'ALL'
+          ? `/api/telemetry/latest?node_code=${encodeURIComponent(selectedNode)}`
+          : '/api/telemetry/latest';
+        const response = await fetch(url);
         if (!response.ok) return;
         const json = await response.json();
 

@@ -574,6 +574,23 @@
       </a>
     </li>
     <li>
+      <a href="{{ route('manajemen-esp') }}" class="nav-item {{ $activePage === 'manajemen-esp' ? 'active' : '' }}" data-tooltip="Perangkat ESP32">
+        <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <line x1="9" y1="1" x2="9" y2="4"></line>
+          <line x1="15" y1="1" x2="15" y2="4"></line>
+          <line x1="9" y1="20" x2="9" y2="23"></line>
+          <line x1="15" y1="20" x2="15" y2="23"></line>
+          <line x1="20" y1="9" x2="23" y2="9"></line>
+          <line x1="20" y1="14" x2="23" y2="14"></line>
+          <line x1="1" y1="9" x2="4" y2="9"></line>
+          <line x1="1" y1="14" x2="4" y2="14"></line>
+        </svg>
+        <span>Perangkat ESP32</span>
+      </a>
+    </li>
+    <li>
       <a href="{{ route('konfigurasi-telegram') }}" class="nav-item {{ $activePage === 'konfigurasi-telegram' ? 'active' : '' }}" data-tooltip="Konfigurasi Telegram">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
           <path d="M19 2H5a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3v3.5a.5.5 0 0 0 .8.4L13 18h6a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm-11 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>

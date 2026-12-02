@@ -81,10 +81,12 @@ class TelemetryController extends Controller
         // 2. Perbarui Device Node heartbeat
         try {
             $device = DeviceNode::firstOrNew(['node_code' => $nodeCode]);
+            if (!$device->exists && empty($device->node_name)) {
+                $device->node_name = 'Node Sensor ' . $nodeCode;
+            }
             $device->connection_status = 'ONLINE';
             $device->ip_address = $request->ip() ?: ($device->ip_address ?? '192.168.1.105');
             $device->last_heartbeat_at = Carbon::now();
-            $device->sampling_rate_hz = 50; // Standar 50 Hz
             if (isset($validated['motor_pwm'])) {
                 $device->motor_speed_pwm = $validated['motor_pwm'];
             }
@@ -134,6 +136,7 @@ class TelemetryController extends Controller
             'cached_at'         => $nowTimestamp,
         ];
         Cache::put('latest_gearsense_telemetry', $latestPayload, now()->addMinutes(10));
+        Cache::put('latest_gearsense_telemetry_' . $nodeCode, $latestPayload, now()->addMinutes(10));
 
         return response()->json([
             'status'         => 'success',
@@ -151,9 +154,19 @@ class TelemetryController extends Controller
      * Endpoint Polling Telemetri Terkini (GET /api/telemetry/latest)
      * Respon super kilat via In-Memory Cache RAM (<1ms) untuk mencegah bottleneck antrean server
      */
-    public function latest()
+    public function latest(Request $request)
     {
-        $cached = Cache::get('latest_gearsense_telemetry');
+        $requestedNode = trim((string) $request->query('node_code', ''));
+        $filterByNode = ($requestedNode !== '' && strtoupper($requestedNode) !== 'ALL');
+        $cacheKey = $filterByNode ? ('latest_gearsense_telemetry_' . $requestedNode) : 'latest_gearsense_telemetry';
+
+        $cached = Cache::get($cacheKey);
+
+        $anomalyQuery = VibrationTelemetry::whereDate('recorded_at', Carbon::today())
+            ->whereIn('condition', ['SCORING', 'DAMAGED']);
+        if ($filterByNode) {
+            $anomalyQuery->where('node_code', $requestedNode);
+        }
 
         if ($cached && isset($cached['cached_at'])) {
             $diffSeconds = microtime(true) - (float)$cached['cached_at'];
@@ -162,7 +175,7 @@ class TelemetryController extends Controller
             $cached['diff_seconds'] = round($diffSeconds, 2);
             $cached['is_online']    = $isOnline;
             $cached['status']       = $isOnline ? 'ONLINE' : 'OFFLINE';
-            $cached['anomalies_today'] = VibrationTelemetry::whereDate('recorded_at', Carbon::today())->whereIn('condition', ['SCORING', 'DAMAGED'])->count();
+            $cached['anomalies_today'] = $anomalyQuery->count();
             if (!$isOnline) {
                 $cached['condition'] = 'OFFLINE';
             }
@@ -170,10 +183,14 @@ class TelemetryController extends Controller
             return response()->json($cached);
         }
 
-        $anomaliesToday = VibrationTelemetry::whereDate('recorded_at', Carbon::today())->whereIn('condition', ['SCORING', 'DAMAGED'])->count();
+        $anomaliesToday = $anomalyQuery->count();
 
         // Fallback jika cache kosong: Baca dari database
-        $latestRow = VibrationTelemetry::orderBy('id', 'desc')->first();
+        $rowQuery = VibrationTelemetry::orderBy('id', 'desc');
+        if ($filterByNode) {
+            $rowQuery->where('node_code', $requestedNode);
+        }
+        $latestRow = $rowQuery->first();
         $diffSeconds = 999;
         $isOnline = false;
 
@@ -182,8 +199,10 @@ class TelemetryController extends Controller
             $isOnline = ($diffSeconds <= 3);
         }
 
-        $device = $latestRow ? DeviceNode::where('node_code', $latestRow->node_code)->first() : DeviceNode::first();
-        $nodeIp = $device ? ($device->ip_address ?? '192.168.100.8') : '192.168.100.8';
+        $device = $filterByNode
+            ? DeviceNode::where('node_code', $requestedNode)->first()
+            : ($latestRow ? DeviceNode::where('node_code', $latestRow->node_code)->first() : DeviceNode::first());
+        $nodeIp = $device ? ($device->ip_address ?? '-') : '-';
 
         if ($latestRow) {
             return response()->json([
@@ -203,6 +222,7 @@ class TelemetryController extends Controller
                 'raw_x'             => $isOnline ? (float)$latestRow->raw_x : 0.0,
                 'rms_z'             => $isOnline ? (float)$latestRow->rms_z : 0.0,
                 'kurtosis_z'        => $isOnline ? (float)$latestRow->kurtosis_z : 0.0,
+                'skewness_z'        => $isOnline ? (float)$latestRow->skewness_z : 0.0,
                 'fis_score'         => $isOnline ? (float)$latestRow->fis_score : 0.0,
                 'confidence_score'  => $isOnline ? (float)$latestRow->confidence_score : 0.0,
                 'sampling_rate_hz'  => 50,
@@ -216,7 +236,7 @@ class TelemetryController extends Controller
         return response()->json([
             'status'          => 'OFFLINE',
             'is_online'       => false,
-            'node_code'       => 'ESP32-GEARSENSE-01',
+            'node_code'       => $filterByNode ? $requestedNode : 'ESP32-GEARSENSE-01',
             'ip_address'      => $nodeIp,
             'condition'       => 'STANDBY',
             'raw_z'           => 0.0,

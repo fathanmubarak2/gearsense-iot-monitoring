@@ -96,12 +96,14 @@ Route::get('/dashboard', function () {
     $anomaliesToday = \App\Models\VibrationTelemetry::whereDate('recorded_at', \Carbon\Carbon::today())
         ->whereIn('condition', ['SCORING', 'DAMAGED'])
         ->count();
-    return view('dashboard', compact('anomaliesToday'));
+    $deviceNodes = \App\Models\DeviceNode::orderBy('id', 'asc')->get();
+    return view('dashboard', compact('anomaliesToday', 'deviceNodes'));
 })->name('dashboard');
 
 // Halaman Live Monitoring Getaran Real-Time
 Route::get('/live-monitoring', function () {
-    return view('live-monitoring');
+    $deviceNodes = \App\Models\DeviceNode::orderBy('id', 'asc')->get();
+    return view('live-monitoring', compact('deviceNodes'));
 })->name('live-monitoring');
 
 // =========================================================================
@@ -145,6 +147,16 @@ Route::post('/users/{id}', [UserController::class, 'update'])->name('users.updat
 Route::post('/users/{id}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
 Route::post('/users/{id}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password');
 Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
+// =========================================================================
+// ROUTE MANAJEMEN PERANGKAT ESP32 (CRUD MULTI-ESP - AKTIF)
+// =========================================================================
+Route::get('/manajemen-esp', [DeviceController::class, 'espManagement'])->name('manajemen-esp');
+Route::get('/manajemen-esp/live-status', [DeviceController::class, 'espLiveStatus'])->name('manajemen-esp.live-status');
+Route::post('/manajemen-esp/nodes', [DeviceController::class, 'storeEsp'])->name('manajemen-esp.store');
+Route::post('/manajemen-esp/nodes/bulk-delete', [DeviceController::class, 'bulkDestroyEsp'])->name('manajemen-esp.bulk-delete');
+Route::post('/manajemen-esp/nodes/{id}', [DeviceController::class, 'updateEsp'])->name('manajemen-esp.update');
+Route::delete('/manajemen-esp/nodes/{id}', [DeviceController::class, 'destroyEsp'])->name('manajemen-esp.destroy');
 
 // =========================================================================
 // ROUTE KONFIGURASI TELEGRAM (AKTIF)
