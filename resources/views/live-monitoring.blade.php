@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gearsense - Live Monitoring Getaran Real-Time</title>
   
     <!-- Font: General Sans (Fontshare CDN) -->
@@ -788,7 +788,7 @@
         </div>
 
         <!-- 3 ZONA BERJAJAR SECARA HORIZONTAL KE SAMPING -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px;">
+        <div class="responsive-3col-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px;">
           
           <!-- ZONA A: NORMAL -->
           <div style="padding: 16px 20px; background: #f0fdf4; border-radius: 14px; border: 1px solid #bbf7d0; box-shadow: 0 2px 6px rgba(22, 101, 52, 0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s ease;">

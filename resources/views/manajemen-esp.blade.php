@@ -19,7 +19,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Perangkat ESP32 - Gearsense Monitoring</title>
 
@@ -814,7 +814,7 @@
         <div class="modal-body">
           <input type="hidden" id="formEspId" value="">
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <div class="form-group">
               <label class="form-label">Kode Node ESP32 <span style="color: #dc2626;">*</span></label>
               <input type="text" id="formNodeCode" class="form-input" style="font-family: 'JetBrains Mono', monospace; text-transform: uppercase;" placeholder="ESP32-GEARSENSE-02" required>
@@ -840,7 +840,7 @@
             <input type="text" id="formSensorModel" class="form-input" value="ADXL345 Tri-Axis Digital Accelerometer">
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <div class="form-group">
               <label class="form-label">RPM Motor Nominal</label>
               <input type="number" id="formMotorRpm" class="form-input" value="1450" min="0" max="10000">

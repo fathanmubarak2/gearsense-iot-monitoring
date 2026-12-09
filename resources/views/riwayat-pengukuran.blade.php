@@ -16,7 +16,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gearsense - Riwayat Pengukuran Telemetri Getaran</title>
   
     <!-- Font: General Sans (Fontshare CDN) -->
@@ -1127,7 +1127,7 @@
           <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
             1. Rentang Waktu (Pilih Tanggal dari Kalender)
           </label>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div>
               <span style="display: block; font-size: 11.5px; color: #64748b; margin-bottom: 4px; font-weight: 600;">Tanggal Mulai :</span>
               <input type="date" id="deleteStartDate" onchange="checkDeleteCount()" style="width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #0f172a; outline: none; background: #ffffff;">

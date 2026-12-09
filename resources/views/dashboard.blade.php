@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gearsense - Dashboard Monitoring</title>
   
     <!-- Font: General Sans (Fontshare CDN) -->
@@ -761,7 +761,7 @@
         </div>
 
         <!-- 3 KLASIFIKASI CARDS BERDAMPINGAN -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0;">
+        <div class="responsive-3col-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0;">
           
           <!-- KELAS 1: NORMAL -->
           <div id="cardClassNormal" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">

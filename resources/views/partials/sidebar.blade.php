@@ -479,6 +479,184 @@
     padding: 12px 0 16px 0 !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
+
+  /* =========================================================================
+   * MOBILE TOP HEADER & OFF-CANVAS DRAWER SIDEBAR (<= 992px)
+   * ========================================================================= */
+  .gs-mobile-header {
+    display: none;
+  }
+
+  .gs-mobile-backdrop {
+    display: none;
+  }
+
+  .gs-mobile-close-btn {
+    display: none;
+  }
+
+  @media (max-width: 992px) {
+    .gs-mobile-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      background: #0d8a7c !important;
+      color: #ffffff !important;
+      padding: 10px 14px !important;
+      padding-top: max(10px, env(safe-area-inset-top, 10px)) !important;
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 9998 !important;
+      box-shadow: 0 2px 10px rgba(13, 138, 124, 0.25) !important;
+      flex-shrink: 0 !important;
+    }
+
+    .gs-mobile-menu-btn {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+    }
+
+    .gs-mobile-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+
+    .gs-mobile-brand img {
+      height: 28px !important;
+      width: auto !important;
+      object-fit: contain !important;
+    }
+
+    .gs-mobile-role-badge {
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.4px !important;
+      padding: 4px 10px !important;
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    }
+
+    .gs-mobile-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(15, 23, 42, 0.55) !important;
+      backdrop-filter: blur(3px) !important;
+      z-index: 999990 !important;
+      display: none !important;
+    }
+
+    .gs-mobile-backdrop.show {
+      display: block !important;
+    }
+
+    .sidebar-floating-toggle {
+      display: none !important;
+    }
+
+    .sidebar,
+    .sidebar.collapsed {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 280px !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      padding: 18px 0 !important;
+      z-index: 999999 !important;
+      transform: translateX(-105%) !important;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      overflow-y: auto !important;
+    }
+
+    .sidebar.mobile-open {
+      transform: translateX(0) !important;
+      box-shadow: 12px 0 32px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    /* Pastikan isi menu tampil penuh saat drawer mobile terbuka meski di desktop pernah di-collapse */
+    .sidebar.collapsed .brand-logo-container {
+      width: 244px !important;
+      height: 60px !important;
+    }
+    .sidebar.collapsed .logo-full-img {
+      display: block !important;
+    }
+    .sidebar.collapsed .logo-icon-only {
+      display: none !important;
+    }
+    .sidebar.collapsed .admin-profile-box {
+      width: 244px !important;
+      height: auto !important;
+      padding: 12px 16px !important;
+    }
+    .sidebar.collapsed .admin-profile-box::after {
+      display: none !important;
+    }
+    .sidebar.collapsed .admin-sub-title,
+    .sidebar.collapsed .admin-main-name {
+      display: block !important;
+    }
+    .sidebar.collapsed .menu-category-title {
+      display: block !important;
+      visibility: visible !important;
+      width: 244px !important;
+      height: auto !important;
+      margin: 14px auto 8px auto !important;
+      padding-left: 14px !important;
+      opacity: 1 !important;
+    }
+    .sidebar.collapsed .nav-item,
+    .sidebar.collapsed .nav-item.nav-sub-text {
+      width: 244px !important;
+      height: auto !important;
+      padding: 12px 18px !important;
+      justify-content: flex-start !important;
+      gap: 16px !important;
+      text-align: left !important;
+    }
+    .sidebar.collapsed .nav-item span {
+      display: inline-block !important;
+      visibility: visible !important;
+      width: auto !important;
+    }
+    .sidebar.collapsed .logout-btn {
+      width: 244px !important;
+      padding: 11px 16px !important;
+    }
+    .sidebar.collapsed .logout-btn span {
+      display: inline-block !important;
+    }
+
+    .gs-mobile-close-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: absolute !important;
+      top: 14px !important;
+      right: 14px !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 9px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      cursor: pointer !important;
+      z-index: 10 !important;
+    }
+  }
 </style>
 @php
   $currentRoute = Route::currentRouteName() ?? '';
@@ -490,7 +668,32 @@
   $currentUser = session('gearsense_user', ($isAdmin ? 'Administrator Sistem' : 'Operator'));
 @endphp
 
+<!-- MOBILE STICKY TOP HEADER (Hanya tampil pada layar <= 992px) -->
+<header class="gs-mobile-header">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button type="button" class="gs-mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Buka Menu Navigasi">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="gs-mobile-brand">
+      <img src="{{ asset('assets/logo_teal_clean.png') }}" alt="Gearsense Logo" onerror="this.src='{{ asset('assets/logo.png') }}'">
+    </div>
+  </div>
+  <span class="gs-mobile-role-badge">{{ $isAdmin ? 'ADMIN' : 'OPERATOR' }}</span>
+</header>
+
+<div class="gs-mobile-backdrop" id="gsMobileBackdrop" onclick="closeMobileSidebar()"></div>
+
 <aside class="sidebar sidebar-no-transition" id="mainSidebar">
+  <button type="button" class="gs-mobile-close-btn" onclick="closeMobileSidebar()" aria-label="Tutup Menu Navigasi">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
   <script>
     // EKSEKUSI INSTAN: Terapkan class collapsed seketika sebelum layar digambar browser
     (function() {
@@ -753,8 +956,40 @@
     if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
     if (link.target === '_blank') return;
 
+    closeMobileSidebar();
     // Tampilkan loading bar seketika tanpa mencegah perpindahan halaman native
     showProgressBar();
+  });
+
+  // MOBILE DRAWER CONTROLS
+  function openMobileSidebar() {
+    const sb = document.getElementById('mainSidebar');
+    const bd = document.getElementById('gsMobileBackdrop');
+    if (sb) sb.classList.add('mobile-open');
+    if (bd) bd.classList.add('show');
+  }
+
+  function closeMobileSidebar() {
+    const sb = document.getElementById('mainSidebar');
+    const bd = document.getElementById('gsMobileBackdrop');
+    if (sb) sb.classList.remove('mobile-open');
+    if (bd) bd.classList.remove('show');
+  }
+
+  function toggleMobileSidebar() {
+    const sb = document.getElementById('mainSidebar');
+    if (!sb) return;
+    if (sb.classList.contains('mobile-open')) {
+      closeMobileSidebar();
+    } else {
+      openMobileSidebar();
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeMobileSidebar();
+    }
   });
 
   // 6. INISIALISASI OTOMATIS IKON LUCIDE (FAIL-SAFE UNTUK SEMUA HALAMAN)

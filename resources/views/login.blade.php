@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Gearsense Monitoring</title>
 
           <!-- Font: General Sans (Fontshare CDN) -->
@@ -405,6 +405,56 @@
     h1, h2, h3, h4, h5, h6 {
       font-family: 'General Sans', sans-serif !important;
       font-weight: 700 !important;
+    }
+
+    /* RESPONSIVE MOBILE & TABLET LOGIN */
+    @media (max-width: 960px) {
+      .login-container {
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+      }
+
+      .left-section {
+        flex: none !important;
+        height: auto !important;
+        padding: 32px 20px 24px 20px !important;
+      }
+
+      .brand-logo {
+        width: 240px !important;
+        max-width: 75vw !important;
+        margin-bottom: 14px !important;
+      }
+
+      .brand-tagline {
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+      }
+
+      .right-section {
+        flex: 1 0 auto !important;
+        height: auto !important;
+        border-top-left-radius: 28px !important;
+        border-top-right-radius: 28px !important;
+        border-bottom-left-radius: 0 !important;
+        padding: 32px 22px 36px 22px !important;
+        box-shadow: 0 -8px 24px rgba(13, 148, 136, 0.14) !important;
+      }
+
+      .login-title {
+        font-size: 22px !important;
+      }
+
+      .login-subtitle {
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+      }
+
+      .options-row {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
     }
   </style>
 </head>

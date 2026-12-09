@@ -18,7 +18,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manajemen Pengguna - Gearsense Monitoring</title>
   
   <!-- Font: General Sans (Fontshare CDN) -->
@@ -944,7 +944,7 @@
             <input type="text" id="formUsername" class="form-input" placeholder="ilham.operator" required>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <!-- ROLE HANYA 2 PILIHAN -->
             <div class="form-group">
               <label class="form-label">Peran (Role)</label>
@@ -962,7 +962,7 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <div class="form-group">
               <label class="form-label">Kata Sandi (Password)</label>
               <input type="password" id="formPassword" class="form-input" placeholder="Minimal 8 karakter">
