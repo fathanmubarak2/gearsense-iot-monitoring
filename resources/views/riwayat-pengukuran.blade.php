@@ -884,13 +884,13 @@
         </div>
       </div>
 
-      <!-- TWO COLUMNS BOTTOM SECTION -->
+      <!-- DISTRIBUSI KELAS KONDISI RODA GIGI -->
       <div class="section-title">
-        <span>DISTRIBUSI KELAS KONDISI &amp; LOG SINKRONISASI CLOUD IOT</span>
+        <span>DISTRIBUSI KELAS KONDISI TOTAL RODA GIGI</span>
       </div>
 
-      <div class="bottom-two-cols">
-        <!-- KOLOM KIRI: DOUGHNUT CHART DISTRIBUSI KONDISI -->
+      <div style="display: grid; grid-template-columns: 1fr;">
+        <!-- DOUGHNUT CHART DISTRIBUSI KONDISI -->
         <div class="info-card">
           <div class="info-card-header" style="justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -900,7 +900,7 @@
             <span id="donutTotalCount" style="font-size: 11.5px; color: #0d8a7c; font-weight: 700; background: #ccfbf1; padding: 2px 8px; border-radius: 6px;">{{ number_format($totalCount) }} Sampel</span>
           </div>
 
-          <div style="width: 100%; height: 200px; position: relative;">
+          <div style="width: 100%; height: 220px; position: relative;">
             <canvas id="conditionDistributionChart"></canvas>
           </div>
 
@@ -909,45 +909,6 @@
             <span id="legendScoring" style="color: #d97706;">● Terkikis: {{ number_format($scoringCount) }} ({{ $totalCount > 0 ? number_format(($scoringCount / $totalCount) * 100, 1) : 0 }}%)</span>
             <span id="legendDamaged" style="color: #ef4444;">● Rusak: {{ number_format($damagedCount) }} ({{ $totalCount > 0 ? number_format(($damagedCount / $totalCount) * 100, 1) : 0 }}%)</span>
           </div>
-        </div>
-
-        <!-- KOLOM KANAN: AUDIT LOG & IOT EDGE SYNCHRONIZATION -->
-        <div class="info-card">
-          <div class="info-card-header">
-            <i data-lucide="hard-drive" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
-            <span>AUDIT TRAIL &amp; STATUS SINKRONISASI IOT NODE (STANDBY)</span>
-          </div>
-
-          <ul class="activity-log-list" style="gap: 12px;">
-            <li class="activity-log-item" style="justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="bullet-point" style="color: #10b981;">●</span>
-                <span>Buffer Lokal MicroSD Node:</span>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #0d8a7c; background: #f0fdfa; padding: 2px 8px; border-radius: 6px;">32.0 GB (Menunggu Koneksi ESP32)</span>
-            </li>
-            <li class="activity-log-item" style="justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="bullet-point" style="color: #10b981;">●</span>
-                <span>Protokol Sinkronisasi Cloud:</span>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #0f172a;">MQTT over TLS (Endpoint Standby)</span>
-            </li>
-            <li class="activity-log-item" style="justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="bullet-point" style="color: #10b981;">●</span>
-                <span>Integritas Batch Terakhir:</span>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #059669;">Integritas Valid (100% Match)</span>
-            </li>
-            <li class="activity-log-item" style="justify-content: space-between;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="bullet-point" style="color: #10b981;">●</span>
-                <span>Latensi Sinkronisasi DB:</span>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #0d8a7c; background: #f0fdfa; padding: 2px 8px; border-radius: 6px;">0 ms</span>
-            </li>
-          </ul>
         </div>
       </div>
     </main>
