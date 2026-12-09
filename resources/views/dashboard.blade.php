@@ -278,7 +278,7 @@
     /* KPI CARDS GRID */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
@@ -649,7 +649,7 @@
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
         <div class="section-title" style="margin: 0;">
           <i data-lucide="activity" style="width: 18px; height: 18px; color: #0d8a7c; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
-          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN (8 FITUR REAL-TIME)</span>
+          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN (3 FITUR TERPILIH)</span>
         </div>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
@@ -667,15 +667,15 @@
         </div>
       </div>
 
-      <!-- 8 VIBRATION PARAMETER KPI CARDS -->
+      <!-- 3 SELECTED VIBRATION PARAMETER KPI CARDS -->
       <div class="kpi-grid">
-        <!-- CARD 1: RMS GETARAN Z -->
+        <!-- CARD 1: WA_z (WILLISON AMPLITUDE Z) -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RMS GETARAN (Z)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_z (WILLISON AMP Z)</span>
           </div>
-          <div class="kpi-value" id="kpiRmsVal">-- g</div>
-          <div class="kpi-footer" id="kpiRmsFooter">Standar ISO 10816-3 (Radial)</div>
+          <div class="kpi-value" id="kpiWampVal">--</div>
+          <div class="kpi-footer" id="kpiWampFooter">Kerapatan Pulsa Sumbu Z (&ge; 0.10g)</div>
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
@@ -684,61 +684,16 @@
             <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (Z)</span>
           </div>
           <div class="kpi-value" id="kpiP2pVal">-- g</div>
-          <div class="kpi-footer" id="kpiP2pFooter">Beban Kejut Radial</div>
+          <div class="kpi-footer" id="kpiP2pFooter">Beban Kejut Radial (Sumbu Z)</div>
         </div>
 
-        <!-- CARD 3: PEAK-TO-PEAK X -->
+        <!-- CARD 3: WA_y (WILLISON AMPLITUDE Y) -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="move-horizontal" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (X)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_y (WILLISON AMP Y)</span>
           </div>
-          <div class="kpi-value" id="kpiP2pXVal">-- g</div>
-          <div class="kpi-footer" id="kpiP2pXFooter">Getaran Aksial (Sumbu X)</div>
-        </div>
-
-        <!-- CARD 4: PEAK-TO-PEAK Y -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <i data-lucide="move-vertical" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (Y)</span>
-          </div>
-          <div class="kpi-value" id="kpiP2pYVal">-- g</div>
-          <div class="kpi-footer" id="kpiP2pYFooter">Getaran Tangensial (Sumbu Y)</div>
-        </div>
-
-        <!-- CARD 5: WILLISON AMPLITUDE Z -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WILLISON AMP (Z)</span>
-          </div>
-          <div class="kpi-value" id="kpiWampVal">--</div>
-          <div class="kpi-footer" id="kpiWampFooter">Kerapatan Pulsa (&ge; 0.10g)</div>
-        </div>
-
-        <!-- CARD 6: KURTOSIS Z -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <i data-lucide="trending-up" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>KURTOSIS (Z)</span>
-          </div>
-          <div class="kpi-value" id="kpiKurtosisVal">--</div>
-          <div class="kpi-footer" id="kpiKurtosisFooter">Ketajaman Lonjakan Puncak</div>
-        </div>
-
-        <!-- CARD 7: SKEWNESS Z -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <i data-lucide="git-commit" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>SKEWNESS (Z)</span>
-          </div>
-          <div class="kpi-value" id="kpiSkewnessVal">--</div>
-          <div class="kpi-footer" id="kpiSkewnessFooter">Asimetri Distribusi Kontak</div>
-        </div>
-
-        <!-- CARD 8: RESULTAN TOTAL GETARAN -->
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <i data-lucide="compass" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RESULTAN TOTAL</span>
-          </div>
-          <div class="kpi-value" id="kpiResultanVal">-- g</div>
-          <div class="kpi-footer" id="kpiResultanFooter">Magnitudo Tri-Axial (XYZ)</div>
+          <div class="kpi-value" id="kpiWampYVal">--</div>
+          <div class="kpi-footer" id="kpiWampYFooter">Kerapatan Pulsa Sumbu Y (&ge; 0.10g)</div>
         </div>
       </div>
 
@@ -1050,37 +1005,18 @@
             liveBadgeTxt.innerText = 'KLASIFIKASI AKTIF: ' + latestTelemetryState.condition;
           }
 
-          // Update KPI Cards (8 Fitur Parameter Sinyal Getaran)
-          const kpiRms = document.getElementById('kpiRmsVal');
-          const kpiRmsFoot = document.getElementById('kpiRmsFooter');
+          // Update KPI Cards (3 Fitur Parameter Sinyal Getaran Terpilih: WA_z, P2P_z, WA_y)
           const kpiP2p = document.getElementById('kpiP2pVal');
           const kpiP2pFoot = document.getElementById('kpiP2pFooter');
-          const kpiP2pX = document.getElementById('kpiP2pXVal');
-          const kpiP2pY = document.getElementById('kpiP2pYVal');
           const kpiWamp = document.getElementById('kpiWampVal');
-          const kpiKurt = document.getElementById('kpiKurtosisVal');
-          const kpiSkew = document.getElementById('kpiSkewnessVal');
-          const kpiRes = document.getElementById('kpiResultanVal');
+          const kpiWampY = document.getElementById('kpiWampYVal');
 
-          if (kpiRms) kpiRms.innerText = latestTelemetryState.rmsZ.toFixed(4) + ' g';
-          if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' g';
-
-          const p2pX = parseFloat(data.p2p_x) || 0.0;
-          const p2pY = parseFloat(data.p2p_y) || 0.0;
           const wampZ = parseFloat(data.wamp_z) || 0.0;
-          const kurtZ = parseFloat(data.kurtosis_z) || 0.0;
-          const skewZ = parseFloat(data.skewness_z) || 0.0;
-          const rawX = parseFloat(data.raw_x) || 0.0;
-          const rawY = parseFloat(data.raw_y) || 0.0;
-          const rawZ = parseFloat(data.raw_z) || latestTelemetryState.rmsZ || 0.0;
-          const mag = Math.sqrt(rawX * rawX + rawY * rawY + rawZ * rawZ);
+          const wampY = parseFloat(data.wamp_y) || 0.0;
 
-          if (kpiP2pX) kpiP2pX.innerText = p2pX.toFixed(4) + ' g';
-          if (kpiP2pY) kpiP2pY.innerText = p2pY.toFixed(4) + ' g';
-          if (kpiWamp) kpiWamp.innerText = wampZ.toFixed(4);
-          if (kpiKurt) kpiKurt.innerText = kurtZ.toFixed(2);
-          if (kpiSkew) kpiSkew.innerText = (skewZ >= 0 ? '+' : '') + skewZ.toFixed(2);
-          if (kpiRes) kpiRes.innerText = mag.toFixed(4) + ' g';
+          if (kpiWamp) kpiWamp.innerText = wampZ.toFixed(2);
+          if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' g';
+          if (kpiWampY) kpiWampY.innerText = wampY.toFixed(2);
 
           // Update Anomali Hari Ini & Status Uptime secara dinamis
           const anomEl = document.getElementById('kpiAnomaliVal');
@@ -1146,7 +1082,6 @@
               cDamaged.style.border = '2px solid #ef4444';
               cDamaged.style.background = '#fef2f2';
             }
-            if (kpiRmsFoot) kpiRmsFoot.innerText = 'Status: KRITIS (Getaran Tinggi)';
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: TINGGI';
             if (presc) presc.innerText = 'Peringatan kerusakan parah roda gigi! Hentikan konveyor segera dan ganti modul gigi.';
             updateProbBars(2, 8, 90);
@@ -1159,7 +1094,6 @@
               cScoring.style.border = '2px solid #f59e0b';
               cScoring.style.background = '#fffbeb';
             }
-            if (kpiRmsFoot) kpiRmsFoot.innerText = 'Status: PERINGATAN (Keausan Gigi)';
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: SEDANG';
             if (presc) presc.innerText = 'Peringatan keausan roda gigi terdeteksi. Lakukan pembersihan debris dan pelumasan ulang NLGI #2.';
             updateProbBars(12, 82, 6);
@@ -1172,7 +1106,6 @@
               cNormal.style.border = '2px solid #10b981';
               cNormal.style.background = '#f0fdf4';
             }
-            if (kpiRmsFoot) kpiRmsFoot.innerText = 'Status: Sangat Baik (Zona A ISO)';
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: Rendah';
             if (presc) presc.innerText = 'Kondisi transmisi gear beroperasi optimal. Tidak diperlukan tindakan perbaikan saat ini.';
             updateProbBars(96, 3, 1);
@@ -1238,28 +1171,16 @@
           if (lastUp) lastUp.innerText = 'Sensor Terputus (Standby)';
           if (presc) presc.innerText = 'Perangkat keras ESP32 dan sensor ADXL345 belum terhubung. Silakan pasang kabel dan nyalakan ESP32 untuk memulai klasifikasi getaran.';
 
-          // Reset KPI cards ke status Standby (8 Fitur Parameter Sinyal Getaran)
-          const kpiRms = document.getElementById('kpiRmsVal');
-          const kpiRmsFoot = document.getElementById('kpiRmsFooter');
+          // Reset KPI cards ke status Standby (3 Fitur Parameter Sinyal Getaran Terpilih)
           const kpiP2p = document.getElementById('kpiP2pVal');
           const kpiP2pFoot = document.getElementById('kpiP2pFooter');
-          const kpiP2pX = document.getElementById('kpiP2pXVal');
-          const kpiP2pY = document.getElementById('kpiP2pYVal');
           const kpiWamp = document.getElementById('kpiWampVal');
-          const kpiKurt = document.getElementById('kpiKurtosisVal');
-          const kpiSkew = document.getElementById('kpiSkewnessVal');
-          const kpiRes = document.getElementById('kpiResultanVal');
+          const kpiWampY = document.getElementById('kpiWampYVal');
 
-          if (kpiRms) kpiRms.innerText = '-- g';
-          if (kpiRmsFoot) kpiRmsFoot.innerText = 'Status: Sensor Standby';
+          if (kpiWamp) kpiWamp.innerText = '--';
           if (kpiP2p) kpiP2p.innerText = '-- g';
           if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: --';
-          if (kpiP2pX) kpiP2pX.innerText = '-- g';
-          if (kpiP2pY) kpiP2pY.innerText = '-- g';
-          if (kpiWamp) kpiWamp.innerText = '--';
-          if (kpiKurt) kpiKurt.innerText = '--';
-          if (kpiSkew) kpiSkew.innerText = '--';
-          if (kpiRes) kpiRes.innerText = '-- g';
+          if (kpiWampY) kpiWampY.innerText = '--';
 
           // Reset Uptime & Anomali ke status Standby
           const upEl = document.getElementById('kpiUptimeVal');
