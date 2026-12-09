@@ -894,17 +894,17 @@
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr;">
-        <!-- DOUGHNUT CHART DISTRIBUSI KONDISI -->
+        <!-- HORIZONTAL BAR CHART DISTRIBUSI KONDISI -->
         <div class="info-card">
           <div class="info-card-header" style="justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="pie-chart" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+              <i data-lucide="bar-chart-3" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
               <span>DISTRIBUSI KONDISI TOTAL RODA GIGI</span>
             </div>
             <span id="donutTotalCount" style="font-size: 11.5px; color: #0d8a7c; font-weight: 700; background: #ccfbf1; padding: 2px 8px; border-radius: 6px;">{{ number_format($totalCount) }} Sampel</span>
           </div>
 
-          <div style="width: 100%; height: 220px; position: relative;">
+          <div class="chart-container-box" style="width: 100%; height: 210px; position: relative;">
             <canvas id="conditionDistributionChart"></canvas>
           </div>
 
@@ -1357,28 +1357,73 @@
     }
 
     /**
-     * FUNGSI: Inisialisasi Grafik Donut Distribusi Kondisi Roda Gigi
-     * TUJUAN: Memperlihatkan proporsi akumulatif kondisi transmisi konveyor (Normal 98.2%, Keausan 1.3%, Pitting 0.5%).
+     * FUNGSI: Inisialisasi Grafik Horizontal Bar Distribusi Kondisi Roda Gigi
+     * TUJUAN: Memperlihatkan perbandingan jumlah dan persentase kondisi Normal, Terkikis, dan Rusak secara proporsional.
      */
     const ctxDist = document.getElementById('conditionDistributionChart').getContext('2d');
     const distChart = new Chart(ctxDist, {
-      type: 'doughnut',
+      type: 'bar',
       data: {
         labels: ['Normal', 'Terkikis (Scoring)', 'Rusak (Damaged)'],
         datasets: [{
+          label: 'Jumlah Data',
           data: [{{ $normalCount }}, {{ $scoringCount }}, {{ $damagedCount }}],
-          backgroundColor: ['#0d8a7c', '#d97706', '#ef4444'],
-          borderWidth: 2,
-          borderColor: '#ffffff'
+          backgroundColor: [
+            'rgba(13, 138, 124, 0.88)',
+            'rgba(217, 119, 6, 0.88)',
+            'rgba(239, 68, 68, 0.88)'
+          ],
+          borderColor: ['#0d8a7c', '#d97706', '#ef4444'],
+          borderWidth: 1.5,
+          borderRadius: 10,
+          borderSkipped: false,
+          barPercentage: 0.62,
+          maxBarThickness: 36
         }]
       },
       options: {
+        indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: false }
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'General Sans', size: 13, weight: '700' },
+            bodyFont: { family: 'JetBrains Mono', size: 12 },
+            padding: 10,
+            cornerRadius: 8,
+            callbacks: {
+              label: function(ctx) {
+                const dataset = ctx.dataset.data || [];
+                const total = dataset.reduce((a, b) => a + b, 0);
+                const val = Number(ctx.raw || 0);
+                const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                return ` ${val.toLocaleString('id-ID')} Data (${pct}%)`;
+              }
+            }
+          }
         },
-        cutout: '72%'
+        scales: {
+          x: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9', drawBorder: false },
+            ticks: {
+              color: '#64748b',
+              font: { family: 'JetBrains Mono', size: 11 },
+              callback: function(value) {
+                return Number(value).toLocaleString('id-ID');
+              }
+            }
+          },
+          y: {
+            grid: { display: false, drawBorder: false },
+            ticks: {
+              color: '#0f172a',
+              font: { family: 'General Sans', size: 12.5, weight: '700' }
+            }
+          }
+        }
       }
     });
 
