@@ -505,10 +505,14 @@
       color: #ffffff !important;
       padding: 10px 14px !important;
       padding-top: max(10px, env(safe-area-inset-top, 10px)) !important;
-      position: sticky !important;
+      padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
+      padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+      position: fixed !important;
       top: 0 !important;
-      z-index: 9998 !important;
-      box-shadow: 0 2px 10px rgba(13, 138, 124, 0.25) !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 99990 !important;
+      box-shadow: 0 4px 14px rgba(13, 138, 124, 0.28) !important;
       flex-shrink: 0 !important;
     }
 

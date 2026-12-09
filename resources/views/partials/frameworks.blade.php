@@ -117,11 +117,18 @@
 
   /* ==================== BREAKPOINT: PONSEL & TABLET PORTRAIT (<= 992px) ==================== */
   @media (max-width: 992px) {
-    html, body {
+    html {
       height: auto !important;
       min-height: 100dvh !important;
       overflow-y: auto !important;
       overflow-x: visible !important;
+      scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px)) !important;
+    }
+
+    body {
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow: visible !important;
     }
 
     .app-container {
@@ -129,6 +136,7 @@
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
+      padding-top: calc(62px + env(safe-area-inset-top, 0px)) !important;
     }
 
     .main-content {
