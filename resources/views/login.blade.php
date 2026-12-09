@@ -418,42 +418,54 @@
       .left-section {
         flex: none !important;
         height: auto !important;
-        padding: 32px 20px 24px 20px !important;
+        padding: 18px 16px 14px 16px !important;
       }
 
       .brand-logo {
-        width: 240px !important;
-        max-width: 75vw !important;
-        margin-bottom: 14px !important;
+        width: 175px !important;
+        max-width: 65vw !important;
+        margin-bottom: 8px !important;
       }
 
       .brand-tagline {
-        font-size: 15px !important;
-        line-height: 1.45 !important;
+        font-size: 12.5px !important;
+        line-height: 1.35 !important;
       }
 
       .right-section {
         flex: 1 0 auto !important;
         height: auto !important;
-        border-top-left-radius: 28px !important;
-        border-top-right-radius: 28px !important;
+        border-top-left-radius: 22px !important;
+        border-top-right-radius: 22px !important;
         border-bottom-left-radius: 0 !important;
-        padding: 32px 22px 36px 22px !important;
+        padding: 22px 18px 26px 18px !important;
         box-shadow: 0 -8px 24px rgba(13, 148, 136, 0.14) !important;
       }
 
       .login-title {
-        font-size: 22px !important;
+        font-size: 20px !important;
       }
 
       .login-subtitle {
-        font-size: 14px !important;
-        margin-bottom: 20px !important;
+        font-size: 13px !important;
+        margin-bottom: 16px !important;
+      }
+
+      .input-card {
+        padding: 9px 14px !important;
+        margin-bottom: 12px !important;
       }
 
       .options-row {
         flex-wrap: wrap !important;
-        gap: 10px !important;
+        gap: 8px !important;
+        margin-bottom: 16px !important;
+      }
+
+      .submit-login-btn {
+        height: 44px !important;
+        font-size: 15px !important;
+        margin-bottom: 12px !important;
       }
     }
   </style>

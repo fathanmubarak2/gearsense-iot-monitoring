@@ -135,56 +135,70 @@
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
-      padding: 16px 14px 28px 14px !important;
-      gap: 16px !important;
+      padding: 12px 12px 24px 12px !important;
+      gap: 10px !important;
+    }
+
+    .section-title {
+      font-size: 11.5px !important;
+      margin-bottom: 4px !important;
+      line-height: 1.3 !important;
     }
 
     .topbar-pill-container {
       width: 100% !important;
       justify-content: flex-start !important;
+      margin-bottom: 2px !important;
     }
 
     .topbar-pill {
       width: 100% !important;
       max-width: 100% !important;
       flex-wrap: wrap !important;
-      border-radius: 14px !important;
-      padding: 10px 14px !important;
-      gap: 8px 12px !important;
-      font-size: 12.5px !important;
+      border-radius: 12px !important;
+      padding: 8px 12px !important;
+      gap: 6px 10px !important;
+      font-size: 11.5px !important;
     }
 
     .hero-card,
     .telemetry-card,
     .info-card {
-      padding: 16px !important;
-      border-radius: 14px !important;
+      padding: 12px 14px !important;
+      border-radius: 12px !important;
     }
 
     .hero-card {
       flex-wrap: wrap !important;
-      gap: 8px !important;
+      gap: 6px !important;
     }
 
     .hero-header {
-      font-size: 14px !important;
-      line-height: 1.35 !important;
+      font-size: 13px !important;
+      line-height: 1.3 !important;
+      margin-bottom: 6px !important;
       flex-wrap: wrap !important;
+    }
+
+    .hero-details-list {
+      gap: 6px !important;
+      padding-top: 8px !important;
     }
 
     .hero-details-row {
       flex-direction: column !important;
       align-items: flex-start !important;
-      gap: 4px !important;
+      gap: 1px !important;
     }
 
     .hero-details-row .label {
       width: auto !important;
-      font-size: 12.5px !important;
+      font-size: 11.5px !important;
     }
 
     .hero-details-row .value {
-      font-size: 13px !important;
+      font-size: 12px !important;
+      line-height: 1.35 !important;
     }
 
     .bottom-two-cols,
@@ -193,38 +207,102 @@
     .responsive-3col-grid,
     .responsive-2col-grid {
       grid-template-columns: 1fr !important;
-      gap: 14px !important;
+      gap: 10px !important;
+    }
+
+    .responsive-3col-grid {
+      margin: 10px 0 !important;
+    }
+
+    .responsive-3col-grid > div {
+      padding: 12px 14px !important;
+      border-radius: 12px !important;
+    }
+
+    .responsive-3col-grid [style*="font-size: 26px"] {
+      font-size: 16px !important;
+      margin-bottom: 4px !important;
+    }
+
+    .responsive-3col-grid [style*="font-size: 13px"] {
+      font-size: 11.5px !important;
+      line-height: 1.35 !important;
+      margin-bottom: 6px !important;
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+
+    .kpi-card {
+      padding: 10px 12px !important;
+      border-radius: 12px !important;
+    }
+
+    .kpi-header {
+      font-size: 11px !important;
+      margin-bottom: 3px !important;
+      gap: 4px !important;
     }
 
     .kpi-value {
-      font-size: clamp(18px, 4.5vw, 24px) !important;
+      font-size: clamp(15px, 4.2vw, 20px) !important;
+      margin-bottom: 3px !important;
+    }
+
+    .kpi-footer {
+      font-size: 10.5px !important;
+      line-height: 1.25 !important;
     }
 
     .chart-container-box {
-      height: 220px !important;
+      height: 165px !important;
+    }
+
+    .info-card-header {
+      font-size: 12.5px !important;
+      margin-bottom: 10px !important;
+      padding-bottom: 8px !important;
     }
 
     .telemetry-footer-bar {
       flex-wrap: wrap !important;
-      gap: 6px 12px !important;
-      font-size: 12px !important;
+      gap: 4px 10px !important;
+      font-size: 11px !important;
+      margin-top: 8px !important;
+      padding-top: 8px !important;
     }
 
     .telemetry-header-bar {
-      gap: 10px !important;
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .activity-log-item {
+      padding: 8px 10px !important;
+      font-size: 11.5px !important;
+      gap: 8px !important;
+    }
+
+    table th,
+    table td {
+      padding: 8px 10px !important;
+      font-size: 11.5px !important;
     }
   }
 
   /* ==================== BREAKPOINT: PONSEL KECIL (<= 640px) ==================== */
   @media (max-width: 640px) {
     .kpi-grid {
-      grid-template-columns: 1fr !important;
-      gap: 12px !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
     }
 
     .kpi-card {
-      padding: 14px 16px !important;
+      padding: 9px 10px !important;
       align-items: flex-start !important;
+      text-align: left !important;
     }
 
     .topbar-pill .separator {
@@ -232,19 +310,26 @@
     }
 
     .topbar-pill .item {
-      width: 100%;
+      width: auto !important;
       justify-content: flex-start;
       flex-wrap: wrap;
+      gap: 5px !important;
     }
 
     .condition-badges-row {
       flex-wrap: wrap !important;
-      gap: 8px !important;
+      gap: 6px !important;
+      margin-bottom: 10px !important;
     }
 
     .status-badge {
-      font-size: 12.5px !important;
-      padding: 7px 14px !important;
+      font-size: 11.5px !important;
+      padding: 5px 10px !important;
+    }
+
+    .btn-action {
+      padding: 4px 8px !important;
+      font-size: 11px !important;
     }
 
     #espSearchInput,
@@ -255,17 +340,17 @@
     }
 
     .modal-box {
-      width: calc(100vw - 24px) !important;
-      max-width: calc(100vw - 24px) !important;
+      width: calc(100vw - 20px) !important;
+      max-width: calc(100vw - 20px) !important;
       max-height: 90dvh !important;
       overflow-y: auto !important;
-      border-radius: 16px !important;
+      border-radius: 14px !important;
     }
 
     .modal-body,
     .modal-header,
     .modal-footer {
-      padding: 14px 16px !important;
+      padding: 12px 14px !important;
     }
 
     .modal-footer {
@@ -273,29 +358,31 @@
     }
 
     .toast-container {
-      left: 12px !important;
-      right: 12px !important;
-      bottom: 14px !important;
+      left: 10px !important;
+      right: 10px !important;
+      bottom: 12px !important;
     }
 
     .toast {
       min-width: 0 !important;
       width: 100% !important;
+      padding: 10px 14px !important;
+      font-size: 12px !important;
     }
 
     .prob-row {
-      gap: 10px !important;
+      gap: 8px !important;
     }
 
     .prob-label {
-      width: 68px !important;
-      font-size: 12.5px !important;
+      width: 62px !important;
+      font-size: 11.5px !important;
     }
   }
 
   @media (pointer: coarse) {
-    :where(button, select, input:not([type="checkbox"], [type="radio"]), .btn-action) {
-      min-height: 40px;
+    :where(button, select, input:not([type="checkbox"], [type="radio"])) {
+      min-height: 36px;
     }
   }
 </style>
