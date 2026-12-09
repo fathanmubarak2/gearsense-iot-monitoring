@@ -707,7 +707,7 @@
         <div class="telemetry-header-bar">
           <div class="telemetry-title" style="display: flex; align-items: center; gap: 10px;">
             <i data-lucide="shield-check" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
-            <span>Evaluasi Kondisi Transmisi Roda Gigi (Standar ISO 10816-3 &amp; AI Edge)</span>
+            <span>Evaluasi Kondisi Transmisi Roda Gigi (Klasifikasi AI: WA_z, P2P_z, WA_y)</span>
           </div>
                     <div id="classificationLiveStatusBadge" style="font-size: 13px; font-weight: 700; background: #ecfdf5; color: #065f46; padding: 4px 14px; border-radius: 8px; box-shadow: 0 0 0 0.5px #10b981 inset; display: flex; align-items: center; gap: 8px;">
             <span id="classificationLiveDot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
