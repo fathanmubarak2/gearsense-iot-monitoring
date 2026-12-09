@@ -824,11 +824,13 @@
               <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
                 <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px;">ID Sesi</th>
                 <th style="padding: 10px 12px; font-weight: 700;">Waktu &amp; Tanggal (WIB)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Sumbu Z (Radial)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Sumbu X (Aksial)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Sumbu Y (Tangensial)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak Z</th>
-                <th style="padding: 10px 12px; font-weight: 700;">WAMP Z</th>
+                <th style="padding: 10px 12px; font-weight: 700;">RMS (Z)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak (Z)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak (X)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak (Y)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">WAMP (Z)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Kurtosis (Z)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Skewness (Z)</th>
                 <th style="padding: 10px 12px; font-weight: 700; text-align: center;">Hasil Diagnosis AI</th>
                 <th style="padding: 10px 12px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
               </tr>
@@ -848,11 +850,13 @@
                 <tr id="row-tel-{{ $t->id }}" data-id="{{ $t->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;">
                   <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">{{ $sessionId }}</td>
                   <td style="padding: 10px 12px;">{{ $timeFormatted }}</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->raw_z, 4) }} g</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->raw_x, 4) }} g</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->raw_y, 4) }} g</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ number_format($t->rms_z, 4) }} g</td>
                   <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">{{ number_format($t->p2p_z, 4) }} g</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->p2p_x, 4) }} g</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->p2p_y, 4) }} g</td>
                   <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->wamp_z, 2) }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->kurtosis_z ?? 0, 2) }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">{{ number_format($t->skewness_z ?? 0, 2) }}</td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <span style="background: {{ $condBg }}; color: {{ $condColor }}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px {{ $condBorder }} inset;">● {{ $condText }} ({{ number_format($t->confidence_score, 1) }}%)</span>
                   </td>
@@ -862,7 +866,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="9" style="text-align: center; padding: 30px; color: #64748b;">Belum ada rekaman getaran telemetri di database.</td>
+                  <td colspan="11" style="text-align: center; padding: 30px; color: #64748b;">Belum ada rekaman getaran telemetri di database.</td>
                 </tr>
               @endforelse
             </tbody>
@@ -1775,11 +1779,13 @@
       tr.innerHTML = `
         <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">${item.session_id}</td>
         <td style="padding: 10px 12px;">${item.time_formatted}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.raw_z} g</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.raw_x} g</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.raw_y} g</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${item.rms_z_formatted} g</td>
         <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${item.p2p_z} g</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.p2p_x} g</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.p2p_y} g</td>
         <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.wamp_z}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.kurtosis_z}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace;">${item.skewness_z}</td>
         <td style="padding: 10px 12px; text-align: center;">
           <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${item.condition_text} (${item.confidence_score}%)</span>
         </td>
