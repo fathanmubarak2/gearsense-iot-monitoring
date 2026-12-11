@@ -63,5 +63,8 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'gearsense.auth' => \App\Http\Middleware\EnsureGearsenseAuthenticated::class,
+        'gearsense.role' => \App\Http\Middleware\EnsureGearsenseRole::class,
+        'gearsense.iot_key' => \App\Http\Middleware\VerifyIotApiKey::class,
     ];
 }

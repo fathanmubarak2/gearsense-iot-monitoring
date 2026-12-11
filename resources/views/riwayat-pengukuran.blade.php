@@ -617,7 +617,7 @@
 </head>
 <body>
 @php
-    $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+    $currentRole = session('gearsense_role', 'OPERATOR');
     $isAdmin = ($currentRole === 'ADMINISTRATOR');
 @endphp
 
@@ -797,29 +797,31 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <div style="position: relative;">
-              <input type="text" id="tableSearchInput" onkeyup="filterTable()" placeholder="Cari ID Sesi / Tanggal..." style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px 8px 36px; font-size: 13px; font-family: 'General Sans', sans-serif; width: 260px; outline: none;">
+              <input type="text" id="tableSearchInput" value="{{ $searchQuery ?? '' }}" oninput="debouncedFilterTable()" placeholder="Cari ID Sesi / Tanggal / Node..." style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px 8px 36px; font-size: 13px; font-family: 'General Sans', sans-serif; width: 260px; outline: none;">
               <i data-lucide="search" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94a3b8;"></i>
             </div>
 
             <!-- Filter Status Dropdown -->
             <select id="statusFilterSelect" onchange="filterTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
-              <option value="ALL">Semua Status ({{ number_format($totalCount) }})</option>
-              <option value="NORMAL">Normal ({{ number_format($normalCount) }})</option>
-              <option value="TERKIKIS">Terkikis / Scoring ({{ number_format($scoringCount) }})</option>
-              <option value="RUSAK">Rusak / Damaged ({{ number_format($damagedCount) }})</option>
+              <option value="ALL" {{ ($selectedStatus ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Status ({{ number_format($totalCount) }})</option>
+              <option value="NORMAL" {{ ($selectedStatus ?? 'ALL') === 'NORMAL' ? 'selected' : '' }}>Normal ({{ number_format($normalCount) }})</option>
+              <option value="TERKIKIS" {{ ($selectedStatus ?? 'ALL') === 'TERKIKIS' ? 'selected' : '' }}>Terkikis / Scoring ({{ number_format($scoringCount) }})</option>
+              <option value="RUSAK" {{ ($selectedStatus ?? 'ALL') === 'RUSAK' ? 'selected' : '' }}>Rusak / Damaged ({{ number_format($damagedCount) }})</option>
             </select>
           </div>
 
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
             <div style="font-size: 12.5px; color: #64748b; font-weight: 600;">
-              Menampilkan <span id="showingCountText" style="color: #0d8a7c; font-weight: 700;">{{ count($telemetries) }}</span> dari <span style="font-weight: 700; color: #0f172a;">{{ number_format($totalCount) }}</span> rekaman database
+              Menampilkan <span id="showingCountText" style="color: #0d8a7c; font-weight: 700;">{{ count($telemetries) }}</span> dari <span id="filteredTotalText" style="font-weight: 700; color: #0f172a;">{{ number_format($tablePaginationMeta['total'] ?? $totalCount) }}</span> rekaman database
             </div>
 
+            @if($isAdmin)
             <!-- BUTTON HAPUS DATA RENTANG WAKTU (KALENDER) -->
             <button type="button" onclick="openDeleteModal()" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 10px; padding: 7px 15px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08);">
               <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
               <span>Hapus Data</span>
             </button>
+            @endif
           </div>
         </div>
 
@@ -1257,10 +1259,6 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
-    document.addEventListener('DOMContentLoaded', applyPagination);
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      applyPagination();
-    }
 
     /**
      * FUNGSI: Inisialisasi Grafik Tren P2P_z Historis 24 Jam
@@ -1434,49 +1432,66 @@
     });
 
     /**
-     * FUNGSI: filterTable()
-     * TUJUAN: Menyaring baris data tabel riwayat telemetri secara real-time berdasarkan input teks pencarian pengguna
-     *         (ID sesi atau tanggal) dan pilihan status (Normal, Keausan, Pitting).
+     * FUNGSI: Pencarian, Filter Status & Paginasi Seluruh Database Riwayat (Server-Side)
      */
-    let currentPage = 1;
-    const pageSize = 10;
+    let currentPage = {{ (int) ($tablePaginationMeta['current_page'] ?? 1) }};
+    let totalPages = {{ (int) ($tablePaginationMeta['last_page'] ?? 1) }};
+    let totalFilteredRows = {{ (int) ($tablePaginationMeta['total'] ?? count($telemetries)) }};
+    const pageSize = {{ (int) ($tablePaginationMeta['per_page'] ?? 10) }};
+    const selectedHistoryRange = @json($range ?? 'all');
+    let searchDebounceTimer = null;
+    let tableFetchAbortController = null;
+
+    function escapeHtmlAttr(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function createTelemetryRowElement(item, highlight = false) {
+      const tr = document.createElement('tr');
+      tr.id = `row-tel-${item.id}`;
+      tr.setAttribute('data-id', item.id);
+      tr.style.borderBottom = '1px solid #f1f5f9';
+      tr.style.background = highlight ? '#f0fdfa' : '#ffffff';
+      if (highlight) tr.style.transition = 'background 1.5s ease';
+
+      const nodeCode = item.node_code || 'ESP32-GEARSENSE-01';
+      tr.innerHTML = `
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
+          <div>${escapeHtmlAttr(item.session_id)}</div>
+          <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${escapeHtmlAttr(nodeCode)}</div>
+        </td>
+        <td style="padding: 10px 12px;">${escapeHtmlAttr(item.time_formatted)}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wamp_z)}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${escapeHtmlAttr(item.p2p_z)} g</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wamp_y)}</td>
+        <td style="padding: 10px 12px; text-align: center;">
+          <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${escapeHtmlAttr(item.condition_text)} (${escapeHtmlAttr(item.confidence_score)}%)</span>
+        </td>
+        <td style="padding: 10px 12px; text-align: center;">
+          <button onclick="viewSessionDetail('${escapeHtmlAttr(item.session_id)}', '${escapeHtmlAttr(item.condition_text)}', '${escapeHtmlAttr(item.wamp_z)}', '${escapeHtmlAttr(item.p2p_z)}', '${escapeHtmlAttr(item.wamp_y)}', '${escapeHtmlAttr(item.time_formatted)}', '${escapeHtmlAttr(nodeCode)}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
+        </td>
+      `;
+      return tr;
+    }
 
     function applyPagination() {
-      const searchVal = document.getElementById('tableSearchInput') ? document.getElementById('tableSearchInput').value.toLowerCase().trim() : '';
-      const statusVal = document.getElementById('statusFilterSelect') ? document.getElementById('statusFilterSelect').value : 'ALL';
-      const allRows = Array.from(document.querySelectorAll('#historyTableBody tr'));
-
-      // Filter baris
-      const matchedRows = allRows.filter(row => {
-        const text = row.innerText.toLowerCase();
-        const matchesSearch = (searchVal === '' || text.includes(searchVal));
-        let matchesStatus = true;
-        if (statusVal === 'NORMAL') matchesStatus = text.includes('normal');
-        else if (statusVal === 'TERKIKIS') matchesStatus = text.includes('terkikis');
-        else if (statusVal === 'RUSAK') matchesStatus = text.includes('rusak');
-        return matchesSearch && matchesStatus;
-      });
-
-      const totalMatched = matchedRows.length;
-      const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
-      if (currentPage > totalPages) currentPage = totalPages;
-      if (currentPage < 1) currentPage = 1;
-
-      // Sembunyikan semua, tampilkan halaman aktif
-      allRows.forEach(r => r.style.display = 'none');
-      matchedRows.forEach((r, idx) => {
-        if (idx >= (currentPage - 1) * pageSize && idx < currentPage * pageSize) {
-          r.style.display = '';
-        }
-      });
+      const tbody = document.getElementById('historyTableBody');
+      const visibleCount = tbody ? tbody.querySelectorAll('tr[data-id]').length : 0;
 
       const countEl = document.getElementById('showingCountText');
-      if (countEl) countEl.innerText = Math.min(totalMatched, pageSize);
+      if (countEl) countEl.innerText = visibleCount;
+
+      const filteredTotalEl = document.getElementById('filteredTotalText');
+      if (filteredTotalEl) filteredTotalEl.innerText = Number(totalFilteredRows || 0).toLocaleString('id-ID');
 
       const pageInfo = document.getElementById('pageInfoText');
       if (pageInfo) pageInfo.innerText = `Halaman ${currentPage} dari ${totalPages}`;
 
-      // Render nomor pagination
       const numBox = document.getElementById('paginationNumbers');
       if (numBox) {
         numBox.innerHTML = '';
@@ -1514,8 +1529,8 @@
       const prevBtn = document.getElementById('btnPrevPage');
       const nextBtn = document.getElementById('btnNextPage');
       if (prevBtn) {
-        prevBtn.style.opacity = currentPage === 1 ? '0.5' : '1';
-        prevBtn.disabled = currentPage === 1;
+        prevBtn.style.opacity = currentPage <= 1 ? '0.5' : '1';
+        prevBtn.disabled = currentPage <= 1;
       }
       if (nextBtn) {
         nextBtn.style.opacity = currentPage >= totalPages ? '0.5' : '1';
@@ -1523,24 +1538,84 @@
       }
     }
 
+    async function fetchHistoryTablePage(page = 1) {
+      const searchVal = document.getElementById('tableSearchInput') ? document.getElementById('tableSearchInput').value.trim() : '';
+      const statusVal = document.getElementById('statusFilterSelect') ? document.getElementById('statusFilterSelect').value : 'ALL';
+      const nodeEl = document.getElementById('historyNodeSelect');
+      const nodeVal = nodeEl ? nodeEl.value : 'ALL';
+
+      if (tableFetchAbortController) {
+        tableFetchAbortController.abort();
+      }
+      tableFetchAbortController = new AbortController();
+
+      const params = new URLSearchParams({
+        node_code: nodeVal || 'ALL',
+        range: selectedHistoryRange || 'all',
+        status: statusVal || 'ALL',
+        q: searchVal,
+        page: String(page),
+        per_page: String(pageSize)
+      });
+
+      const pageInfo = document.getElementById('pageInfoText');
+      if (pageInfo) pageInfo.innerText = 'Memuat data...';
+
+      try {
+        const res = await fetch(`/riwayat-pengukuran/table-data?${params.toString()}`, {
+          headers: { 'Accept': 'application/json' },
+          signal: tableFetchAbortController.signal
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.success) return;
+
+        const tbody = document.getElementById('historyTableBody');
+        if (tbody) {
+          tbody.innerHTML = '';
+          const rows = Array.isArray(data.rows) ? data.rows : [];
+          if (rows.length === 0) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">Tidak ada rekaman telemetri yang cocok dengan filter pencarian.</td>`;
+            tbody.appendChild(tr);
+          } else {
+            rows.forEach(item => tbody.appendChild(createTelemetryRowElement(item, false)));
+          }
+        }
+
+        currentPage = parseInt(data.current_page, 10) || 1;
+        totalPages = Math.max(1, parseInt(data.last_page, 10) || 1);
+        totalFilteredRows = parseInt(data.total, 10) || 0;
+        applyPagination();
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
     function goToPage(p) {
-      currentPage = p;
-      applyPagination();
+      fetchHistoryTablePage(p);
     }
 
     function changeHistoryPage(dir) {
       if (dir === 'prev') {
-        if (currentPage > 1) { currentPage--; applyPagination(); }
+        if (currentPage > 1) fetchHistoryTablePage(currentPage - 1);
       } else {
-        currentPage++;
-        applyPagination();
+        if (currentPage < totalPages) fetchHistoryTablePage(currentPage + 1);
       }
     }
 
     function filterTable() {
-      currentPage = 1;
-      applyPagination();
+      fetchHistoryTablePage(1);
     }
+
+    function debouncedFilterTable() {
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        fetchHistoryTablePage(1);
+      }, 280);
+    }
+
+    applyPagination();
 
     /**
      * =========================================================================
@@ -1817,8 +1892,14 @@
 
         const data = await response.json();
         if (data.success) {
-          badge.innerText = data.count.toLocaleString('id-ID') + ' Data Ditemukan';
-          badge.style.color = data.count > 0 ? '#dc2626' : '#059669';
+          const telemetryCount = parseInt(data.count, 10) || 0;
+          const incidentCount = parseInt(data.incident_count, 10) || 0;
+          if (incidentCount > 0) {
+            badge.innerText = telemetryCount.toLocaleString('id-ID') + ' Telemetri & ' + incidentCount.toLocaleString('id-ID') + ' Insiden Ditemukan';
+          } else {
+            badge.innerText = telemetryCount.toLocaleString('id-ID') + ' Data Ditemukan';
+          }
+          badge.style.color = (telemetryCount + incidentCount) > 0 ? '#dc2626' : '#059669';
         } else {
           badge.innerText = 'Gagal memeriksa';
           badge.style.color = '#dc2626';
@@ -1909,8 +1990,19 @@
      * Secara otomatis mengambil data getaran terbaru dari ESP32 setiap 2.5 detik
      * tanpa memerlukan refresh halaman (F5) manual.
      */
-    let lastTelemetryId = {{ $telemetries->first() ? $telemetries->first()->id : 0 }};
+    let lastTelemetryId = {{ (int) ($latestTelemetryId ?? ($telemetries->first() ? $telemetries->first()->id : 0)) }};
     let isPollingHistory = false;
+
+    function doesItemMatchActiveTableFilter(item) {
+      const searchVal = document.getElementById('tableSearchInput') ? document.getElementById('tableSearchInput').value.trim() : '';
+      if (searchVal !== '') return false;
+      const statusVal = document.getElementById('statusFilterSelect') ? document.getElementById('statusFilterSelect').value : 'ALL';
+      if (statusVal === 'ALL') return true;
+      if (statusVal === 'NORMAL') return item.condition === 'NORMAL';
+      if (statusVal === 'TERKIKIS') return item.condition === 'SCORING';
+      if (statusVal === 'RUSAK') return item.condition === 'DAMAGED';
+      return true;
+    }
 
     function prependTelemetryRow(item) {
       const tbody = document.getElementById('historyTableBody');
@@ -1923,41 +2015,17 @@
       // Hindari duplikasi baris
       if (document.getElementById(`row-tel-${item.id}`)) return;
 
-      const tr = document.createElement('tr');
-      tr.id = `row-tel-${item.id}`;
-      tr.setAttribute('data-id', item.id);
-      tr.style.borderBottom = '1px solid #f1f5f9';
-      tr.style.background = '#f0fdfa';
-      tr.style.transition = 'background 1.5s ease';
-
-      tr.innerHTML = `
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
-          <div>${item.session_id}</div>
-          <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${item.node_code || 'ESP32-GEARSENSE-01'}</div>
-        </td>
-        <td style="padding: 10px 12px;">${item.time_formatted}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${item.wamp_z}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${item.p2p_z} g</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${item.wamp_y}</td>
-        <td style="padding: 10px 12px; text-align: center;">
-          <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${item.condition_text} (${item.confidence_score}%)</span>
-        </td>
-        <td style="padding: 10px 12px; text-align: center;">
-          <button onclick="viewSessionDetail('${item.session_id}', '${item.condition_text}', '${item.wamp_z}', '${item.p2p_z}', '${item.wamp_y}', '${item.time_formatted}', '${item.node_code || 'ESP32-GEARSENSE-01'}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
-        </td>
-      `;
-
+      const tr = createTelemetryRowElement(item, true);
       tbody.insertBefore(tr, tbody.firstChild);
 
-      // Fade out background kembali ke putih
       setTimeout(() => {
         tr.style.background = '#ffffff';
       }, 2000);
 
-      // Batasi jumlah baris dalam DOM maksimal 150 baris agar browser tetap responsif
+      // Jaga jumlah baris halaman 1 agar tetap sesuai pageSize
       const allRows = tbody.querySelectorAll('tr');
-      if (allRows.length > 150) {
-        for (let i = 150; i < allRows.length; i++) {
+      if (allRows.length > pageSize) {
+        for (let i = pageSize; i < allRows.length; i++) {
           allRows[i].remove();
         }
       }
@@ -1988,6 +2056,8 @@
           const summaryDeviceFooter = document.getElementById('summaryDeviceFooter');
           const nodeStatusSubText = document.getElementById('nodeStatusSubText');
 
+          const activeNodeLabel = (selectedHistoryNode && selectedHistoryNode !== 'ALL') ? selectedHistoryNode : 'Node ESP32';
+
           if (data.is_online) {
             if (summaryUptime) {
               summaryUptime.innerText = 'ONLINE';
@@ -2003,7 +2073,7 @@
               summaryDeviceFooter.style.color = '#059669';
             }
             if (nodeStatusSubText) {
-              nodeStatusSubText.innerText = 'Node ESP32 Aktif';
+              nodeStatusSubText.innerText = `${activeNodeLabel} Aktif`;
               nodeStatusSubText.style.color = '#059669';
             }
           } else {
@@ -2021,16 +2091,20 @@
               summaryDeviceFooter.style.color = '#dc2626';
             }
             if (nodeStatusSubText) {
-              nodeStatusSubText.innerText = 'Node ESP32 Offline';
+              nodeStatusSubText.innerText = `${activeNodeLabel} Offline`;
               nodeStatusSubText.style.color = '#dc2626';
             }
           }
         }
 
         if (data.success && data.has_new && Array.isArray(data.new_records) && data.new_records.length > 0) {
-          // Tambahkan baris baru ke tabel
+          const canUpdateTableLive = (currentPage === 1);
           data.new_records.forEach(item => {
-            prependTelemetryRow(item);
+            if (canUpdateTableLive && doesItemMatchActiveTableFilter(item)) {
+              prependTelemetryRow(item);
+              totalFilteredRows++;
+              totalPages = Math.max(1, Math.ceil(totalFilteredRows / pageSize));
+            }
             if (item.id > lastTelemetryId) {
               lastTelemetryId = item.id;
             }

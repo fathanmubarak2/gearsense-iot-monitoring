@@ -123,6 +123,8 @@ DB_PORT=3306
 DB_DATABASE=laravel
 DB_USERNAME=root
 DB_PASSWORD=
+
+GEARSENSE_IOT_API_KEY=ganti_dengan_api_key_iot_rahasia
 ```
 
 ### 5. Generate Application Key & Migrasi Database
@@ -152,6 +154,7 @@ Buka browser pada: `http://localhost:8000` (atau IP laptop Anda pada jaringan lo
    const char* WIFI_SSID     = "NAMA_WIFI_ATAU_HOTSPOT_ANDA";
    const char* WIFI_PASSWORD = "PASSWORD_WIFI_ANDA";
    const char* SERVER_BASE_URL = "http://192.168.1.XXX:8000"; // IP Laptop Anda
+   const char* IOT_API_KEY   = "SAMA_DENGAN_GEARSENSE_IOT_API_KEY_DI_ENV";
    ```
 5. Pilih Board: **ESP32 Dev Module** dan Port COM yang sesuai.
 6. Klik **Upload**. Pantau proses melalui Serial Monitor (Baud Rate: `115200`).
@@ -161,6 +164,7 @@ Buka browser pada: `http://localhost:8000` (atau IP laptop Anda pada jaringan lo
 ## 📡 Dokumentasi Endpoint Telemetri Sensor
 
 * **Endpoint:** `POST /api/telemetry`
+* **Header Wajib:** `Content-Type: application/json`, `X-API-KEY: <GEARSENSE_IOT_API_KEY>`
 * **Format:** `application/json`
 * **Contoh Payload:**
 ```json

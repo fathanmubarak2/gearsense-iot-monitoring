@@ -562,7 +562,7 @@
 </head>
 <body>
 @php
-    $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+    $currentRole = session('gearsense_role', 'OPERATOR');
     $isAdmin = ($currentRole === 'ADMINISTRATOR');
 @endphp
 
@@ -1081,8 +1081,8 @@
         const nodeSel = document.getElementById('scopeNodeSelect');
         const selectedNode = nodeSel ? nodeSel.value : 'ALL';
         const url = selectedNode && selectedNode !== 'ALL'
-          ? `/api/telemetry/latest?node_code=${encodeURIComponent(selectedNode)}`
-          : '/api/telemetry/latest';
+          ? `/telemetry/latest?node_code=${encodeURIComponent(selectedNode)}`
+          : '/telemetry/latest';
         const response = await fetch(url);
         if (!response.ok) return;
         const json = await response.json();

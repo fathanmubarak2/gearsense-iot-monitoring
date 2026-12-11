@@ -100,14 +100,18 @@ Buka **Sketch** $\rightarrow$ **Include Library** $\rightarrow$ **Manage Librari
 2. **`Adafruit Unified Sensor`** (oleh Adafruit)
 3. **`ArduinoJson`** (oleh Benoit Blanchon - versi 6 atau 7)
 
-### Langkah 3: Konfigurasi Parameter WiFi & IP Server
-Buka file `firmware/gearsense_firmware/gearsense_firmware.ino`, lalu sesuaikan baris 12–17:
+### Langkah 3: Konfigurasi Parameter WiFi, IP Server & API Key
+Salin file template `firmware/gearsense_firmware/secrets.example.h` menjadi `firmware/gearsense_firmware/secrets.h` (file `secrets.h` sudah masuk `.gitignore` agar kredensial tidak ter-push ke repositori), lalu isi nilainya:
 ```cpp
-const char* WIFI_SSID     = "NAMA_WIFI_HOTSPOT_ANDA";
-const char* WIFI_PASSWORD = "PASSWORD_WIFI_ANDA";
+#define GEARSENSE_WIFI_SSID       "NAMA_WIFI_HOTSPOT_ANDA"
+#define GEARSENSE_WIFI_PASSWORD   "PASSWORD_WIFI_ANDA"
 
 // Cek IP Laptop Anda di Terminal Windows dengan perintah 'ipconfig'
-const char* SERVER_BASE_URL = "http://192.168.1.100:8000"; 
+#define GEARSENSE_SERVER_BASE_URL "http://192.168.1.100:8000"
+#define GEARSENSE_NODE_CODE       "ESP32-GEARSENSE-01"
+
+// Harus sama persis dengan GEARSENSE_IOT_API_KEY di file .env server
+#define GEARSENSE_IOT_API_KEY     "API_KEY_IOT_DARI_ENV"
 ```
 
 ### Langkah 4: Upload Firmware ke ESP32

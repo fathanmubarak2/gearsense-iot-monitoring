@@ -667,7 +667,7 @@
   $activePage = $active ?? $currentRoute;
 
   // Deteksi role: Administrator vs Operator/User (Murni berdasarkan sesi login yang sah)
-  $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+  $currentRole = session('gearsense_role', 'OPERATOR');
   $isAdmin = ($currentRole === 'ADMINISTRATOR');
   $currentUser = session('gearsense_user', ($isAdmin ? 'Administrator Sistem' : 'Operator'));
 @endphp

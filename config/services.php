@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'gearsense_iot' => [
+        'api_key' => env('GEARSENSE_IOT_API_KEY'),
+    ],
+
 ];

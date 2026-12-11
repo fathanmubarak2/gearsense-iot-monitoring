@@ -24,7 +24,10 @@ class TelegramController extends Controller
             $recipients = collect([]);
         }
 
-        return view('konfigurasi-telegram', compact('config', 'recipients'));
+        $hasBotToken = !empty($config && $config->bot_token);
+        $maskedBotToken = $config ? $config->masked_token : '';
+
+        return view('konfigurasi-telegram', compact('config', 'recipients', 'hasBotToken', 'maskedBotToken'));
     }
 
     /**
@@ -47,8 +50,8 @@ class TelegramController extends Controller
 
         $config = TelegramConfig::firstOrCreate(['id' => 1]);
 
-        if (array_key_exists('bot_token', $validated) && $validated['bot_token'] !== null) {
-            $config->bot_token = trim($validated['bot_token']);
+        if (array_key_exists('bot_token', $validated) && trim((string) $validated['bot_token']) !== '') {
+            $config->bot_token = trim((string) $validated['bot_token']);
         }
         if (array_key_exists('bot_username', $validated) && $validated['bot_username'] !== null) {
             $config->bot_username = trim($validated['bot_username']);
@@ -87,9 +90,11 @@ class TelegramController extends Controller
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
-                'success' => true,
-                'message' => 'Konfigurasi Telegram & parameter alert berhasil disimpan ke database.',
-                'data'    => $config,
+                'success'          => true,
+                'message'          => 'Konfigurasi Telegram & parameter alert berhasil disimpan ke database.',
+                'has_bot_token'    => !empty($config->bot_token),
+                'masked_bot_token' => $config->masked_token,
+                'data'             => $config,
             ]);
         }
 

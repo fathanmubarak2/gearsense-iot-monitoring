@@ -1,5 +1,5 @@
 @php
-  $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+  $currentRole = session('gearsense_role', 'OPERATOR');
   $isAdmin = ($currentRole === 'ADMINISTRATOR');
 
   if (!isset($nodes)) {
@@ -1256,13 +1256,18 @@
       document.getElementById('snippetTitleCode').innerText = nodeCode;
       document.getElementById('snippetUnitName').innerText = nodeName;
       const hostUrl = window.location.origin;
+      const iotApiKey = @json(config('services.gearsense_iot.api_key', ''));
       const code =
 `// Identitas Unik Node ESP32 (${nodeName})
 const char* NODE_CODE   = "${nodeCode}";
 const char* SERVER_URL  = "${hostUrl}/api/telemetry";
+const char* IOT_API_KEY = "${iotApiKey}";
 const uint8_t I2C_ADDR  = ${i2cAddr};
 
-// Payload JSON yang dikirim ke Server tiap 1 detik (50 Hz window, 3 fitur terpilih TA):
+// Header wajib pada HTTP POST ESP32:
+// http.addHeader("X-API-KEY", IOT_API_KEY);
+
+// Payload JSON yang dikirim ke Server tiap 1 detik (50 Hz window, 3 fitur terpilih):
 // { "node_code": "${nodeCode}", "wamp_z": ..., "p2p_z": ..., "wamp_y": ..., "fis_score": ..., "condition": "NORMAL" }`;
       document.getElementById('snippetCodeContent').innerText = code;
       document.getElementById('snippetModalBackdrop').classList.add('show');

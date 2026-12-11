@@ -8,9 +8,11 @@
           $recipients = collect([]);
       }
   }
-  $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+  $currentRole = session('gearsense_role', 'OPERATOR');
   $isAdmin = ($currentRole === 'ADMINISTRATOR');
   $currentUser = session('gearsense_user', ($isAdmin ? 'Administrator Sistem' : 'Operator'));
+  $hasBotToken = $hasBotToken ?? !empty($config && $config->bot_token);
+  $maskedBotToken = $maskedBotToken ?? ($config ? $config->masked_token : '');
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -612,17 +614,23 @@
 
           <form id="formTelegramConfig" onsubmit="event.preventDefault(); saveConfig();">
             <div class="form-group">
-              <label class="form-label" for="inputBotToken">
-                Bot Token API
-              </label>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                <label class="form-label" for="inputBotToken" style="margin-bottom: 0;">
+                  Bot Token API
+                </label>
+                <span id="botTokenStatusBadge" style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: {{ $hasBotToken ? '#dcfce7' : '#f1f5f9' }}; color: {{ $hasBotToken ? '#166534' : '#64748b' }};">
+                  {{ $hasBotToken ? 'Token Tersimpan' : 'Belum Diatur' }}
+                </span>
+              </div>
               <div style="position: relative;">
                 <input type="password" id="inputBotToken" class="form-input" style="padding-right: 42px; font-family: monospace;" 
-                       value="{{ $config ? $config->bot_token : '' }}" placeholder="Contoh: 7129845120:AAHq_3uXk-...">
-                <button type="button" onclick="toggleTokenView()" style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; color: #64748b;">
+                       value="" autocomplete="new-password"
+                       placeholder="{{ $hasBotToken ? 'Token tersimpan (' . $maskedBotToken . ') — isi hanya untuk mengganti' : 'Contoh: 7129845120:AAHq_3uXk-...' }}">
+                <button type="button" onclick="toggleTokenView()" style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; color: #64748b;" title="Lihat/Sembunyikan input token baru">
                   <i data-lucide="eye" id="tokenViewIcon" style="width: 18px; height: 18px;"></i>
                 </button>
               </div>
-              <span class="form-help">Token resmi yang Anda dapatkan saat membuat bot di Telegram melalui @BotFather.</span>
+              <span class="form-help">Token resmi dari @BotFather. Demi keamanan, token tersimpan tidak dikirim ke HTML — kosongkan kolom ini jika tidak ingin mengganti token.</span>
             </div>
 
             <div class="form-group">
@@ -877,12 +885,25 @@
       saveConfig(false);
     }
 
+    let hasSavedBotToken = {{ $hasBotToken ? 'true' : 'false' }};
+
     function saveConfig(showFeedback = true) {
-      const token = document.getElementById('inputBotToken').value.trim();
+      const tokenInput = document.getElementById('inputBotToken');
+      const token = tokenInput ? tokenInput.value.trim() : '';
       const username = document.getElementById('inputBotUsername').value.trim();
       const statusMonitoring = document.getElementById('checkStatusMonitoring').checked;
       const notifyScoring = document.getElementById('checkNotifyScoring').checked;
       const notifyDamaged = document.getElementById('checkNotifyDamaged').checked;
+
+      const payload = {
+        bot_username: username,
+        status_monitoring: statusMonitoring,
+        notify_on_scoring: notifyScoring,
+        notify_on_damaged: notifyDamaged
+      };
+      if (token !== '') {
+        payload.bot_token = token;
+      }
 
       fetch('{{ route("telegram.save-config") }}', {
         method: 'POST',
@@ -891,22 +912,30 @@
           'X-CSRF-TOKEN': '{{ csrf_token() }}',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({
-          bot_token: token,
-          bot_username: username,
-          status_monitoring: statusMonitoring,
-          notify_on_scoring: notifyScoring,
-          notify_on_damaged: notifyDamaged
-        })
+        body: JSON.stringify(payload)
       })
       .then(res => res.json())
       .then(data => {
-        if (showFeedback) {
-          if (data.success) {
-            showToast('Pengaturan bot Telegram berhasil disimpan!', 'success');
-          } else {
-            showToast(data.message || 'Gagal menyimpan pengaturan.', 'error');
+        if (data && data.success) {
+          if (typeof data.has_bot_token !== 'undefined') {
+            hasSavedBotToken = !!data.has_bot_token;
+            const badge = document.getElementById('botTokenStatusBadge');
+            if (badge) {
+              badge.textContent = hasSavedBotToken ? 'Token Tersimpan' : 'Belum Diatur';
+              badge.style.background = hasSavedBotToken ? '#dcfce7' : '#f1f5f9';
+              badge.style.color = hasSavedBotToken ? '#166534' : '#64748b';
+            }
+            if (tokenInput && hasSavedBotToken) {
+              tokenInput.value = '';
+              tokenInput.type = 'password';
+              tokenInput.placeholder = `Token tersimpan (${data.masked_bot_token || '••••••••'}) — isi hanya untuk mengganti`;
+            }
           }
+          if (showFeedback) {
+            showToast('Pengaturan bot Telegram berhasil disimpan!', 'success');
+          }
+        } else if (showFeedback) {
+          showToast((data && data.message) || 'Gagal menyimpan pengaturan.', 'error');
         }
       })
       .catch(err => {
@@ -916,11 +945,16 @@
 
     function testDispatchMsg(targetChatId = null) {
       const token = document.getElementById('inputBotToken').value.trim();
-      if (!token) {
+      if (!token && !hasSavedBotToken) {
         showToast('Isi Bot Token terlebih dahulu sebelum menguji pesan.', 'error');
         return;
       }
       showToast('Mengirim pesan uji coba ke Telegram...', 'info');
+
+      const testPayload = { chat_id: targetChatId };
+      if (token !== '') {
+        testPayload.bot_token = token;
+      }
 
       fetch('{{ route("telegram.test-dispatch") }}', {
         method: 'POST',
@@ -929,10 +963,7 @@
           'X-CSRF-TOKEN': '{{ csrf_token() }}',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({
-          bot_token: token,
-          chat_id: targetChatId
-        })
+        body: JSON.stringify(testPayload)
       })
       .then(res => res.json())
       .then(data => {

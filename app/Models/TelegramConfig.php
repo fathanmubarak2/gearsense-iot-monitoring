@@ -21,6 +21,10 @@ class TelegramConfig extends Model
         'quiet_hours_end',
     ];
 
+    protected $hidden = [
+        'bot_token',
+    ];
+
     protected $casts = [
         'alert_threshold_g'    => 'float',
         'status_monitoring'    => 'boolean',
@@ -28,6 +32,22 @@ class TelegramConfig extends Model
         'notify_on_damaged'    => 'boolean',
         'notify_on_disconnect' => 'boolean',
     ];
+
+    /**
+     * Kembalikan versi tersamar dari token bot agar token asli tidak pernah dikirim ke browser.
+     */
+    public function getMaskedTokenAttribute(): string
+    {
+        $token = trim((string) ($this->bot_token ?? ''));
+        if ($token === '') {
+            return '';
+        }
+        $len = strlen($token);
+        if ($len <= 10) {
+            return str_repeat('*', $len);
+        }
+        return substr($token, 0, 6) . '••••••••' . substr($token, -4);
+    }
 
     public function recipients()
     {

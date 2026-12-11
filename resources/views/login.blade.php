@@ -519,6 +519,7 @@
               <input 
                 type="text" 
                 id="usernameInput" name="username" 
+                value="{{ old('username') }}"
                 class="input-field" 
                 placeholder="Masukan username anda" 
                 required 

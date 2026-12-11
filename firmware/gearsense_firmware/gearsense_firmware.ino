@@ -4,20 +4,17 @@
 #include <Adafruit_Sensor.h>
 #include <Adafruit_ADXL345_U.h>
 #include <ArduinoJson.h>
+#include "secrets.h"
 
 /* =========================================================================================
  * 1. PENGATURAN KONEKSI WIFI & ALAMAT SERVER WEB LARAVEL
  * ========================================================================================= */
-// Ganti dengan Nama (SSID) dan Password Hotspot HP / WiFi Anda
-const char* WIFI_SSID     = "DESKTOP-63TMT41 4341";
-const char* WIFI_PASSWORD = "R236(k89";
-
-// Masukkan IP Laptop Anda (Cek di PowerShell / CMD dengan mengetik 'ipconfig')
-// Contoh: "http://192.168.1.10:8000" (Gunakan port 8000 default Laravel)
-const char* SERVER_BASE_URL = "http://192.168.137.1:8000";
-
-// Identitas Node Sensor (Sesuai database Gearsense)
-const char* NODE_CODE       = "ESP32-GEARSENSE-01";
+// Kredensial dibaca dari file lokal "secrets.h" (salin dari "secrets.example.h", tidak di-commit ke Git)
+const char* WIFI_SSID       = GEARSENSE_WIFI_SSID;
+const char* WIFI_PASSWORD   = GEARSENSE_WIFI_PASSWORD;
+const char* SERVER_BASE_URL = GEARSENSE_SERVER_BASE_URL;
+const char* NODE_CODE       = GEARSENSE_NODE_CODE;
+const char* IOT_API_KEY     = GEARSENSE_IOT_API_KEY;
 
 /* =========================================================================================
  * 2. KONFIGURASI PIN & SENSOR
@@ -139,7 +136,6 @@ void setup() {
 
   Serial.println("\n============================================================");
   Serial.println("  GEARSENSE IoT: Node Pemantau Getaran Roda Gigi (ESP32)   ");
-  Serial.println("  Fakultas Teknologi Informasi - Universitas YARSI          ");
   Serial.println("============================================================");
 
   pinMode(LED_INDICATOR_PIN, OUTPUT);
@@ -269,6 +265,7 @@ void loop() {
     http.begin(endpoint);
     http.addHeader("Content-Type", "application/json");
     http.addHeader("Accept", "application/json");
+    http.addHeader("X-API-KEY", IOT_API_KEY);
     http.setTimeout(3000);
 
     StaticJsonDocument<512> doc;

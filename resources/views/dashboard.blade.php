@@ -485,6 +485,121 @@
       line-height: 1.4;
     }
 
+    .incident-log-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .incident-log-item.is-open {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .incident-log-item.is-critical.is-open {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .incident-log-item.is-resolved {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.92;
+    }
+
+    .incident-log-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .incident-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .incident-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .incident-status-badge.open {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .incident-status-badge.resolved {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .open-incident-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .incident-filter-select {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+
+    .btn-resolve-incident {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      background: #0d8a7c;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-resolve-incident:hover:not(:disabled) {
+      background: #0f766e;
+    }
+
+    .btn-resolve-incident:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .bullet-point {
       color: #0f172a;
       font-size: 16px;
@@ -560,7 +675,7 @@
 </head>
 <body>
 @php
-    $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+    $currentRole = session('gearsense_role', 'OPERATOR');
     $isAdmin = ($currentRole === 'ADMINISTRATOR');
 @endphp
 
@@ -807,28 +922,83 @@
           </div>
         </div>
 
-        <!-- KOLOM KANAN: LOG AKTIVITAS -->
+        <!-- KOLOM KANAN: LOG AKTIVITAS & MANAJEMEN INSIDEN -->
+        @php
+          if (!isset($dbIncidents)) {
+              try {
+                  $dbIncidents = \App\Http\Controllers\IncidentController::buildDashboardIncidentsQuery(null, 'ALL')->take(15)->get();
+              } catch (\Throwable $e) {
+                  $dbIncidents = collect([]);
+              }
+          }
+          $incidentItems = collect($dbIncidents)->map(function ($inc) {
+              return is_array($inc) ? $inc : \App\Http\Controllers\IncidentController::formatIncidentPayload($inc);
+          })->values()->all();
+          $resolvedOpenCount = isset($openIncidentsCount)
+              ? (int) $openIncidentsCount
+              : collect($incidentItems)->where('is_resolved', false)->count();
+        @endphp
         <div class="info-card">
-          <div class="info-card-header">
-            <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #0d8a7c;"></i><span>LOG AKTIVITAS &amp; PERINGATAN TERAKHIR</span>
+          <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+              <span>LOG AKTIVITAS &amp; INSIDEN TERAKHIR</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span id="openIncidentBadge" class="open-incident-count-badge" style="{{ $resolvedOpenCount > 0 ? 'background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;' : 'background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;' }}">
+                {{ $resolvedOpenCount }} OPEN
+              </span>
+              <select id="incidentStatusFilter" class="incident-filter-select" onchange="refreshDashboardIncidents(true)" aria-label="Filter status insiden">
+                <option value="ALL">Semua Status</option>
+                <option value="OPEN">OPEN</option>
+                <option value="RESOLVED">RESOLVED</option>
+              </select>
+            </div>
           </div>
 
-          <ul class="activity-log-list">
-            @php
-              $dbIncidents = \App\Models\IncidentLog::orderBy('id', 'desc')->take(5)->get();
-            @endphp
-            @forelse($dbIncidents as $inc)
-              <li class="activity-log-item">
-                <span class="bullet-point" style="color: {{ $inc->severity === 'CRITICAL' ? '#ef4444' : '#f59e0b' }}; font-weight: bold;">&bull;</span>
-                <span>{{ $inc->created_at ? $inc->created_at->format('H:i:s') : date('H:i:s') }} - [{{ $inc->condition_detected }}] Anomali {{ $inc->incident_code }} &bull; Peak {{ number_format($inc->peak_acceleration_g, 3) }}g &bull; {{ \Illuminate\Support\Str::limit($inc->prescriptive_action, 55) }}</span>
+          <ul class="activity-log-list" id="incidentLogList">
+            @forelse($incidentItems as $inc)
+              @php
+                $isResolved = !empty($inc['is_resolved']) || (($inc['status'] ?? 'OPEN') === 'RESOLVED');
+                $isCritical = (($inc['severity'] ?? '') === 'CRITICAL' || ($inc['condition_detected'] ?? '') === 'DAMAGED');
+                $dotColor = $isResolved ? '#10b981' : ($isCritical ? '#ef4444' : '#f59e0b');
+              @endphp
+              <li class="incident-log-item {{ $isResolved ? 'is-resolved' : 'is-open' }} {{ $isCritical ? 'is-critical' : '' }}" data-incident-id="{{ $inc['id'] }}">
+                <div class="incident-log-main">
+                  <span class="bullet-point" style="color: {{ $dotColor }}; font-weight: bold;">&bull;</span>
+                  <div style="min-width: 0;">
+                    <div class="incident-meta-row">
+                      <span class="incident-status-badge {{ $isResolved ? 'resolved' : 'open' }}">{{ $inc['status'] }}</span>
+                      <span style="font-weight: 800; color: #0f172a;">[{{ $inc['condition_detected'] }}]</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #334155;">{{ $inc['incident_code'] }}</span>
+                      <span style="font-size: 11.5px; color: #64748b; font-weight: 600;">&bull; {{ $inc['node_code'] }} &bull; {{ $inc['started_at_wib'] }} WIB</span>
+                    </div>
+                    <div style="font-weight: 600; color: #334155;">
+                      Peak {{ number_format((float) $inc['peak_acceleration_g'], 3) }}g &bull; {{ \Illuminate\Support\Str::limit($inc['prescriptive_action'], 85) }}
+                    </div>
+                    @if($isResolved)
+                      <div style="font-size: 11px; font-weight: 700; color: #059669; margin-top: 3px;">
+                        &#10003; Ditangani oleh {{ $inc['resolved_by'] ?: 'Teknisi' }}@if(!empty($inc['resolved_at_wib'])) pada {{ $inc['resolved_at_wib'] }} WIB @endif
+                      </div>
+                    @endif
+                  </div>
+                </div>
+                @if(!$isResolved)
+                  <button type="button" class="btn-resolve-incident" onclick="resolveDashboardIncident({{ (int) $inc['id'] }}, this)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Tandai Selesai</span>
+                  </button>
+                @endif
               </li>
             @empty
               <li class="activity-log-item" id="emptyActivityLogItem">
                 <span class="bullet-point" style="color: #10b981; font-weight: bold;">&bull;</span>
-                <span>{{ date('H:i:s') }} - Sistem Gearsense aktif &bull; Transmisi beroperasi optimal tanpa insiden</span>
+                <span>{{ \Carbon\Carbon::now('Asia/Jakarta')->format('H:i:s') }} WIB - Sistem Gearsense aktif &bull; Transmisi beroperasi optimal tanpa insiden</span>
               </li>
             @endforelse
           </ul>
+
+          <ul class="activity-log-list" id="transientActivityList" style="display: none; max-height: 76px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0;"></ul>
         </div>
 
       </div>
@@ -996,6 +1166,7 @@
 
     function onDashboardNodeChange() {
       fetchLiveTelemetryDashboard();
+      refreshDashboardIncidents(true);
     }
 
     async function fetchLiveTelemetryDashboard() {
@@ -1004,8 +1175,8 @@
       try {
         const nodeCode = getSelectedDashboardNode();
         const url = nodeCode && nodeCode !== 'ALL'
-          ? `/api/telemetry/latest?node_code=${encodeURIComponent(nodeCode)}`
-          : '/api/telemetry/latest';
+          ? `/telemetry/latest?node_code=${encodeURIComponent(nodeCode)}`
+          : '/telemetry/latest';
         const response = await fetch(url);
         if (!response.ok) return;
         const data = await response.json();
@@ -1147,8 +1318,14 @@
           // Catat ke activity log jika kondisi berubah
           if (previousCondition && previousCondition !== latestTelemetryState.condition) {
             appendActivityLog('Klasifikasi Roda Gigi berubah: ' + previousCondition + ' &rarr; ' + latestTelemetryState.condition + ' &bull; WA_z: ' + latestTelemetryState.wampZ + ', P2P_z: ' + latestTelemetryState.p2pZ.toFixed(4) + 'g, WA_y: ' + latestTelemetryState.wampY);
+            if (latestTelemetryState.condition === 'SCORING' || latestTelemetryState.condition === 'DAMAGED') {
+              refreshDashboardIncidents(true);
+            }
           }
           previousCondition = latestTelemetryState.condition;
+
+          // Sinkronkan daftar insiden secara berkala (setiap ~3 detik)
+          refreshDashboardIncidents(false);
 
         } else {
           // Hardware OFFLINE / STANDBY: Redupkan semua kartu kondisi (tidak ada yang aktif)
@@ -1234,16 +1411,186 @@
       }
     }
 
-    function appendActivityLog(msg) {
-      const list = document.querySelector('.activity-log-list');
+    window.dashboardIncidents = @json($incidentItems);
+    let lastIncidentRefreshAt = Date.now();
+    let isRefreshingIncidents = false;
+
+    function escapeIncidentHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateOpenIncidentBadge(openCount) {
+      const badge = document.getElementById('openIncidentBadge');
+      if (!badge) return;
+      const count = Math.max(0, parseInt(openCount, 10) || 0);
+      badge.textContent = count + ' OPEN';
+      if (count > 0) {
+        badge.style.background = '#fee2e2';
+        badge.style.color = '#991b1b';
+        badge.style.border = '1px solid #fecaca';
+      } else {
+        badge.style.background = '#ecfdf5';
+        badge.style.color = '#065f46';
+        badge.style.border = '1px solid #a7f3d0';
+      }
+    }
+
+    function renderDashboardIncidents(incidents, openCount) {
+      const list = document.getElementById('incidentLogList');
       if (!list) return;
 
-      // Hapus status default kosong jika ada
-      const emptyItem = document.getElementById('emptyActivityLogItem');
-      if (emptyItem) {
-        emptyItem.remove();
+      if (typeof openCount !== 'undefined') {
+        updateOpenIncidentBadge(openCount);
       }
 
+      if (!Array.isArray(incidents) || incidents.length === 0) {
+        const statusFilterEl = document.getElementById('incidentStatusFilter');
+        const filterVal = statusFilterEl ? statusFilterEl.value : 'ALL';
+        const emptyText = filterVal === 'OPEN'
+          ? 'Tidak ada insiden berstatus OPEN saat ini. Semua aman!'
+          : (filterVal === 'RESOLVED'
+            ? 'Belum ada insiden yang ditandai RESOLVED.'
+            : 'Sistem Gearsense aktif &bull; Transmisi beroperasi optimal tanpa insiden');
+        list.innerHTML = '<li class="activity-log-item" id="emptyActivityLogItem">'
+          + '<span class="bullet-point" style="color: #10b981; font-weight: bold;">&bull;</span>'
+          + '<span>' + emptyText + '</span></li>';
+        return;
+      }
+
+      list.innerHTML = incidents.map(function(inc) {
+        const status = String(inc.status || 'OPEN').toUpperCase();
+        const isResolved = !!inc.is_resolved || status === 'RESOLVED';
+        const condition = String(inc.condition_detected || 'SCORING').toUpperCase();
+        const isCritical = String(inc.severity || '').toUpperCase() === 'CRITICAL' || condition === 'DAMAGED';
+        const dotColor = isResolved ? '#10b981' : (isCritical ? '#ef4444' : '#f59e0b');
+        const peakStr = (Number(inc.peak_acceleration_g) || 0).toFixed(3);
+        const adviceRaw = String(inc.prescriptive_action || '');
+        const adviceShort = adviceRaw.length > 85 ? adviceRaw.slice(0, 82) + '...' : adviceRaw;
+
+        const resolvedHtml = isResolved
+          ? '<div style="font-size: 11px; font-weight: 700; color: #059669; margin-top: 3px;">'
+            + '&#10003; Ditangani oleh ' + escapeIncidentHtml(inc.resolved_by || 'Teknisi')
+            + (inc.resolved_at_wib ? ' pada ' + escapeIncidentHtml(inc.resolved_at_wib) + ' WIB' : '')
+            + '</div>'
+          : '';
+
+        const actionBtnHtml = !isResolved
+          ? '<button type="button" class="btn-resolve-incident" onclick="resolveDashboardIncident(' + Number(inc.id) + ', this)">'
+            + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            + '<span>Tandai Selesai</span></button>'
+          : '';
+
+        return '<li class="incident-log-item ' + (isResolved ? 'is-resolved' : 'is-open') + (isCritical ? ' is-critical' : '') + '" data-incident-id="' + Number(inc.id) + '">'
+          + '<div class="incident-log-main">'
+          + '<span class="bullet-point" style="color: ' + dotColor + '; font-weight: bold;">&bull;</span>'
+          + '<div style="min-width: 0;">'
+          + '<div class="incident-meta-row">'
+          + '<span class="incident-status-badge ' + (isResolved ? 'resolved' : 'open') + '">' + escapeIncidentHtml(status) + '</span>'
+          + '<span style="font-weight: 800; color: #0f172a;">[' + escapeIncidentHtml(condition) + ']</span>'
+          + '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11.5px; font-weight: 700; color: #334155;">' + escapeIncidentHtml(inc.incident_code) + '</span>'
+          + '<span style="font-size: 11.5px; color: #64748b; font-weight: 600;">&bull; ' + escapeIncidentHtml(inc.node_code) + ' &bull; ' + escapeIncidentHtml(inc.started_at_wib || '') + ' WIB</span>'
+          + '</div>'
+          + '<div style="font-weight: 600; color: #334155;">Peak ' + peakStr + 'g &bull; ' + escapeIncidentHtml(adviceShort) + '</div>'
+          + resolvedHtml
+          + '</div></div>'
+          + actionBtnHtml
+          + '</li>';
+      }).join('');
+    }
+
+    async function refreshDashboardIncidents(force) {
+      if (isRefreshingIncidents || document.hidden) return;
+      const now = Date.now();
+      if (!force && (now - lastIncidentRefreshAt) < 3000) return;
+
+      isRefreshingIncidents = true;
+      lastIncidentRefreshAt = now;
+      try {
+        const nodeCode = getSelectedDashboardNode();
+        const statusFilterEl = document.getElementById('incidentStatusFilter');
+        const statusFilter = statusFilterEl ? statusFilterEl.value : 'ALL';
+        const url = '/incidents?node_code=' + encodeURIComponent(nodeCode || 'ALL')
+          + '&status=' + encodeURIComponent(statusFilter || 'ALL')
+          + '&limit=15';
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.success) {
+          window.dashboardIncidents = data.incidents || [];
+          renderDashboardIncidents(window.dashboardIncidents, data.open_count);
+        }
+      } catch (err) {
+      } finally {
+        isRefreshingIncidents = false;
+      }
+    }
+
+    async function resolveDashboardIncident(incidentId, btnEl) {
+      if (!incidentId) return;
+      const originalHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Menyimpan...';
+      }
+
+      try {
+        const nodeCode = getSelectedDashboardNode();
+        const res = await fetch('/incidents/' + encodeURIComponent(incidentId) + '/resolve', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+          },
+          body: JSON.stringify({ node_code: nodeCode || 'ALL' })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.success) {
+          throw new Error((data && data.message) || 'Gagal menandai insiden selesai.');
+        }
+
+        if (data.incident) {
+          const updatedId = Number(data.incident.id);
+          window.dashboardIncidents = (window.dashboardIncidents || []).map(function(item) {
+            return Number(item.id) === updatedId ? data.incident : item;
+          });
+          // Urutkan ulang OPEN di atas RESOLVED jika filter ALL, atau buang jika filter OPEN
+          const statusFilterEl = document.getElementById('incidentStatusFilter');
+          const filterVal = statusFilterEl ? statusFilterEl.value : 'ALL';
+          if (filterVal === 'OPEN') {
+            window.dashboardIncidents = window.dashboardIncidents.filter(function(item) {
+              return !item.is_resolved && String(item.status).toUpperCase() !== 'RESOLVED';
+            });
+          } else {
+            window.dashboardIncidents.sort(function(a, b) {
+              const ar = a.is_resolved ? 1 : 0;
+              const br = b.is_resolved ? 1 : 0;
+              if (ar !== br) return ar - br;
+              return Number(b.id) - Number(a.id);
+            });
+          }
+          renderDashboardIncidents(window.dashboardIncidents, data.open_count);
+        }
+        await refreshDashboardIncidents(true);
+      } catch (err) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+        alert(err && err.message ? err.message : 'Gagal memperbarui status insiden.');
+      }
+    }
+
+    function appendActivityLog(msg) {
+      const list = document.getElementById('transientActivityList');
+      if (!list) return;
+
+      list.style.display = 'flex';
       const now = new Date();
       const timeStr = ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2) + ':' + ('0'+now.getSeconds()).slice(-2);
       const li = document.createElement('li');
@@ -1255,8 +1602,8 @@
         list.appendChild(li);
       }
 
-      // Batasi tepat 5 data log terakhir agar tidak menumpuk ke bawah
-      while (list.children.length > 5) {
+      // Batasi tepat 3 notifikasi transien terbaru agar log DB insiden tetap utuh
+      while (list.children.length > 3) {
         list.removeChild(list.lastChild);
       }
     }

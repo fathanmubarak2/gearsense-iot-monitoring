@@ -15,3 +15,5 @@ yarn-error.log
 /.vscode
 
 .vercel
+firmware/gearsense_firmware/secrets.h
+**/secrets.h

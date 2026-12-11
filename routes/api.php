@@ -16,21 +16,24 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-// Endpoint penerimaan data telemetri getaran dari node ESP32 (HTTP POST JSON)
-Route::post('/telemetry', [TelemetryController::class, 'store'])
-    ->withoutMiddleware('throttle:api')
-    ->name('api.telemetry.store');
-
-// Alias v1 untuk kompabilitas firmware mikrokontroler
-Route::post('/v1/telemetry', [TelemetryController::class, 'store'])
-    ->withoutMiddleware('throttle:api');
-
-// Endpoint untuk polling telemetri terkini oleh dashboard real-time
-Route::get('/telemetry/latest', [TelemetryController::class, 'latest'])
-    ->withoutMiddleware('throttle:api')
-    ->name('api.telemetry.latest');
-
 use App\Http\Controllers\DeviceController;
 
-// Endpoint instruksi dua arah untuk dibaca oleh ESP32 (kontrol motor & status)
-Route::get('/device/command', [DeviceController::class, 'getCommand'])->name('api.device.command');
+// Endpoint IoT Terproteksi X-API-KEY Perangkat ESP32
+Route::middleware('gearsense.iot_key')->group(function () {
+    // Endpoint penerimaan data telemetri getaran dari node ESP32 (HTTP POST JSON)
+    Route::post('/telemetry', [TelemetryController::class, 'store'])
+        ->withoutMiddleware('throttle:api')
+        ->name('api.telemetry.store');
+
+    // Alias v1 untuk kompabilitas firmware mikrokontroler
+    Route::post('/v1/telemetry', [TelemetryController::class, 'store'])
+        ->withoutMiddleware('throttle:api');
+
+    // Endpoint untuk polling telemetri terkini (jika diakses oleh klien IoT dengan API Key)
+    Route::get('/telemetry/latest', [TelemetryController::class, 'latest'])
+        ->withoutMiddleware('throttle:api')
+        ->name('api.telemetry.latest');
+
+    // Endpoint instruksi dua arah untuk dibaca oleh ESP32 (kontrol motor & status)
+    Route::get('/device/command', [DeviceController::class, 'getCommand'])->name('api.device.command');
+});

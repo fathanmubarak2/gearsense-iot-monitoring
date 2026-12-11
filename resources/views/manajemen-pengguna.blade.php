@@ -1,5 +1,5 @@
 @php
-  $currentRole = session('gearsense_role', 'ADMINISTRATOR');
+  $currentRole = session('gearsense_role', 'OPERATOR');
   $isAdmin = ($currentRole === 'ADMINISTRATOR');
 
   if (!isset($dbUsers)) {

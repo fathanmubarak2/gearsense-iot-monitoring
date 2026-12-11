@@ -317,6 +317,111 @@ class TelemetryController extends Controller
     }
 
     /**
+     * Helper: format satu baris telemetri untuk tampilan tabel riwayat & JSON API.
+     */
+    protected function formatTelemetryRow(VibrationTelemetry $t): array
+    {
+        $timeWib = $t->recorded_at ? $t->recorded_at->copy()->setTimezone('Asia/Jakarta') : null;
+        $cond = $t->condition;
+        $condText = ($cond === 'DAMAGED') ? 'RUSAK' : (($cond === 'SCORING') ? 'TERKIKIS' : 'NORMAL');
+        $condBg = ($cond === 'DAMAGED') ? '#fee2e2' : (($cond === 'SCORING') ? '#fef3c7' : '#ccfbf1');
+        $condColor = ($cond === 'DAMAGED') ? '#dc2626' : (($cond === 'SCORING') ? '#d97706' : '#0d8a7c');
+        $condBorder = ($cond === 'DAMAGED') ? '#ef4444' : (($cond === 'SCORING') ? '#f59e0b' : '#14b8a6');
+        $sessionId = '#GS-' . ($timeWib ? $timeWib->format('Ymd-Hi') : '20261031-1420') . '-' . str_pad($t->id, 3, '0', STR_PAD_LEFT);
+        $timeFormatted = $timeWib ? $timeWib->translatedFormat('d M Y, H:i:s') : '-';
+
+        $wz = (float)$t->wamp_z;
+        $wy = (float)$t->wamp_y;
+        return [
+            'id'               => $t->id,
+            'node_code'        => $t->node_code ?? 'ESP32-GEARSENSE-01',
+            'session_id'       => $sessionId,
+            'time_formatted'   => $timeFormatted,
+            'time_clock'       => $timeWib ? $timeWib->format('H:i:s') : '00:00:00',
+            'p2p_z'            => number_format((float)$t->p2p_z, 4),
+            'p2p_z_num'        => round((float)$t->p2p_z, 4),
+            'wamp_z'           => (fmod($wz, 1.0) === 0.0) ? (string)(int)$wz : number_format($wz, 2),
+            'wamp_y'           => (fmod($wy, 1.0) === 0.0) ? (string)(int)$wy : number_format($wy, 2),
+            'condition'        => $cond,
+            'condition_text'   => $condText,
+            'cond_bg'          => $condBg,
+            'cond_color'       => $condColor,
+            'cond_border'      => $condBorder,
+            'confidence_score' => number_format((float)$t->confidence_score, 1),
+        ];
+    }
+
+    /**
+     * Helper: susun query tabel riwayat seluruh database berdasarkan node, rentang, status, dan pencarian teks.
+     */
+    protected function buildHistoryTableQuery(string $selectedNode, string $range, string $status, string $search)
+    {
+        $query = VibrationTelemetry::orderBy('id', 'desc');
+
+        if ($selectedNode !== '' && strtoupper($selectedNode) !== 'ALL') {
+            $query->where('node_code', $selectedNode);
+        }
+
+        if ($range === 'today') {
+            $query->whereDate('recorded_at', Carbon::today());
+        } elseif ($range === '7d' || $range === 'week') {
+            $query->where('recorded_at', '>=', Carbon::now()->subDays(7));
+        } elseif ($range === '30d') {
+            $query->where('recorded_at', '>=', Carbon::now()->subDays(30));
+        }
+
+        $statusNorm = strtoupper(trim($status));
+        if ($statusNorm === 'NORMAL') {
+            $query->where('condition', 'NORMAL');
+        } elseif ($statusNorm === 'TERKIKIS' || $statusNorm === 'SCORING') {
+            $query->where('condition', 'SCORING');
+        } elseif ($statusNorm === 'RUSAK' || $statusNorm === 'DAMAGED') {
+            $query->where('condition', 'DAMAGED');
+        }
+
+        $q = trim($search);
+        if ($q !== '') {
+            $escaped = addcslashes($q, '\\%_');
+            $like = '%' . $escaped . '%';
+            $qLower = strtolower($q);
+
+            // Terjemahkan nama bulan singkat Indonesia agar pencarian tanggal (mis. "11 Des 2026") cocok di SQL
+            $idToEnMonths = [
+                'jan' => 'Jan', 'feb' => 'Feb', 'mar' => 'Mar', 'apr' => 'Apr',
+                'mei' => 'May', 'jun' => 'Jun', 'jul' => 'Jul', 'agu' => 'Aug',
+                'agt' => 'Aug', 'sep' => 'Sep', 'okt' => 'Oct', 'nov' => 'Nov', 'des' => 'Dec',
+            ];
+            $qEn = addcslashes(strtr($qLower, $idToEnMonths), '\\%_');
+            $likeEn = '%' . $qEn . '%';
+
+            $query->where(function ($sub) use ($q, $like, $likeEn, $qLower) {
+                $sub->where('node_code', 'like', $like)
+                    ->orWhere('condition', 'like', $like)
+                    ->orWhereRaw("CONCAT('#GS-', DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%Y%m%d-%H%i'), '-', LPAD(id, 3, '0')) LIKE ?", [$like])
+                    ->orWhereRaw("DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%Y-%m-%d %H:%i:%s') LIKE ?", [$like])
+                    ->orWhereRaw("DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%d %b %Y, %H:%i:%s') LIKE ?", [$likeEn]);
+
+                if (ctype_digit($q)) {
+                    $sub->orWhere('id', (int) $q);
+                }
+                if (strlen($qLower) >= 3) {
+                    if (strpos('terkikis', $qLower) !== false || strpos($qLower, 'terkikis') !== false) {
+                        $sub->orWhere('condition', 'SCORING');
+                    }
+                    if (strpos('rusak', $qLower) !== false || strpos($qLower, 'rusak') !== false) {
+                        $sub->orWhere('condition', 'DAMAGED');
+                    }
+                    if (strpos('normal', $qLower) !== false || strpos($qLower, 'normal') !== false) {
+                        $sub->orWhere('condition', 'NORMAL');
+                    }
+                }
+            });
+        }
+
+        return $query;
+    }
+
+    /**
      * Halaman Riwayat Pengukuran (GET /riwayat-pengukuran)
      */
     public function historyView(Request $request)
@@ -326,6 +431,9 @@ class TelemetryController extends Controller
             $selectedNode = 'ALL';
         }
         $filterByNode = (strtoupper($selectedNode) !== 'ALL');
+        $range = (string) $request->query('range', 'all');
+        $selectedStatus = strtoupper(trim((string) $request->query('status', 'ALL')));
+        $searchQuery = trim((string) $request->query('q', ''));
 
         try {
             $deviceNodes = DeviceNode::orderBy('id', 'asc')->get();
@@ -334,22 +442,23 @@ class TelemetryController extends Controller
         }
 
         try {
-            $range = $request->query('range', 'all');
             $baseQuery = VibrationTelemetry::query();
             if ($filterByNode) {
                 $baseQuery->where('node_code', $selectedNode);
             }
 
-            $query = (clone $baseQuery)->orderBy('id', 'desc');
-            if ($range === 'today') {
-                $query->whereDate('recorded_at', Carbon::today());
-            } elseif ($range === '7d' || $range === 'week') {
-                $query->where('recorded_at', '>=', Carbon::now()->subDays(7));
-            } elseif ($range === '30d') {
-                $query->where('recorded_at', '>=', Carbon::now()->subDays(30));
-            }
+            $tablePaginator = $this->buildHistoryTableQuery($selectedNode, $range, $selectedStatus, $searchQuery)
+                ->paginate(10);
+            $telemetries = $tablePaginator->getCollection();
+            $latestTelemetryId = (int) ((clone $baseQuery)->max('id') ?? 0);
 
-            $telemetries = $query->take(100)->get();
+            $tablePaginationMeta = [
+                'current_page' => $tablePaginator->currentPage(),
+                'last_page'    => max(1, $tablePaginator->lastPage()),
+                'per_page'     => $tablePaginator->perPage(),
+                'total'        => $tablePaginator->total(),
+            ];
+
             $totalCount = (clone $baseQuery)->count();
             $normalCount = (clone $baseQuery)->where('condition', 'NORMAL')->count();
             $scoringCount = (clone $baseQuery)->where('condition', 'SCORING')->count();
@@ -388,11 +497,13 @@ class TelemetryController extends Controller
             $avgP2p24h = round((float)((clone $baseQuery)->where('recorded_at', '>=', Carbon::now()->subHours(24))->avg('p2p_z') ?? 0), 4);
 
             // 25 Sampel Real-time Terakhir (WIB)
-            $recent25 = $telemetries->take(25)->reverse()->values();
+            $recent25 = (clone $baseQuery)->orderBy('id', 'desc')->take(25)->get()->reverse()->values();
             $chartRtLabels = $recent25->map(fn($r) => $r->recorded_at ? $r->recorded_at->copy()->setTimezone('Asia/Jakarta')->format('H:i:s') : '00:00:00')->toArray();
             $chartRtP2p = $recent25->map(fn($r) => round((float)$r->p2p_z, 4))->toArray();
         } catch (\Throwable $e) {
             $telemetries = collect([]);
+            $latestTelemetryId = 0;
+            $tablePaginationMeta = ['current_page' => 1, 'last_page' => 1, 'per_page' => 10, 'total' => 0];
             $totalCount = 0; $normalCount = 0; $scoringCount = 0; $damagedCount = 0;
             $chart24hLabels = []; $chart24hP2p = [];
             $chartRtLabels = []; $chartRtP2p = [];
@@ -404,11 +515,50 @@ class TelemetryController extends Controller
         $sensorTimers = $timerMeta['timers'];
 
         return view('riwayat-pengukuran', compact(
-            'telemetries', 'totalCount', 'normalCount', 'scoringCount', 'damagedCount',
+            'telemetries', 'latestTelemetryId', 'tablePaginationMeta',
+            'totalCount', 'normalCount', 'scoringCount', 'damagedCount',
             'chart24hLabels', 'chart24hP2p', 'chartRtLabels', 'chartRtP2p',
             'peakP2pVal', 'peakP2pTime', 'avgP2p24h', 'isOnline',
-            'deviceNodes', 'selectedNode', 'sensorTimers'
+            'deviceNodes', 'selectedNode', 'selectedStatus', 'searchQuery', 'range', 'sensorTimers'
         ));
+    }
+
+    /**
+     * Endpoint Pencarian, Filter Status & Paginasi Seluruh Database Riwayat (GET /riwayat-pengukuran/table-data)
+     */
+    public function tableData(Request $request)
+    {
+        try {
+            $selectedNode = trim((string) $request->query('node_code', 'ALL'));
+            if ($selectedNode === '') {
+                $selectedNode = 'ALL';
+            }
+            $range = (string) $request->query('range', 'all');
+            $status = (string) $request->query('status', 'ALL');
+            $search = (string) $request->query('q', '');
+            $perPage = max(5, min(50, (int) $request->query('per_page', 10)));
+
+            $paginator = $this->buildHistoryTableQuery($selectedNode, $range, $status, $search)
+                ->paginate($perPage);
+
+            $rows = $paginator->getCollection()
+                ->map(fn ($t) => $this->formatTelemetryRow($t))
+                ->values();
+
+            return response()->json([
+                'success'      => true,
+                'rows'         => $rows,
+                'current_page' => $paginator->currentPage(),
+                'last_page'    => max(1, $paginator->lastPage()),
+                'per_page'     => $paginator->perPage(),
+                'total'        => $paginator->total(),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**
@@ -433,36 +583,7 @@ class TelemetryController extends Controller
             }
             $newRows = $newRowsQuery->orderBy('id', 'asc')->take(50)->get();
 
-            $formattedRows = $newRows->map(function($t) {
-                $timeWib = $t->recorded_at ? $t->recorded_at->copy()->setTimezone('Asia/Jakarta') : null;
-                $cond = $t->condition;
-                $condText = ($cond === 'DAMAGED') ? 'RUSAK' : (($cond === 'SCORING') ? 'TERKIKIS' : 'NORMAL');
-                $condBg = ($cond === 'DAMAGED') ? '#fee2e2' : (($cond === 'SCORING') ? '#fef3c7' : '#ccfbf1');
-                $condColor = ($cond === 'DAMAGED') ? '#dc2626' : (($cond === 'SCORING') ? '#d97706' : '#0d8a7c');
-                $condBorder = ($cond === 'DAMAGED') ? '#ef4444' : (($cond === 'SCORING') ? '#f59e0b' : '#14b8a6');
-                $sessionId = '#GS-' . ($timeWib ? $timeWib->format('Ymd-Hi') : '20261031-1420') . '-' . str_pad($t->id, 3, '0', STR_PAD_LEFT);
-                $timeFormatted = $timeWib ? $timeWib->translatedFormat('d M Y, H:i:s') : '-';
-
-                $wz = (float)$t->wamp_z;
-                $wy = (float)$t->wamp_y;
-                return [
-                    'id'               => $t->id,
-                    'node_code'        => $t->node_code,
-                    'session_id'       => $sessionId,
-                    'time_formatted'   => $timeFormatted,
-                    'time_clock'       => $timeWib ? $timeWib->format('H:i:s') : '00:00:00',
-                    'p2p_z'            => number_format((float)$t->p2p_z, 4),
-                    'p2p_z_num'        => round((float)$t->p2p_z, 4),
-                    'wamp_z'           => (fmod($wz, 1.0) === 0.0) ? (string)(int)$wz : number_format($wz, 2),
-                    'wamp_y'           => (fmod($wy, 1.0) === 0.0) ? (string)(int)$wy : number_format($wy, 2),
-                    'condition'        => $cond,
-                    'condition_text'   => $condText,
-                    'cond_bg'          => $condBg,
-                    'cond_color'       => $condColor,
-                    'cond_border'      => $condBorder,
-                    'confidence_score' => number_format((float)$t->confidence_score, 1),
-                ];
-            });
+            $formattedRows = $newRows->map(fn ($t) => $this->formatTelemetryRow($t));
 
             $totalCount = (clone $baseQuery)->count();
             $normalCount = (clone $baseQuery)->where('condition', 'NORMAL')->count();
@@ -570,7 +691,27 @@ class TelemetryController extends Controller
     }
 
     /**
-     * Helper: susun query filter hapus/hitung data berdasarkan rentang tanggal, kondisi, dan node_code.
+     * Helper: terapkan filter node_code dan kondisi ke query hapus/hitung data.
+     */
+    protected function applyDeleteScopeFilters($query, string $conditionColumn, string $condition, string $nodeCode)
+    {
+        if ($nodeCode !== '' && strtoupper($nodeCode) !== 'ALL') {
+            $query->where('node_code', $nodeCode);
+        }
+
+        if ($condition === 'normal') {
+            $query->where($conditionColumn, 'NORMAL');
+        } elseif ($condition === 'scoring' || $condition === 'terkikis') {
+            $query->where($conditionColumn, 'SCORING');
+        } elseif ($condition === 'damaged' || $condition === 'rusak') {
+            $query->where($conditionColumn, 'DAMAGED');
+        }
+
+        return $query;
+    }
+
+    /**
+     * Helper: susun query filter hapus/hitung data telemetri berdasarkan rentang tanggal, kondisi, dan node_code.
      */
     protected function buildDeleteRangeQuery(bool $deleteAll, ?string $startDate, ?string $endDate, string $condition, string $nodeCode)
     {
@@ -582,23 +723,33 @@ class TelemetryController extends Controller
             $query = VibrationTelemetry::whereBetween('recorded_at', [$start, $end]);
         }
 
-        if ($nodeCode !== '' && strtoupper($nodeCode) !== 'ALL') {
-            $query->where('node_code', $nodeCode);
-        }
-
-        if ($condition === 'normal') {
-            $query->where('condition', 'NORMAL');
-        } elseif ($condition === 'scoring' || $condition === 'terkikis') {
-            $query->where('condition', 'SCORING');
-        } elseif ($condition === 'damaged' || $condition === 'rusak') {
-            $query->where('condition', 'DAMAGED');
-        }
-
-        return $query;
+        return $this->applyDeleteScopeFilters($query, 'condition', $condition, $nodeCode);
     }
 
     /**
-     * Hitung perkiraan data telemetri yang cocok sebelum dihapus
+     * Helper: susun query filter hapus/hitung log insiden berdasarkan rentang tanggal, kondisi, dan node_code.
+     */
+    protected function buildDeleteIncidentRangeQuery(bool $deleteAll, ?string $startDate, ?string $endDate, string $condition, string $nodeCode)
+    {
+        if ($deleteAll) {
+            $query = IncidentLog::query();
+        } else {
+            $start = Carbon::parse($startDate, 'Asia/Jakarta')->startOfDay();
+            $end = Carbon::parse($endDate, 'Asia/Jakarta')->endOfDay();
+            $query = IncidentLog::where(function ($q) use ($start, $end) {
+                $q->whereBetween('started_at', [$start, $end])
+                  ->orWhere(function ($q2) use ($start, $end) {
+                      $q2->whereNull('started_at')
+                         ->whereBetween('created_at', [$start, $end]);
+                  });
+            });
+        }
+
+        return $this->applyDeleteScopeFilters($query, 'condition_detected', $condition, $nodeCode);
+    }
+
+    /**
+     * Hitung perkiraan data telemetri & insiden yang cocok sebelum dihapus
      * (POST /riwayat-pengukuran/check-delete-count)
      */
     public function checkDeleteDataRange(Request $request)
@@ -617,14 +768,15 @@ class TelemetryController extends Controller
                 ], 422);
             }
 
-            $query = $this->buildDeleteRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode);
-            $count = $query->count();
+            $count = $this->buildDeleteRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode)->count();
+            $incidentCount = $this->buildDeleteIncidentRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode)->count();
 
             return response()->json([
-                'success' => true,
-                'count'   => $count,
-                'start'   => $deleteAll ? 'Semua' : Carbon::parse($startDate, 'Asia/Jakarta')->format('d M Y'),
-                'end'     => $deleteAll ? 'Semua' : Carbon::parse($endDate, 'Asia/Jakarta')->format('d M Y'),
+                'success'        => true,
+                'count'          => $count,
+                'incident_count' => $incidentCount,
+                'start'          => $deleteAll ? 'Semua' : Carbon::parse($startDate, 'Asia/Jakarta')->format('d M Y'),
+                'end'            => $deleteAll ? 'Semua' : Carbon::parse($endDate, 'Asia/Jakarta')->format('d M Y'),
             ]);
         } catch (\Throwable $e) {
             return response()->json([
@@ -635,7 +787,7 @@ class TelemetryController extends Controller
     }
 
     /**
-     * Hapus data telemetri berdasarkan rentang waktu kalender & jenis data
+     * Hapus data telemetri & log insiden terkait berdasarkan rentang waktu kalender & jenis data
      * (POST /riwayat-pengukuran/delete-data)
      */
     public function deleteDataRange(Request $request)
@@ -655,8 +807,8 @@ class TelemetryController extends Controller
             $nodeCode = trim((string) ($validated['node_code'] ?? 'ALL'));
             $filterByNode = ($nodeCode !== '' && strtoupper($nodeCode) !== 'ALL');
 
-            $query = $this->buildDeleteRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode);
-            $deletedCount = $query->delete();
+            $deletedCount = $this->buildDeleteRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode)->delete();
+            $deletedIncidentsCount = $this->buildDeleteIncidentRangeQuery($deleteAll, $startDate, $endDate, $condition, $nodeCode)->delete();
 
             // Bersihkan cache telemetri terbaru jika semua data dihapus agar UI langsung sinkron
             if ($deleteAll || $condition === 'all') {
@@ -680,16 +832,23 @@ class TelemetryController extends Controller
                     'username'    => session('gearsense_username', $operator),
                     'event_type'  => 'TELEMETRY_DATA_PURGE',
                     'severity'    => 'WARNING',
-                    'description' => "Menghapus {$deletedCount} data telemetri ({$nodeDesc}) {$scopeDesc} (Kondisi: " . strtoupper($condition) . ")",
+                    'description' => "Menghapus {$deletedCount} data telemetri & {$deletedIncidentsCount} log insiden ({$nodeDesc}) {$scopeDesc} (Kondisi: " . strtoupper($condition) . ")",
                     'ip_address'  => $request->ip(),
                     'user_agent'  => $request->userAgent(),
                 ]);
             } catch (\Throwable $e) {}
 
+            $summaryText = "Berhasil menghapus " . number_format($deletedCount) . " rekaman data telemetri";
+            if ($deletedIncidentsCount > 0) {
+                $summaryText .= " dan " . number_format($deletedIncidentsCount) . " log insiden";
+            }
+            $summaryText .= " dari database.";
+
             return response()->json([
-                'success'       => true,
-                'message'       => "Berhasil menghapus " . number_format($deletedCount) . " rekaman data telemetri dari database.",
-                'deleted_count' => $deletedCount,
+                'success'                 => true,
+                'message'                 => $summaryText,
+                'deleted_count'           => $deletedCount,
+                'deleted_incidents_count' => $deletedIncidentsCount,
             ]);
         } catch (\Throwable $e) {
             return response()->json([
