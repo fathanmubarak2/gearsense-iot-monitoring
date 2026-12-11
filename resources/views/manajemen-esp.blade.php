@@ -572,11 +572,6 @@
         </div>
       </div>
 
-      <!-- HERO SECTION TITLE -->
-      <div class="section-title">
-        <span>MANAJEMEN PERANGKAT NODE ESP32 &amp; SENSOR GETARAN MULTI-UNIT</span>
-      </div>
-
       <!-- HERO PANEL BANNER -->
       <div class="hero-card">
         <div class="hero-header">
@@ -586,6 +581,10 @@
         <div style="font-size: 12.5px; color: #ccfbf1; font-weight: 600;">
           Mendukung Multi-Node ESP32 + ADXL345
         </div>
+      </div>
+
+      <div>
+        <span></span>
       </div>
 
       <!-- KPI SECTION TITLE -->
@@ -636,6 +635,10 @@
         </div>
       </div>
 
+      <div>
+        <span></span>
+      </div>
+      
       <!-- TABLE SECTION TITLE -->
       <div class="section-title">
         <span>DAFTAR PERANGKAT NODE ESP32 TERDAFTAR</span>
@@ -654,7 +657,7 @@
             <!-- Filter Status -->
             <select id="espStatusFilter" onchange="filterEspTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
               <option value="ALL">Semua Status Koneksi</option>
-              <option value="ONLINE">Online (Aktif)</option>
+              <option value="ONLINE">Online</option>
               <option value="OFFLINE">Offline / Standby</option>
             </select>
           </div>
@@ -686,9 +689,10 @@
                 </th>
                 <th style="padding: 12px 14px; font-weight: 700;">Node ESP32 &amp; Unit Mesin</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Sensor &amp; Bus I2C</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Alamat IP (Otomatis)</th>
+                <th style="padding: 12px 14px; font-weight: 700;">Alamat IP</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status Koneksi</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Data Telemetri &amp; Terakhir Aktif</th>
+                <th style="padding: 12px 14px; font-weight: 700;">Waktu Pengujian</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
               </tr>
             </thead>
@@ -750,6 +754,23 @@
                     <div id="espLastActive-{{ $node->id }}" style="font-size: 11.5px; color: #64748b;">{{ $lastActiveText }}</div>
                   </td>
 
+                  <td style="padding: 14px;">
+                    @php
+                      $timer = $node->test_timer ?? ['elapsed_seconds' => 0, 'formatted' => '00j : 00m : 00d', 'is_running' => false, 'status_label' => 'STANDBY'];
+                      $timerRunning = !empty($timer['is_running']);
+                      $timerElapsed = (int) ($timer['elapsed_seconds'] ?? 0);
+                      $timerBadgeBg = $timerRunning ? '#dcfce7' : ($timerElapsed > 0 ? '#fee2e2' : '#f1f5f9');
+                      $timerBadgeColor = $timerRunning ? '#166534' : ($timerElapsed > 0 ? '#991b1b' : '#64748b');
+                    @endphp
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+                      <strong id="espTimerVal-{{ $node->id }}" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: {{ $timerRunning ? '#047857' : '#334155' }};">{{ $timer['formatted'] }}</strong>
+                      <span id="espTimerStatus-{{ $node->id }}" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: {{ $timerBadgeBg }}; color: {{ $timerBadgeColor }};">{{ $timer['status_label'] }}</span>
+                    </div>
+                    <div>
+                      <button type="button" onclick="resetEspSensorTimer({{ $node->id }}, '{{ addslashes($node->node_code) }}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+                    </div>
+                  </td>
+
                   <td style="padding: 14px; text-align: center;">
                     <div style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
                       <a href="{{ route('dashboard') }}?node_code={{ urlencode($node->node_code) }}" class="btn-action btn-action-monitor" title="Pantau Node Ini di Overview">
@@ -777,7 +798,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="7" style="text-align: center; padding: 36px; color: #64748b;">
+                  <td colspan="8" style="text-align: center; padding: 36px; color: #64748b;">
                     Belum ada node ESP32 terdaftar. Klik tombol <strong>+ Tambah ESP32</strong> untuk menambahkan perangkat baru.
                   </td>
                 </tr>
@@ -818,14 +839,14 @@
             <div class="form-group">
               <label class="form-label">Kode Node ESP32 <span style="color: #dc2626;">*</span></label>
               <input type="text" id="formNodeCode" class="form-input" style="font-family: 'JetBrains Mono', monospace; text-transform: uppercase;" placeholder="ESP32-GEARSENSE-02" required>
-              <span style="font-size: 11px; color: #64748b;">Huruf kapital, angka, strip (-). Harus sama dengan kode Arduino ESP32.</span>
+              <span style="font-size: 11px; color: #64748b;">Huruf kapital, angka, dan strip. Harus sama dengan kode Arduino ESP32.</span>
             </div>
 
             <div class="form-group">
               <label class="form-label">Alamat Bus I2C ADXL345</label>
               <select id="formI2cAddress" class="form-select">
-                <option value="0x53">0x53 (Default — Pin SDO ke GND)</option>
-                <option value="0x1D">0x1D (Alternatif — Pin SDO ke 3.3V)</option>
+                <option value="0x53">0x53 &bull; Default Pin SDO ke GND</option>
+                <option value="0x1D">0x1D &bull; Alternatif Pin SDO ke 3.3V</option>
               </select>
             </div>
           </div>
@@ -966,6 +987,7 @@
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer"></div>
 
+  @include('partials.sensor-timer-helpers')
   <script>
     const csrfToken = '{{ csrf_token() }}';
     const suggestedCode = '{{ $suggestedNodeCode }}';
@@ -1240,8 +1262,8 @@ const char* NODE_CODE   = "${nodeCode}";
 const char* SERVER_URL  = "${hostUrl}/api/telemetry";
 const uint8_t I2C_ADDR  = ${i2cAddr};
 
-// Payload JSON yang dikirim ke Server tiap 1 detik (50 Hz window):
-// { "node_code": "${nodeCode}", "rms_z": ..., "p2p_z": ..., "condition": "NORMAL" }`;
+// Payload JSON yang dikirim ke Server tiap 1 detik (50 Hz window, 3 fitur terpilih TA):
+// { "node_code": "${nodeCode}", "wamp_z": ..., "p2p_z": ..., "wamp_y": ..., "fis_score": ..., "condition": "NORMAL" }`;
       document.getElementById('snippetCodeContent').innerText = code;
       document.getElementById('snippetModalBackdrop').classList.add('show');
     }
@@ -1259,7 +1281,56 @@ const uint8_t I2C_ADDR  = ${i2cAddr};
       }
     }
 
-    // 9. AUTO-POLLING STATUS KONEKSI SEMUA NODE TIAP 3 DETIK
+    // 9. AUTO-POLLING STATUS KONEKSI & WAKTU PENGUJIAN SEMUA NODE TIAP 3 DETIK
+    @php
+      $espTimersSeed = [];
+      foreach ($nodes as $node) {
+        $espTimersSeed[$node->id] = $node->test_timer ?? [
+          'node_code' => $node->node_code,
+          'elapsed_seconds' => 0,
+          'is_running' => false,
+          'status_label' => 'STANDBY',
+        ];
+      }
+    @endphp
+    const espTimersMap = {!! json_encode($espTimersSeed) !!};
+
+    function renderEspNodeTimer(nodeId) {
+      const t = espTimersMap[nodeId];
+      if (!t) return;
+      const valEl = document.getElementById(`espTimerVal-${nodeId}`);
+      const statusEl = document.getElementById(`espTimerStatus-${nodeId}`);
+      const meta = getSensorTimerStatusMeta(t);
+
+      if (valEl) {
+        valEl.innerText = formatSensorTestDuration(t.elapsed_seconds);
+        valEl.style.color = meta.textColor;
+      }
+      if (statusEl) {
+        statusEl.innerText = meta.label;
+        statusEl.style.background = meta.bg;
+        statusEl.style.color = meta.color;
+      }
+    }
+
+    async function resetEspSensorTimer(nodeId, nodeCode) {
+      const timer = await postSensorTimerAction(nodeCode, 'reset');
+      if (timer) {
+        espTimersMap[nodeId] = timer;
+        renderEspNodeTimer(nodeId);
+      }
+    }
+
+    setInterval(() => {
+      Object.keys(espTimersMap).forEach(nodeId => {
+        const t = espTimersMap[nodeId];
+        if (t && t.is_running) {
+          t.elapsed_seconds = (parseInt(t.elapsed_seconds, 10) || 0) + 1;
+          renderEspNodeTimer(nodeId);
+        }
+      });
+    }, 1000);
+
     async function pollEspLiveStatus() {
       try {
         const res = await fetch('/manajemen-esp/live-status');
@@ -1297,6 +1368,11 @@ const uint8_t I2C_ADDR  = ${i2cAddr};
           const ipEl = document.getElementById(`espIp-${n.id}`);
           if (ipEl && n.ip_address && n.ip_address !== '-') {
             ipEl.innerText = n.ip_address;
+          }
+
+          if (n.test_timer) {
+            espTimersMap[n.id] = n.test_timer;
+            renderEspNodeTimer(n.id);
           }
         });
       } catch (e) {}

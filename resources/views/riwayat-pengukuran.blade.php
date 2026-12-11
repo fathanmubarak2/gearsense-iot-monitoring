@@ -648,21 +648,27 @@
             <i data-lucide="clock" style="width: 17px; height: 17px;"></i>
             <span id="liveTimestamp">{{ \Carbon\Carbon::now("Asia/Jakarta")->translatedFormat("d M Y, H:i:s") }} WIB</span>
           </div>
+          <span class="separator">|</span>
+          <div class="item" style="gap: 8px;">
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
+            <select id="historyNodeSelect" onchange="onHistoryNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
+              <option value="ALL" {{ ($selectedNode ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Node</option>
+              @foreach(($deviceNodes ?? collect([])) as $dn)
+                <option value="{{ $dn->node_code }}" {{ ($selectedNode ?? 'ALL') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
+              @endforeach
+            </select>
+          </div>
         </div>
       </div>
-
-      <!-- HERO SECTION TITLE -->
-      <div class="section-title">
-        <span>LOG HISTORI TELEMETRI GETARAN &amp; REKAM JEJAK PENGUKURAN</span>
-      </div>
-
+      
       <!-- HERO CONTROLS & FILTER CARD -->
       <div class="hero-card" style="padding: 24px 28px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
             <div class="status-badge badge-normal" style="cursor: default; padding: 9px 22px; font-size: 14.5px;">
               <span class="indicator-dot" style="box-shadow: 0 0 10px #10b981;"></span>
-              <span>DATABASE LOG TELEMETRI REAL-TIME (NODE ESP32)</span>
+              <span>DATABASE LOG TELEMETRI REAL-TIME</span>
             </div>
           </div>
 
@@ -683,22 +689,22 @@
         <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 16px;">
           <div class="hero-details-row">
             <span class="label">• Sumber Telemetri &amp; Sensor :</span>
-            <span class="value" style="color: #059669; font-weight: 700;">Sensor Getaran ADXL345 &bull; Node ESP32-GEARSENSE-01 (Tersambung ke Database MySQL)</span>
+            <span class="value" style="color: #059669; font-weight: 700;">Sensor Getaran ADXL345 &bull; {{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Semua Node ESP32' : 'Node ' . $selectedNode }}</span>
           </div>
-          <div class="hero-details-row">
-            <span class="label">• Integritas &amp; Audit Trail :</span>
-            <span class="value">Integritas Telemetri Sensor Terverifikasi | Sinkronisasi Waktu Riil | Data Valid Sesuai Sensor</span>
-          </div>
-          <div class="hero-details-row">
+        <div class="hero-details-row">
             <span class="label">• Total Rekaman Data Tersimpan :</span>
-            <span class="value" id="totalRecordsText"><strong id="totalRecordsCountVal">{{ number_format($totalCount) }} Data Telemetri</strong> (<span id="nodeStatusSubText" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }}; font-weight: 600;">Node ESP32 {{ !empty($isOnline) ? 'Aktif' : 'Offline' }}</span>)</span>
+            <span class="value" id="totalRecordsText"><strong id="totalRecordsCountVal">{{ number_format($totalCount) }} Data Telemetri</strong> &bull; <span id="nodeStatusSubText" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }}; font-weight: 600;">{{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Node ESP32' : $selectedNode }} {{ !empty($isOnline) ? 'Aktif' : 'Offline' }}</span></span>
+          </div>
+          <div class="hero-details-row" style="align-items: center;">
+            <span class="label">• Waktu Pengujian Per Sensor :</span>
+            <div class="value" id="historySensorTimersList" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"></div>
           </div>
         </div>
       </div>
 
       <!-- KPI SECTION TITLE -->
       <div class="section-title">
-        <span>RINGKASAN STATISTIK HISTORIS AKUMULASI SISTEM (DATABASE REAL-TIME)</span>
+        <span>RINGKASAN STATISTIK HISTORIS AKUMULASI SISTEM</span>
       </div>
 
       <!-- 4 KPI SUMMARY CARDS -->
@@ -727,7 +733,7 @@
             <span>🟠 TOTAL ANOMALI</span>
           </div>
           <div class="kpi-value" style="color: #92400e;" id="summaryAnomalyCount">{{ number_format($scoringCount + $damagedCount) }} Kejadian</div>
-          <div class="kpi-footer" style="color: #d97706;" id="summaryAnomalyFoot">{{ number_format($scoringCount) }} Terkikis, {{ number_format($damagedCount) }} Rusak (Damaged)</div>
+          <div class="kpi-footer" style="color: #d97706;" id="summaryAnomalyFoot">{{ number_format($scoringCount) }} Terkikis, {{ number_format($damagedCount) }} Rusak</div>
         </div>
 
         <!-- CARD 4: STATUS PERANGKAT (REAL-TIME ONLINE/OFFLINE) -->
@@ -742,26 +748,26 @@
 
       <!-- TREND CHART SECTION TITLE -->
       <div class="section-title">
-        <span>TREN HISTORIS NILAI RMS GETARAN &amp; AMBANG BATAS ISO 10816-3 (24 JAM TERAKHIR)</span>
+        <span>TREN HISTORIS PEAK-TO-PEAK Z</span>
       </div>
 
       <!-- HISTORICAL TREND CHART CARD -->
       <div class="telemetry-card" style="padding: 24px 28px;">
         <div class="telemetry-header-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
           <div class="telemetry-title" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span>Grafik Fluktuasi Percepatan Getaran RMS (g) vs Waktu Operasional</span>
-            <span id="trendModeBadge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Interval Rata-rata 1 Jam (WIB)</span>
+            <span>Grafik Fluktuasi Fitur Terpilih Peak-to-Peak Z vs Waktu Operasional</span>
+            <span id="trendModeBadge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Interval Rata-rata 1 Jam</span>
             
             <!-- Mode Switcher -->
             <div style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; padding: 3px 6px; border-radius: 8px; box-shadow: 0 0 0 0.5px #cbd5e1 inset; margin-left: 8px;">
-              <button id="btnMode24h" onclick="switchTrendMode('24h')" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">24 Jam (Per Jam)</button>
-              <button id="btnModeRt" onclick="switchTrendMode('rt')" style="background: transparent; color: #64748b; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Real-Time (25 Sampel)</button>
+              <button id="btnMode24h" onclick="switchTrendMode('24h')" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">24 Jam</button>
+              <button id="btnModeRt" onclick="switchTrendMode('rt')" style="background: transparent; color: #64748b; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Real-Time</button>
             </div>
           </div>
           <div style="font-size: 13px; font-weight: 700; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;">
-            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 6px;">● Nilai RMS Terukur</span>
-            <span style="color: #f59e0b; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Batas Waspada Zona B (0.10g)</span>
-            <span style="color: #ef4444; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Batas Bahaya Zona C (0.15g)</span>
+            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 6px;">● Nilai P2P_z Terukur</span>
+            <span style="color: #f59e0b; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Referensi Terkikis 0.09g</span>
+            <span style="color: #ef4444; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Referensi Rusak 0.15g</span>
           </div>
         </div>
 
@@ -770,13 +776,13 @@
         </div>
 
         <div class="telemetry-footer-bar">
-          <span>Rentang Analisis: <strong>24 Jam Terakhir (WIB)</strong></span>
+          <span>Rentang Analisis: <strong>24 Jam Terakhir</strong></span>
           <span>|</span>
-          <span>Puncak RMS Tertinggi: <strong>{{ $peakRmsVal ?? 0 }} g (Pukul {{ $peakRmsTime ?? '-' }})</strong></span>
+          <span>Puncak P2P_z Tertinggi: <strong>{{ $peakP2pVal ?? 0 }} g &bull; {{ $peakP2pTime ?? '-' }}</strong></span>
           <span>|</span>
-          <span>Rata-rata RMS 24 Jam: <strong>{{ $avgRms24h ?? 0 }} g ({{ ($avgRms24h ?? 0) < 0.10 ? 'Zona A Sangat Aman' : (($avgRms24h ?? 0) < 0.15 ? 'Zona B Waspada' : 'Zona C Bahaya') }})</strong></span>
+          <span>Rata-rata P2P_z 24 Jam: <strong>{{ $avgP2p24h ?? 0 }} g &bull; {{ ($avgP2p24h ?? 0) < 0.09 ? 'Rentang Normal' : (($avgP2p24h ?? 0) < 0.15 ? 'Rentang Terkikis' : 'Rentang Rusak') }}</strong></span>
           <span>|</span>
-          <span>Stabilitas Konveyor: <strong style="color: #059669;">99.8% Konsisten</strong></span>
+          <span>Fitur Evaluasi: <strong style="color: #059669;">WA_z, P2P_z, WA_y</strong></span>
         </div>
       </div>
 
@@ -823,7 +829,7 @@
             <thead>
               <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
                 <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px;">ID Sesi</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Waktu &amp; Tanggal (WIB)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Waktu &amp; Tanggal WIB</th>
                 <th style="padding: 10px 12px; font-weight: 700;">WA_z</th>
                 <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak Z</th>
                 <th style="padding: 10px 12px; font-weight: 700;">WA_y</th>
@@ -842,18 +848,23 @@
                   $timeWib = $t->recorded_at ? $t->recorded_at->copy()->setTimezone('Asia/Jakarta') : null;
                   $sessionId = '#GS-' . ($timeWib ? $timeWib->format('Ymd-Hi') : '20261031-1420') . '-' . str_pad($t->id, 3, '0', STR_PAD_LEFT);
                   $timeFormatted = $timeWib ? $timeWib->translatedFormat('d M Y, H:i:s') : '-';
+                  $wazFmt = (fmod((float)$t->wamp_z, 1.0) === 0.0) ? (string)(int)$t->wamp_z : number_format($t->wamp_z, 2);
+                  $wayFmt = (fmod((float)$t->wamp_y, 1.0) === 0.0) ? (string)(int)$t->wamp_y : number_format($t->wamp_y, 2);
                 @endphp
                 <tr id="row-tel-{{ $t->id }}" data-id="{{ $t->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;">
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">{{ $sessionId }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
+                    <div>{{ $sessionId }}</div>
+                    <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}</div>
+                  </td>
                   <td style="padding: 10px 12px;">{{ $timeFormatted }}</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ number_format($t->wamp_z, 2) }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wazFmt }}</td>
                   <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">{{ number_format($t->p2p_z, 4) }} g</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ number_format($t->wamp_y, 2) }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wayFmt }}</td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <span style="background: {{ $condBg }}; color: {{ $condColor }}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px {{ $condBorder }} inset;">● {{ $condText }} ({{ number_format($t->confidence_score, 1) }}%)</span>
                   </td>
                   <td style="padding: 10px 12px; text-align: center;">
-                    <button onclick="viewSessionDetail('{{ $sessionId }}', '{{ $condText }}', '{{ number_format($t->wamp_z, 2) }}', '{{ number_format($t->p2p_z, 4) }}', '{{ number_format($t->wamp_y, 2) }}', '{{ $timeFormatted }}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
+                    <button onclick="viewSessionDetail('{{ $sessionId }}', '{{ $condText }}', '{{ $wazFmt }}', '{{ number_format($t->p2p_z, 4) }}', '{{ $wayFmt }}', '{{ $timeFormatted }}', '{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
                   </td>
                 </tr>
               @empty
@@ -939,29 +950,29 @@
           </p>
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <!-- Opsi 1: Per Hari (Hari Ini) -->
+            <!-- Opsi 1: Per Hari -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #0d8a7c; background: #f0fdfa; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('today', this)">
               <input type="radio" name="exportRangeOption" value="today" checked style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📅 Per Hari (Hari Ini)</div>
-                <div style="font-size: 12px; color: #64748b;">Hanya mengunduh data rekaman sensor telemetri hari ini (WIB)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📅 Per Hari</div>
+                <div style="font-size: 12px; color: #64748b;">Hanya mengunduh data rekaman sensor telemetri hari ini</div>
               </div>
             </label>
 
-            <!-- Opsi 2: Per Minggu (7 Hari Terakhir) -->
+            <!-- Opsi 2: Per Minggu -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('7d', this)">
               <input type="radio" name="exportRangeOption" value="7d" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📆 Per Minggu (7 Hari Terakhir)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📆 Per Minggu</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh data rekaman 7 hari terakhir untuk analisis mingguan</div>
               </div>
             </label>
 
-            <!-- Opsi 3: Per Bulan (30 Hari Terakhir) -->
+            <!-- Opsi 3: Per Bulan -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('30d', this)">
               <input type="radio" name="exportRangeOption" value="30d" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗓️ Per Bulan (30 Hari Terakhir)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗓️ Per Bulan</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh akumulasi data 30 hari terakhir untuk laporan bulanan</div>
               </div>
             </label>
@@ -970,7 +981,7 @@
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('all', this)">
               <input type="radio" name="exportRangeOption" value="all" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗄️ Semua Data (Total Seluruh Arsip)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗄️ Semua Data</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh seluruh log telemetri yang tersimpan di MySQL database</div>
               </div>
             </label>
@@ -1004,7 +1015,7 @@
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #0d8a7c; background: #f0fdfa; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('all', this)">
               <input type="radio" name="exportConditionOption" value="all" checked style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🌐 Semua Jenis Data (Normal, Terkikis, Rusak)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🌐 Semua Jenis Data</div>
                 <div style="font-size: 12px; color: #64748b;">Mengekspor seluruh rekaman getaran tanpa filter kondisi</div>
               </div>
             </label>
@@ -1018,20 +1029,20 @@
               </div>
             </label>
 
-            <!-- Kondisi: Terkikis (Scoring) -->
+            <!-- Kondisi: Terkikis -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('terkikis', this)">
               <input type="radio" name="exportConditionOption" value="terkikis" style="accent-color: #d97706; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🟠 Hanya Data Terkikis (Scoring)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🟠 Hanya Data Terkikis</div>
                 <div style="font-size: 12px; color: #64748b;">Hanya rekaman anomali keausan / erosi permukaan roda gigi</div>
               </div>
             </label>
 
-            <!-- Kondisi: Rusak (Damaged) -->
+            <!-- Kondisi: Rusak -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('rusak', this)">
               <input type="radio" name="exportConditionOption" value="rusak" style="accent-color: #dc2626; width: 18px; height: 18px; cursor: pointer;">
               <div>
-                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🔴 Hanya Data Rusak (Damaged)</div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🔴 Hanya Data Rusak</div>
                 <div style="font-size: 12px; color: #64748b;">Hanya rekaman kegagalan kritis / retak atau patah dedendum gigi</div>
               </div>
             </label>
@@ -1081,10 +1092,16 @@
         
         <!-- BAGIAN 1: RENTANG WAKTU KALENDER -->
         <div style="margin-bottom: 18px;">
-          <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
-            1. Rentang Waktu (Pilih Tanggal dari Kalender)
-          </label>
-          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap;">
+            <label style="font-size: 13px; font-weight: 700; color: #0f172a; margin: 0;">
+              1. Rentang Waktu
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #dc2626; cursor: pointer;">
+              <input type="checkbox" id="deleteAllTimeCheckbox" onchange="toggleDeleteAllTime(this)" style="accent-color: #dc2626; width: 15px; height: 15px; cursor: pointer;">
+              <span>Hapus Semua Tanggal</span>
+            </label>
+          </div>
+          <div class="responsive-2col-grid" id="deleteDateInputsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
             <div>
               <span style="display: block; font-size: 11.5px; color: #64748b; margin-bottom: 4px; font-weight: 600;">Tanggal Mulai :</span>
               <input type="date" id="deleteStartDate" onchange="checkDeleteCount()" style="width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #0f172a; outline: none; background: #ffffff;">
@@ -1094,7 +1111,7 @@
               <input type="date" id="deleteEndDate" onchange="checkDeleteCount()" style="width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #0f172a; outline: none; background: #ffffff;">
             </div>
           </div>
-          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 5px;">*Gunakan kalender untuk memilih batas awal dan batas akhir waktu rekaman.</div>
+          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 5px;">*Gunakan kalender atau centang "Hapus Semua Tanggal" untuk mengosongkan seluruh riwayat.</div>
         </div>
 
         <!-- BAGIAN 2: PILIH JENIS DATA -->
@@ -1107,7 +1124,6 @@
               <input type="radio" name="deleteConditionOption" value="all" checked style="accent-color: #dc2626; width: 16px; height: 16px; cursor: pointer;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">Semua Jenis Data</strong>
-                <span style="font-size: 11.5px; color: #64748b;">(Normal, Terkikis, dan Rusak)</span>
               </div>
             </label>
 
@@ -1115,23 +1131,20 @@
               <input type="radio" name="deleteConditionOption" value="normal" style="accent-color: #dc2626; width: 16px; height: 16px; cursor: pointer;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">🟢 Hanya Data Normal</strong>
-                <span style="font-size: 11.5px; color: #64748b;">(Kondisi optimal)</span>
               </div>
             </label>
 
             <label style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;" class="delete-cond-label" onclick="selectDeleteCondition('terkikis', this)">
               <input type="radio" name="deleteConditionOption" value="terkikis" style="accent-color: #dc2626; width: 16px; height: 16px; cursor: pointer;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">🟠 Hanya Data Terkikis (Scoring)</strong>
-                <span style="font-size: 11.5px; color: #64748b;">(Erosi permukaan gigi)</span>
+                <strong style="font-size: 13px; color: #0f172a;">🟠 Hanya Data Terkikis</strong>
               </div>
             </label>
 
             <label style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;" class="delete-cond-label" onclick="selectDeleteCondition('rusak', this)">
               <input type="radio" name="deleteConditionOption" value="rusak" style="accent-color: #dc2626; width: 16px; height: 16px; cursor: pointer;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">🔴 Hanya Data Rusak (Damaged)</strong>
-                <span style="font-size: 11.5px; color: #64748b;">(Kerusakan kritis / patah)</span>
+                <strong style="font-size: 13px; color: #0f172a;">🔴 Hanya Data Rusak</strong>
               </div>
             </label>
           </div>
@@ -1163,6 +1176,7 @@
     </div>
   </div>
 
+  @include('partials.sensor-timer-helpers')
   <script>
     /**
      * =========================================================================
@@ -1249,14 +1263,14 @@
     }
 
     /**
-     * FUNGSI: Inisialisasi Grafik Tren RMS Historis 24 Jam
-     * TUJUAN: Memetakan fluktuasi percepatan getaran RMS sepanjang siklus 24 jam operasional konveyor,
-     *         mengecek kepatuhan terhadap Batas Waspada (0.10g) dan Batas Bahaya (0.15g) ISO 10816-3.
+     * FUNGSI: Inisialisasi Grafik Tren P2P_z Historis 24 Jam
+     * TUJUAN: Memetakan fluktuasi Peak-to-Peak Z (salah satu dari 3 fitur terpilih TA)
+     *         terhadap referensi rentang Terkikis (0.09g) dan Rusak (0.15g).
      */
     const trend24hLabels = {!! json_encode(count($chart24hLabels ?? []) > 0 ? $chart24hLabels : ['14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00']) !!};
-    const trend24hRms = {!! json_encode(count($chart24hRms ?? []) > 0 ? $chart24hRms : [0, 0, 0, 0, 0, 0, 0]) !!};
+    const trend24hP2p = {!! json_encode(count($chart24hP2p ?? []) > 0 ? $chart24hP2p : [0, 0, 0, 0, 0, 0, 0]) !!};
     const trendRtLabels = {!! json_encode(count($chartRtLabels ?? []) > 0 ? $chartRtLabels : ['20:30:00', '20:30:01']) !!};
-    const trendRtRms = {!! json_encode(count($chartRtRms ?? []) > 0 ? $chartRtRms : [0.025, 0.026]) !!};
+    const trendRtP2p = {!! json_encode(count($chartRtP2p ?? []) > 0 ? $chartRtP2p : [0.05, 0.06]) !!};
 
     const ctxTrend = document.getElementById('historyTrendChart').getContext('2d');
     const trendChart = new Chart(ctxTrend, {
@@ -1265,8 +1279,8 @@
         labels: trend24hLabels,
         datasets: [
           {
-            label: 'RMS Terukur',
-            data: trend24hRms,
+            label: 'P2P_z Terukur',
+            data: trend24hP2p,
             borderColor: '#0d8a7c',
             backgroundColor: 'rgba(13, 138, 124, 0.08)',
             borderWidth: 2.2,
@@ -1276,8 +1290,8 @@
             pointBackgroundColor: '#0d8a7c'
           },
           {
-            label: 'Batas Peringatan',
-            data: Array(trend24hLabels.length).fill(0.10),
+            label: 'Referensi Terkikis 0.09g',
+            data: Array(trend24hLabels.length).fill(0.09),
             borderColor: '#f59e0b',
             borderDash: [5, 5],
             borderWidth: 1.5,
@@ -1285,7 +1299,7 @@
             fill: false
           },
           {
-            label: 'Batas Bahaya',
+            label: 'Referensi Rusak 0.15g',
             data: Array(trend24hLabels.length).fill(0.15),
             borderColor: '#ef4444',
             borderDash: [5, 5],
@@ -1326,20 +1340,20 @@
       currentTrendMode = mode;
       if (mode === '24h') {
         trendChart.data.labels = trend24hLabels;
-        trendChart.data.datasets[0].data = trend24hRms;
-        trendChart.data.datasets[1].data = Array(trend24hLabels.length).fill(0.10);
+        trendChart.data.datasets[0].data = trend24hP2p;
+        trendChart.data.datasets[1].data = Array(trend24hLabels.length).fill(0.09);
         trendChart.data.datasets[2].data = Array(trend24hLabels.length).fill(0.15);
-        document.getElementById('trendModeBadge').innerText = 'Interval Rata-rata 1 Jam (WIB)';
+        document.getElementById('trendModeBadge').innerText = 'Interval Rata-rata 1 Jam';
         document.getElementById('btnMode24h').style.background = '#0d8a7c';
         document.getElementById('btnMode24h').style.color = '#ffffff';
         document.getElementById('btnModeRt').style.background = 'transparent';
         document.getElementById('btnModeRt').style.color = '#64748b';
       } else {
         trendChart.data.labels = trendRtLabels;
-        trendChart.data.datasets[0].data = trendRtRms;
-        trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.10);
+        trendChart.data.datasets[0].data = trendRtP2p;
+        trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.09);
         trendChart.data.datasets[2].data = Array(trendRtLabels.length).fill(0.15);
-        document.getElementById('trendModeBadge').innerText = 'Real-time (25 Sampel Terakhir - WIB)';
+        document.getElementById('trendModeBadge').innerText = 'Real-Time';
         document.getElementById('btnModeRt').style.background = '#0d8a7c';
         document.getElementById('btnModeRt').style.color = '#ffffff';
         document.getElementById('btnMode24h').style.background = 'transparent';
@@ -1356,7 +1370,7 @@
     const distChart = new Chart(ctxDist, {
       type: 'bar',
       data: {
-        labels: ['Normal', 'Terkikis (Scoring)', 'Rusak (Damaged)'],
+        labels: ['Normal', 'Terkikis', 'Rusak'],
         datasets: [{
           label: 'Jumlah Data',
           data: [{{ $normalCount }}, {{ $scoringCount }}, {{ $damagedCount }}],
@@ -1537,10 +1551,10 @@
     let selectedExportCondition = 'all';
 
     const rangeDisplayNames = {
-      'today': 'Hari Ini (24 Jam Terakhir)',
+      'today': 'Hari Ini',
       '7d': '7 Hari Terakhir',
       '30d': '30 Hari Terakhir',
-      'all': 'Semua Data (Total Arsip)'
+      'all': 'Semua Data'
     };
 
     function openExportModal() {
@@ -1613,9 +1627,79 @@
       }
     }
 
+    const selectedHistoryNode = @json($selectedNode ?? 'ALL');
+    let historySensorTimers = @json($sensorTimers ?? []);
+
+    function renderHistorySensorTimers() {
+      const container = document.getElementById('historySensorTimersList');
+      if (!container) return;
+      const entries = Object.values(historySensorTimers || {});
+      const filtered = (selectedHistoryNode && selectedHistoryNode !== 'ALL')
+        ? entries.filter(t => String(t.node_code).toUpperCase() === String(selectedHistoryNode).toUpperCase())
+        : entries;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<span style="color: #64748b; font-size: 12.5px;">Belum ada sesi pengujian sensor</span>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => {
+        const running = !!t.is_running;
+        const meta = getSensorTimerStatusMeta(t);
+        const badgeBg = running ? '#ecfdf5' : '#ffffff';
+        const badgeBorder = running ? '#10b981' : '#cbd5e1';
+
+        return `
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: ${badgeBg}; border: 1px solid ${badgeBorder}; border-radius: 10px; padding: 4px 10px; font-size: 12px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">${t.node_code}</span>
+            <strong style="font-family: 'JetBrains Mono', monospace; color: ${meta.textColor};">${formatSensorTestDuration(t.elapsed_seconds)}</strong>
+            <span style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: ${meta.bg}; color: ${meta.color};">${meta.label}</span>
+            <button type="button" onclick="resetHistorySensorTimer('${t.node_code}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function resetHistorySensorTimer(nodeCode) {
+      try {
+        const timer = await postSensorTimerAction(nodeCode, 'reset');
+        if (timer) {
+          historySensorTimers[timer.node_code] = timer;
+          renderHistorySensorTimers();
+        }
+      } catch (e) {}
+    }
+
+    renderHistorySensorTimers();
+    setInterval(() => {
+      let changed = false;
+      Object.values(historySensorTimers || {}).forEach(t => {
+        if (t && t.is_running) {
+          t.elapsed_seconds = (parseInt(t.elapsed_seconds, 10) || 0) + 1;
+          changed = true;
+        }
+      });
+      if (changed) renderHistorySensorTimers();
+    }, 1000);
+
+    function onHistoryNodeChange() {
+      const sel = document.getElementById('historyNodeSelect');
+      const nodeVal = sel ? sel.value : 'ALL';
+      const url = new URL(window.location.href);
+      if (nodeVal && nodeVal !== 'ALL') {
+        url.searchParams.set('node_code', nodeVal);
+      } else {
+        url.searchParams.delete('node_code');
+      }
+      window.location.href = url.toString();
+    }
+
     function executeExportCsv() {
       closeExportModal();
-      window.location.href = `/riwayat-pengukuran/export-csv?range=${selectedExportRange}&condition=${selectedExportCondition}`;
+      const nodeParam = (selectedHistoryNode && selectedHistoryNode !== 'ALL')
+        ? `&node_code=${encodeURIComponent(selectedHistoryNode)}`
+        : '';
+      window.location.href = `/riwayat-pengukuran/export-csv?range=${selectedExportRange}&condition=${selectedExportCondition}${nodeParam}`;
     }
 
     /**
@@ -1625,22 +1709,45 @@
      */
     let selectedDeleteCondition = 'all';
 
+    function formatLocalDateYmd(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function toggleDeleteAllTime(cb) {
+      const grid = document.getElementById('deleteDateInputsGrid');
+      const startInput = document.getElementById('deleteStartDate');
+      const endInput = document.getElementById('deleteEndDate');
+      const isAll = cb && cb.checked;
+      if (startInput) startInput.disabled = isAll;
+      if (endInput) endInput.disabled = isAll;
+      if (grid) grid.style.opacity = isAll ? '0.45' : '1';
+      checkDeleteCount();
+    }
+
     function openDeleteModal() {
       const modal = document.getElementById('deleteDataModalBackdrop');
       if (!modal) return;
 
-      // Default: 30 hari ke belakang hingga hari ini
+      // Gunakan tanggal lokal (WIB) agar data setelah pukul 00:00 WIB ikut terpilih
       const end = new Date();
       const start = new Date();
       start.setDate(end.getDate() - 30);
 
-      const endIso = end.toISOString().split('T')[0];
-      const startIso = start.toISOString().split('T')[0];
+      const endIso = formatLocalDateYmd(end);
+      const startIso = formatLocalDateYmd(start);
 
       const startInput = document.getElementById('deleteStartDate');
       const endInput = document.getElementById('deleteEndDate');
-      if (startInput && !startInput.value) startInput.value = startIso;
-      if (endInput && !endInput.value) endInput.value = endIso;
+      const allCb = document.getElementById('deleteAllTimeCheckbox');
+      if (allCb) {
+        allCb.checked = false;
+        toggleDeleteAllTime(allCb);
+      }
+      if (startInput) startInput.value = startIso;
+      if (endInput) endInput.value = endIso;
 
       modal.style.display = 'flex';
       checkDeleteCount();
@@ -1676,12 +1783,14 @@
     async function checkDeleteCount() {
       const startInput = document.getElementById('deleteStartDate');
       const endInput = document.getElementById('deleteEndDate');
+      const allCb = document.getElementById('deleteAllTimeCheckbox');
       const badge = document.getElementById('deleteMatchedCountBadge');
-      if (!startInput || !endInput || !badge) return;
+      if (!badge) return;
 
-      const startDate = startInput.value;
-      const endDate = endInput.value;
-      if (!startDate || !endDate) {
+      const deleteAll = !!(allCb && allCb.checked);
+      const startDate = startInput ? startInput.value : '';
+      const endDate = endInput ? endInput.value : '';
+      if (!deleteAll && (!startDate || !endDate)) {
         badge.innerText = 'Pilih rentang tanggal kalender';
         badge.style.color = '#94a3b8';
         return;
@@ -1698,9 +1807,11 @@
             'X-CSRF-TOKEN': '{{ csrf_token() }}'
           },
           body: JSON.stringify({
+            delete_all: deleteAll,
             start_date: startDate,
             end_date: endDate,
-            condition: selectedDeleteCondition
+            condition: selectedDeleteCondition,
+            node_code: selectedHistoryNode
           })
         });
 
@@ -1721,21 +1832,25 @@
     async function executeDeleteData() {
       const startInput = document.getElementById('deleteStartDate');
       const endInput = document.getElementById('deleteEndDate');
+      const allCb = document.getElementById('deleteAllTimeCheckbox');
       const btn = document.getElementById('btnConfirmDeleteData');
 
-      if (!startInput || !endInput) return;
-      const startDate = startInput.value;
-      const endDate = endInput.value;
+      const deleteAll = !!(allCb && allCb.checked);
+      const startDate = startInput ? startInput.value : '';
+      const endDate = endInput ? endInput.value : '';
 
-      if (!startDate || !endDate) {
+      if (!deleteAll && (!startDate || !endDate)) {
         alert('Silakan pilih rentang tanggal mulai dan tanggal selesai terlebih dahulu.');
         return;
       }
 
       const condName = selectedDeleteCondition === 'all' ? 'SEMUA JENIS DATA' : selectedDeleteCondition.toUpperCase();
+      const rangeLabel = deleteAll ? 'SEMUA TANGGAL' : `${startDate} s/d ${endDate}`;
+      const nodeLabel = (selectedHistoryNode && selectedHistoryNode !== 'ALL') ? selectedHistoryNode : 'SEMUA NODE ESP32';
       const confirmMsg = `PERINGATAN PENGHAPUSAN DATA TELEMETRI!\n\n` +
         `Anda akan menghapus data getaran dari database secara permanen:\n` +
-        `• Rentang Tanggal Kalender: ${startDate} s/d ${endDate}\n` +
+        `• Node ESP32: ${nodeLabel}\n` +
+        `• Cakupan Waktu: ${rangeLabel}\n` +
         `• Kategori Kondisi: ${condName}\n\n` +
         `Apakah Anda yakin ingin melanjutkan tindakan ini? Data yang terhapus tidak dapat dipulihkan.`;
 
@@ -1756,9 +1871,11 @@
             'X-CSRF-TOKEN': '{{ csrf_token() }}'
           },
           body: JSON.stringify({
+            delete_all: deleteAll,
             start_date: startDate,
             end_date: endDate,
-            condition: selectedDeleteCondition
+            condition: selectedDeleteCondition,
+            node_code: selectedHistoryNode
           })
         });
 
@@ -1814,7 +1931,10 @@
       tr.style.transition = 'background 1.5s ease';
 
       tr.innerHTML = `
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">${item.session_id}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
+          <div>${item.session_id}</div>
+          <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${item.node_code || 'ESP32-GEARSENSE-01'}</div>
+        </td>
         <td style="padding: 10px 12px;">${item.time_formatted}</td>
         <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${item.wamp_z}</td>
         <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${item.p2p_z} g</td>
@@ -1823,7 +1943,7 @@
           <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${item.condition_text} (${item.confidence_score}%)</span>
         </td>
         <td style="padding: 10px 12px; text-align: center;">
-          <button onclick="viewSessionDetail('${item.session_id}', '${item.condition_text}', '${item.wamp_z}', '${item.p2p_z}', '${item.wamp_y}', '${item.time_formatted}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
+          <button onclick="viewSessionDetail('${item.session_id}', '${item.condition_text}', '${item.wamp_z}', '${item.p2p_z}', '${item.wamp_y}', '${item.time_formatted}', '${item.node_code || 'ESP32-GEARSENSE-01'}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
         </td>
       `;
 
@@ -1848,9 +1968,17 @@
       isPollingHistory = true;
 
       try {
-        const response = await fetch(`/riwayat-pengukuran/live-data?last_id=${lastTelemetryId}`);
+        const nodeQuery = (selectedHistoryNode && selectedHistoryNode !== 'ALL')
+          ? `&node_code=${encodeURIComponent(selectedHistoryNode)}`
+          : '';
+        const response = await fetch(`/riwayat-pengukuran/live-data?last_id=${lastTelemetryId}${nodeQuery}`);
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
+
+        if (data && data.sensor_timers) {
+          historySensorTimers = data.sensor_timers;
+          renderHistorySensorTimers();
+        }
 
         // 1. Selalu perbarui status perangkat (ONLINE / OFFLINE) secara Real-Time
         if (data && typeof data.is_online !== 'undefined') {
@@ -1907,27 +2035,27 @@
               lastTelemetryId = item.id;
             }
 
-            // Tambahkan ke array grafik Real-time
+            // Tambahkan ke array grafik Real-time (P2P_z)
             trendRtLabels.push(item.time_clock);
-            trendRtRms.push(item.rms_z);
+            trendRtP2p.push(item.p2p_z_num ?? parseFloat(item.p2p_z) ?? 0);
             if (trendRtLabels.length > 25) {
               trendRtLabels.shift();
-              trendRtRms.shift();
+              trendRtP2p.shift();
             }
           });
 
           // Update grafik jika dalam mode Real-time
           if (currentTrendMode === 'rt') {
             trendChart.data.labels = trendRtLabels;
-            trendChart.data.datasets[0].data = trendRtRms;
-            trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.10);
+            trendChart.data.datasets[0].data = trendRtP2p;
+            trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.09);
             trendChart.data.datasets[2].data = Array(trendRtLabels.length).fill(0.15);
             trendChart.update('none');
           }
 
           // Perbarui teks total rekaman
           const totalRecordsCountVal = document.getElementById('totalRecordsCountVal');
-          if (totalRecordsCountVal && data.total_count) {
+          if (totalRecordsCountVal && typeof data.total_count !== 'undefined') {
             totalRecordsCountVal.innerText = `${data.total_count.toLocaleString('id-ID')} Data Telemetri`;
           }
 
@@ -1936,8 +2064,10 @@
           if (summaryTotalSessions) summaryTotalSessions.innerText = `${data.total_count.toLocaleString('id-ID')} Data`;
 
           const summaryNormalRatio = document.getElementById('summaryNormalRatio');
-          if (summaryNormalRatio && data.total_count > 0) {
-            summaryNormalRatio.innerText = `${((data.normal_count / data.total_count) * 100).toFixed(1)}%`;
+          if (summaryNormalRatio) {
+            summaryNormalRatio.innerText = data.total_count > 0
+              ? `${((data.normal_count / data.total_count) * 100).toFixed(1)}%`
+              : '0%';
           }
 
           const summaryNormalCountFoot = document.getElementById('summaryNormalCountFoot');
@@ -1947,7 +2077,7 @@
           if (summaryAnomalyCount) summaryAnomalyCount.innerText = `${(data.scoring_count + data.damaged_count).toLocaleString('id-ID')} Kejadian`;
 
           const summaryAnomalyFoot = document.getElementById('summaryAnomalyFoot');
-          if (summaryAnomalyFoot) summaryAnomalyFoot.innerText = `${data.scoring_count.toLocaleString('id-ID')} Terkikis, ${data.damaged_count.toLocaleString('id-ID')} Rusak (Damaged)`;
+          if (summaryAnomalyFoot) summaryAnomalyFoot.innerText = `${data.scoring_count.toLocaleString('id-ID')} Terkikis, ${data.damaged_count.toLocaleString('id-ID')} Rusak`;
 
           // Perbarui opsi dropdown filter status
           const filterSelect = document.getElementById('statusFilterSelect');
@@ -2002,14 +2132,14 @@
      *         termasuk parameter akselerasi, skor confidence AI, dan verifikasi integritas telemetri.
      * PARAMETER: sessionId (string pengenal unik sesi, misal '#GS-20261031-1420').
      */
-    function viewSessionDetail(sessionId, cond, waz, p2p, way, time) {
+    function viewSessionDetail(sessionId, cond, waz, p2p, way, time, nodeCode) {
       alert('Detail Rekaman Telemetri: ' + sessionId + '\n\n' +
             '• Waktu: ' + (time || '-') + ' WIB\n' +
-            '• Node Sensor: ESP32-GEARSENSE-01 (ADXL345)\n' +
+            '• Node Sensor: ' + (nodeCode || 'ESP32-GEARSENSE-01') + '\n' +
             '• Hasil Diagnosis AI: ' + (cond || 'NORMAL') + '\n' +
-            '• WA_z: ' + (waz || '0.00') + '\n' +
+            '• WA_z: ' + (waz || '0') + '\n' +
             '• Peak-to-Peak Z: ' + (p2p || '0.0000') + ' g\n' +
-            '• WA_y: ' + (way || '0.00') + '\n' +
+            '• WA_y: ' + (way || '0') + '\n' +
             '• Sumber Data: Database Riil MySQL Gearsense');
     }
   </script>

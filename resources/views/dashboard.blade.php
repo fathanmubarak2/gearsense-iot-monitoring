@@ -596,18 +596,13 @@
             <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
             <select id="dashboardNodeSelect" onchange="onDashboardNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
-              <option value="ALL">Semua Node (Aktif)</option>
+              <option value="ALL">Semua Node</option>
               @foreach(($deviceNodes ?? collect([])) as $dn)
                 <option value="{{ $dn->node_code }}" {{ request('node_code') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
               @endforeach
             </select>
           </div>
         </div>
-      </div>
-
-      <!-- HERO SECTION TITLE -->
-      <div class="section-title">
-        <span>BANNER STATUS UTAMA & REKOMENDASI TINDAKAN</span>
       </div>
 
       <!-- HERO STATUS CARD -->
@@ -631,15 +626,15 @@
 
         <div class="hero-details-list">
           <div class="hero-details-row">
-            <span class="label">Tingkat Keyakinan (AI Confidence) :</span>
-            <span class="value" id="aiConfidenceVal">100.0% (Random Forest Model)</span>
+            <span class="label">Tingkat Keyakinan :</span>
+            <span class="value" id="aiConfidenceVal">98.5%</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Terakhir Diperbarui :</span>
-            <span class="value" id="lastUpdatedVal">1 detik yang lalu (14:15:19 WIB)</span>
+            <span class="value" id="lastUpdatedVal">1 detik yang lalu</span>
           </div>
           <div class="hero-details-row">
-            <span class="label">Rekomendasi Preskriptif (CBM) :</span>
+            <span class="label">Rekomendasi Preskriptif :</span>
             <span class="value" id="prescriptiveAdviceVal">Kondisi transmisi gear beroperasi optimal. Tidak diperlukan tindakan perbaikan saat ini.</span>
           </div>
         </div>
@@ -649,19 +644,21 @@
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
         <div class="section-title" style="margin: 0;">
           <i data-lucide="activity" style="width: 18px; height: 18px; color: #0d8a7c; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
-          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN (3 FITUR TERPILIH)</span>
+          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN</span>
         </div>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-          <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+          <div style="background: #ffffff; padding: 5px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="clock" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
-            <span style="color: #64748b; font-weight: 600;">Uptime:</span>
-            <strong id="kpiUptimeVal" style="color: #64748b;">00j : 00m : 00d (Standby)</strong>
+            <span style="color: #64748b; font-weight: 600;">Uptime (<span id="dashTimerNodeCode" style="color: #0f172a; font-family: 'JetBrains Mono', monospace;">ESP32-GEARSENSE-01</span>):</span>
+            <strong id="kpiUptimeVal" style="color: #64748b; font-family: 'JetBrains Mono', monospace;">00j : 00m : 00d</strong>
+            <span id="dashTimerStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f1f5f9; color: #64748b;">STANDBY</span>
+            <button type="button" onclick="resetDashboardSensorTimer()" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
           </div>
           <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="bell" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
             <span style="color: #64748b; font-weight: 600;">Anomali Hari Ini:</span>
             <strong id="kpiAnomaliVal" style="color: {{ ($anomaliesToday ?? 0) > 0 ? '#dc2626' : '#059669' }};">
-              {{ $anomaliesToday ?? 0 }} Insiden {{ ($anomaliesToday ?? 0) > 0 ? '(Perlu Cek)' : '(Semua Aman)' }}
+              {{ $anomaliesToday ?? 0 }} Insiden
             </strong>
           </div>
         </div>
@@ -669,37 +666,37 @@
 
       <!-- 3 SELECTED VIBRATION PARAMETER KPI CARDS -->
       <div class="kpi-grid">
-        <!-- CARD 1: WA_z (WILLISON AMPLITUDE Z) -->
+        <!-- CARD 1: WA_z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_z (WILLISON AMP Z)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_z</span>
           </div>
           <div class="kpi-value" id="kpiWampVal">--</div>
-          <div class="kpi-footer" id="kpiWampFooter">Kerapatan Pulsa Sumbu Z (&ge; 0.10g)</div>
+          <div class="kpi-footer" id="kpiWampFooter">Willison Amplitude Sumbu Z</div>
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK (Z)</span>
+            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
           <div class="kpi-value" id="kpiP2pVal">-- g</div>
-          <div class="kpi-footer" id="kpiP2pFooter">Beban Kejut Radial (Sumbu Z)</div>
+          <div class="kpi-footer" id="kpiP2pFooter">Amplitudo Puncak Sumbu Z</div>
         </div>
 
-        <!-- CARD 3: WA_y (WILLISON AMPLITUDE Y) -->
+        <!-- CARD 3: WA_y -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_y (WILLISON AMP Y)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_y</span>
           </div>
           <div class="kpi-value" id="kpiWampYVal">--</div>
-          <div class="kpi-footer" id="kpiWampYFooter">Kerapatan Pulsa Sumbu Y (&ge; 0.10g)</div>
+          <div class="kpi-footer" id="kpiWampYFooter">Willison Amplitude Sumbu Y</div>
         </div>
       </div>
 
       <!-- TELEMETRY SECTION TITLE -->
       <div class="section-title">
-        <span>STATUS &amp; DETAIL KLASIFIKASI KERUSAKAN RODA GIGI (REAL-TIME CLASSIFICATION)</span>
+        <span>STATUS &amp; DETAIL KLASIFIKASI KERUSAKAN RODA GIGI</span>
       </div>
 
       <!-- TELEMETRY PREVIEW CARD -->
@@ -707,7 +704,7 @@
         <div class="telemetry-header-bar">
           <div class="telemetry-title" style="display: flex; align-items: center; gap: 10px;">
             <i data-lucide="shield-check" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
-            <span>Evaluasi Kondisi Transmisi Roda Gigi (Klasifikasi AI: WA_z, P2P_z, WA_y)</span>
+            <span>Evaluasi Kondisi Transmisi Roda Gigi</span>
           </div>
                     <div id="classificationLiveStatusBadge" style="font-size: 13px; font-weight: 700; background: #ecfdf5; color: #065f46; padding: 4px 14px; border-radius: 8px; box-shadow: 0 0 0 0.5px #10b981 inset; display: flex; align-items: center; gap: 8px;">
             <span id="classificationLiveDot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
@@ -725,36 +722,36 @@
               <span id="dotClassNormal" style="width: 12px; height: 12px; border-radius: 50%; background: #94a3b8;"></span>
             </div>
             <div style="font-size: 26px; font-weight: 800; color: #065f46; margin-bottom: 8px;">NORMAL</div>
-            <div style="font-size: 13px; color: #166534; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Kondisi Baru / Beroperasi Sangat Optimal (Zona A ISO 10816-3). Bebas keausan dan beban kejut rendah.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: Z_RMS &lt; 0.06g | P2P &lt; 0.12g</div>
+            <div style="font-size: 13px; color: #166534; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Kondisi Baru / Beroperasi Optimal. Bebas keausan permukaan dan fluktuasi rendah.</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: z&#770; &lt; 73 | WA_z &le; 8, P2P_z &lt; 0.09g, WA_y &le; 7</div>
           </div>
 
-          <!-- KELAS 2: SCORING / TERKIKIS -->
+          <!-- KELAS 2: SCORING -->
           <div id="cardClassScoring" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
               <span style="font-size: 12.5px; font-weight: 800; color: #92400e; letter-spacing: 0.05em; text-transform: uppercase;">&bull; TERKIKIS</span>
               <span id="dotClassScoring" style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b;"></span>
             </div>
-            <div style="font-size: 26px; font-weight: 800; color: #92400e; margin-bottom: 8px;">SCORING (TERKIKIS)</div>
+            <div style="font-size: 26px; font-weight: 800; color: #92400e; margin-bottom: 8px;">SCORING</div>
             <div style="font-size: 13px; color: #78350f; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Peringatan Dini: Erosi addendum &amp; goresan permukaan gigi. Butuh pembersihan debris &amp; pelumasan ulang.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: 0.06g &le; Z_RMS &lt; 0.12g | P2P &ge; 0.12g</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: 73 &le; z&#770; &lt; 123 | WA_z 9&ndash;17, P2P_z 0.09&ndash;0.15g</div>
           </div>
 
-          <!-- KELAS 3: DAMAGED / RUSAK -->
+          <!-- KELAS 3: DAMAGED -->
           <div id="cardClassDamaged" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
               <span style="font-size: 12.5px; font-weight: 800; color: #991b1b; letter-spacing: 0.05em; text-transform: uppercase;">&bull; RUSAK</span>
               <span id="dotClassDamaged" style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></span>
             </div>
-            <div style="font-size: 26px; font-weight: 800; color: #991b1b; margin-bottom: 8px;">DAMAGED (RUSAK)</div>
+            <div style="font-size: 26px; font-weight: 800; color: #991b1b; margin-bottom: 8px;">DAMAGED</div>
             <div style="font-size: 13px; color: #7f1d1d; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Bahaya Kritis: Retak gigi atau patah pada dedendum. Konveyor harus segera dihentikan untuk ganti gear!</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: Z_RMS &ge; 0.12g | P2P &ge; 0.30g</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: z&#770; &ge; 123 | WA_z &ge; 18, P2P_z &ge; 0.15g</div>
           </div>
 
         </div>
 
         <div class="telemetry-footer-bar">
-          <span id="sensorStatusLabel">Indikator Sensor: <span id="sensorStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span> <strong id="sensorStatusText" style="color: #0d8a7c;">ADXL345 (ONLINE - Hardware ESP32 Terhubung &amp; Streaming)</strong></span>
+          <span id="sensorStatusLabel">Indikator Sensor: <span id="sensorStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span> <strong id="sensorStatusText" style="color: #0d8a7c;">ADXL345 ONLINE</strong></span>
           <span>|</span>
           <span id="sensorSamplingRate">Sampling: 50 Hz</span>
           <span>|</span>
@@ -806,7 +803,7 @@
           </div>
 
           <div class="model-info-footer">
-            Model: Random Forest | Latensi: 0.0086 ms
+            Model: FIS Mamdani Terkuantisasi | Ambang: &lt;73 / &ge;123
           </div>
         </div>
 
@@ -823,7 +820,7 @@
             @forelse($dbIncidents as $inc)
               <li class="activity-log-item">
                 <span class="bullet-point" style="color: {{ $inc->severity === 'CRITICAL' ? '#ef4444' : '#f59e0b' }}; font-weight: bold;">&bull;</span>
-                <span>{{ $inc->created_at ? $inc->created_at->format('H:i:s') : date('H:i:s') }} - [{{ $inc->condition_detected }}] Anomali {{ $inc->incident_code }} (Peak: {{ number_format($inc->peak_acceleration_g, 3) }}g) &bull; {{ \Illuminate\Support\Str::limit($inc->prescriptive_action, 55) }}</span>
+                <span>{{ $inc->created_at ? $inc->created_at->format('H:i:s') : date('H:i:s') }} - [{{ $inc->condition_detected }}] Anomali {{ $inc->incident_code }} &bull; Peak {{ number_format($inc->peak_acceleration_g, 3) }}g &bull; {{ \Illuminate\Support\Str::limit($inc->prescriptive_action, 55) }}</span>
               </li>
             @empty
               <li class="activity-log-item" id="emptyActivityLogItem">
@@ -839,6 +836,7 @@
     </main>
   </div>
 
+  @include('partials.sensor-timer-helpers')
   <script>
     /**
      * =========================================================================
@@ -919,32 +917,69 @@
     let latestTelemetryState = {
       isOnline: false,
       condition: 'NORMAL',
-      confidence: 98.4,
-      rmsZ: 0.026,
-      p2pZ: 0.19
+      confidence: 98.5,
+      wampZ: 0,
+      p2pZ: 0.0,
+      wampY: 0,
+      fisScore: 40.0
     };
 
     let previousCondition = '';
 
-    // UPTIME KONVEYOR STOPWATCH ENGINE
-    let conveyorUptimeSeconds = 0;
+    // UPTIME / WAKTU PENGUJIAN PER SENSOR (OTOMATIS MENGIKUTI STATUS KONEKSI ESP32)
+    let activeDashboardTimer = {
+      node_code: 'ESP32-GEARSENSE-01',
+      elapsed_seconds: 0,
+      is_running: false,
+      status_label: 'STANDBY'
+    };
 
-    function formatConveyorUptime(totalSecs) {
-      const h = Math.floor(totalSecs / 3600);
-      const m = Math.floor((totalSecs % 3600) / 60);
-      const s = totalSecs % 60;
-      return ('0' + h).slice(-2) + 'j : ' + ('0' + m).slice(-2) + 'm : ' + ('0' + s).slice(-2) + 'd';
+    function renderDashboardSensorTimer() {
+      const codeEl = document.getElementById('dashTimerNodeCode');
+      const valEl = document.getElementById('kpiUptimeVal');
+      const badgeEl = document.getElementById('dashTimerStatusBadge');
+      const meta = getSensorTimerStatusMeta(activeDashboardTimer);
+
+      if (codeEl) codeEl.innerText = activeDashboardTimer.node_code || 'ESP32-GEARSENSE-01';
+      if (valEl) {
+        valEl.innerText = formatSensorTestDuration(activeDashboardTimer.elapsed_seconds);
+        valEl.style.color = meta.textColor;
+      }
+      if (badgeEl) {
+        badgeEl.innerText = meta.label;
+        badgeEl.style.background = meta.bg;
+        badgeEl.style.color = meta.color;
+      }
     }
 
-    // Ticker stopwatch berjalan setiap 1 detik saat node ESP32 online
+    function syncDashboardTimerFromApi(data) {
+      if (!data) return;
+      const selected = getSelectedDashboardNode();
+      const targetCode = (selected && selected !== 'ALL') ? selected : (data.node_code || activeDashboardTimer.node_code);
+      const timerObj = data.test_timer || (data.sensor_timers && data.sensor_timers[String(targetCode).toUpperCase()]);
+      if (timerObj) {
+        activeDashboardTimer = {
+          node_code: timerObj.node_code || targetCode,
+          elapsed_seconds: parseInt(timerObj.elapsed_seconds, 10) || 0,
+          is_running: !!timerObj.is_running,
+          status_label: timerObj.status_label || 'STANDBY'
+        };
+        renderDashboardSensorTimer();
+      }
+    }
+
+    async function resetDashboardSensorTimer() {
+      const timer = await postSensorTimerAction(activeDashboardTimer.node_code, 'reset');
+      if (timer) {
+        activeDashboardTimer = timer;
+        renderDashboardSensorTimer();
+      }
+    }
+
     setInterval(function() {
-      if (latestTelemetryState.isOnline) {
-        conveyorUptimeSeconds++;
-        const el = document.getElementById('kpiUptimeVal');
-        if (el) {
-          el.innerText = formatConveyorUptime(conveyorUptimeSeconds) + ' (Beroperasi)';
-          el.style.color = '#042f2e';
-        }
+      if (activeDashboardTimer.is_running) {
+        activeDashboardTimer.elapsed_seconds = (parseInt(activeDashboardTimer.elapsed_seconds, 10) || 0) + 1;
+        renderDashboardSensorTimer();
       }
     }, 1000);
 
@@ -987,13 +1022,15 @@
         if (isOnline) {
           latestTelemetryState.condition = (data.condition || 'NORMAL').toUpperCase();
           latestTelemetryState.confidence = parseFloat(data.confidence_score) || 95.0;
-          latestTelemetryState.rmsZ = parseFloat(data.rms_z) || 0.026;
-          latestTelemetryState.p2pZ = parseFloat(data.p2p_z) || 0.19;
+          latestTelemetryState.wampZ = parseFloat(data.wamp_z) || 0;
+          latestTelemetryState.p2pZ = parseFloat(data.p2p_z) || 0;
+          latestTelemetryState.wampY = parseFloat(data.wamp_y) || 0;
+          latestTelemetryState.fisScore = parseFloat(data.fis_score) || 0;
 
           if (dot && txt) {
             dot.style.background = '#10b981';
             dot.style.boxShadow = '0 0 8px #10b981';
-            txt.innerText = 'ADXL345 (ONLINE - Hardware ESP32 Streaming)';
+            txt.innerText = 'ADXL345 ONLINE';
             txt.style.color = '#0d8a7c';
           }
 
@@ -1011,32 +1048,28 @@
           const kpiWamp = document.getElementById('kpiWampVal');
           const kpiWampY = document.getElementById('kpiWampYVal');
 
-          const wampZ = parseFloat(data.wamp_z) || 0.0;
-          const wampY = parseFloat(data.wamp_y) || 0.0;
+          const wampZ = latestTelemetryState.wampZ;
+          const wampY = latestTelemetryState.wampY;
+          const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
 
-          if (kpiWamp) kpiWamp.innerText = wampZ.toFixed(2);
+          if (kpiWamp) kpiWamp.innerText = fmtWamp(wampZ);
           if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' g';
-          if (kpiWampY) kpiWampY.innerText = wampY.toFixed(2);
+          if (kpiWampY) kpiWampY.innerText = fmtWamp(wampY);
 
           // Update Anomali Hari Ini & Status Uptime secara dinamis
           const anomEl = document.getElementById('kpiAnomaliVal');
           if (anomEl && typeof data.anomalies_today !== 'undefined') {
             const anomCount = parseInt(data.anomalies_today) || 0;
             if (anomCount > 0) {
-              anomEl.innerText = anomCount + ' Insiden (Perlu Cek)';
+              anomEl.innerText = anomCount + ' Insiden';
               anomEl.style.color = '#dc2626';
             } else {
-              anomEl.innerText = '0 Insiden (Semua Aman)';
+              anomEl.innerText = '0 Insiden';
               anomEl.style.color = '#059669';
             }
           }
 
-          const upEl = document.getElementById('kpiUptimeVal');
-          if (upEl && conveyorUptimeSeconds === 0) {
-            conveyorUptimeSeconds = 1;
-            upEl.innerText = formatConveyorUptime(conveyorUptimeSeconds) + ' (Beroperasi)';
-            upEl.style.color = '#042f2e';
-          }
+          syncDashboardTimerFromApi(data);
 
           // Update sampling rate dan buffer window secara dinamis dari sensor ESP32
           const sRate = document.getElementById('sensorSamplingRate');
@@ -1056,8 +1089,8 @@
           const lastUp = document.getElementById('lastUpdatedVal');
           const presc = document.getElementById('prescriptiveAdviceVal');
 
-          if (aiConf) aiConf.innerText = latestTelemetryState.confidence.toFixed(1) + '% (Standar ISO 10816-3 & FIS Edge)';
-          if (lastUp) lastUp.innerText = 'Real-Time (' + (data.formatted_time || 'Baru Saja') + ' WIB)';
+          if (aiConf) aiConf.innerText = latestTelemetryState.confidence.toFixed(1) + '%';
+          if (lastUp) lastUp.innerText = 'Real-Time \u2022 ' + (data.formatted_time || 'Baru Saja') + ' WIB';
 
           // 3 Kartu Klasifikasi Utama di Tengah Dashboard
           const cNormal = document.getElementById('cardClassNormal');
@@ -1113,7 +1146,7 @@
 
           // Catat ke activity log jika kondisi berubah
           if (previousCondition && previousCondition !== latestTelemetryState.condition) {
-            appendActivityLog('Klasifikasi Roda Gigi berubah: ' + previousCondition + '  &rarr;  ' + latestTelemetryState.condition + ' (Z_RMS: ' + latestTelemetryState.rmsZ.toFixed(3) + 'g)');
+            appendActivityLog('Klasifikasi Roda Gigi berubah: ' + previousCondition + ' &rarr; ' + latestTelemetryState.condition + ' &bull; WA_z: ' + latestTelemetryState.wampZ + ', P2P_z: ' + latestTelemetryState.p2pZ.toFixed(4) + 'g, WA_y: ' + latestTelemetryState.wampY);
           }
           previousCondition = latestTelemetryState.condition;
 
@@ -1128,7 +1161,7 @@
           if (dot && txt) {
             dot.style.background = '#ef4444';
             dot.style.boxShadow = '0 0 8px #ef4444';
-            txt.innerText = 'ADXL345 (OFFLINE - Hardware ESP32 / Sensor Terputus)';
+            txt.innerText = 'ADXL345 OFFLINE';
             txt.style.color = '#ef4444';
           }
           if (liveDot && liveBadge && liveBadgeTxt) {
@@ -1167,8 +1200,8 @@
           if (bScoring) { bScoring.style.opacity = '0.3'; bScoring.style.boxShadow = 'none'; }
           if (bDamaged) { bDamaged.style.opacity = '0.3'; bDamaged.style.boxShadow = 'none'; }
 
-          if (aiConf) aiConf.innerText = '-- (Menunggu Sinyal Sensor)';
-          if (lastUp) lastUp.innerText = 'Sensor Terputus (Standby)';
+          if (aiConf) aiConf.innerText = '--';
+          if (lastUp) lastUp.innerText = 'Sensor Terputus';
           if (presc) presc.innerText = 'Perangkat keras ESP32 dan sensor ADXL345 belum terhubung. Silakan pasang kabel dan nyalakan ESP32 untuk memulai klasifikasi getaran.';
 
           // Reset KPI cards ke status Standby (3 Fitur Parameter Sinyal Getaran Terpilih)
@@ -1182,18 +1215,13 @@
           if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: --';
           if (kpiWampY) kpiWampY.innerText = '--';
 
-          // Reset Uptime & Anomali ke status Standby
-          const upEl = document.getElementById('kpiUptimeVal');
-          if (upEl) {
-            upEl.innerText = '00j : 00m : 00d (Standby)';
-            upEl.style.color = '#64748b';
-          }
-          conveyorUptimeSeconds = 0;
+          // Sinkronkan Uptime dengan waktu pengujian per sensor dari server
+          syncDashboardTimerFromApi(data);
 
           const anomEl = document.getElementById('kpiAnomaliVal');
           if (anomEl && typeof data !== 'undefined' && typeof data.anomalies_today !== 'undefined') {
             const anomCount = parseInt(data.anomalies_today) || 0;
-            anomEl.innerText = anomCount + ' Insiden ' + (anomCount > 0 ? '(Perlu Cek)' : '(Semua Aman)');
+            anomEl.innerText = anomCount + ' Insiden';
             anomEl.style.color = anomCount > 0 ? '#dc2626' : '#059669';
           }
 

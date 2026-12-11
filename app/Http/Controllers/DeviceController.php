@@ -7,6 +7,7 @@ use App\Models\DeviceNode;
 use App\Models\VibrationTelemetry;
 use App\Models\IncidentLog;
 use App\Models\SecurityAuditLog;
+use App\Services\SensorTestTimerService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -70,11 +71,13 @@ class DeviceController extends Controller
         $onlineCount = 0;
         $offlineCount = 0;
         $totalTelemetries = 0;
+        $nodeOnlineMap = [];
 
         foreach ($nodes as $node) {
             $runtime = $this->resolveNodeRuntimeStatus($node);
             $node->runtime_online = $runtime['is_online'];
             $node->runtime_status = $runtime['status'];
+            $nodeOnlineMap[$node->node_code] = $runtime['is_online'];
             $stat = $telemetryCounts->get($node->node_code);
             $node->telemetry_count = $stat ? (int) $stat->total : 0;
             $node->last_telemetry_at = $stat && $stat->last_recorded_at
@@ -88,6 +91,13 @@ class DeviceController extends Controller
                 $offlineCount++;
             }
             $totalTelemetries += $node->telemetry_count;
+        }
+
+        $timerService = new SensorTestTimerService();
+        $sensorTimers = !empty($nodeOnlineMap) ? $timerService->getStatesForNodes($nodeOnlineMap) : [];
+        foreach ($nodes as $node) {
+            $codeKey = strtoupper(trim($node->node_code));
+            $node->test_timer = $sensorTimers[$codeKey] ?? $timerService->getState($node->node_code, $node->runtime_online);
         }
 
         // Saran kode node berikutnya (contoh: ESP32-GEARSENSE-02)
@@ -122,9 +132,20 @@ class DeviceController extends Controller
             $offlineCount = 0;
             $totalTelemetries = 0;
             $items = [];
+            $nodeOnlineMap = [];
+            $nodeStats = [];
 
             foreach ($nodes as $node) {
                 $runtime = $this->resolveNodeRuntimeStatus($node);
+                $nodeOnlineMap[$node->node_code] = $runtime['is_online'];
+                $nodeStats[$node->id] = $runtime;
+            }
+
+            $timerService = new SensorTestTimerService();
+            $sensorTimers = !empty($nodeOnlineMap) ? $timerService->getStatesForNodes($nodeOnlineMap) : [];
+
+            foreach ($nodes as $node) {
+                $runtime = $nodeStats[$node->id];
                 $stat = $telemetryCounts->get($node->node_code);
                 $count = $stat ? (int) $stat->total : 0;
                 $lastAt = $stat && $stat->last_recorded_at
@@ -138,6 +159,7 @@ class DeviceController extends Controller
                 }
                 $totalTelemetries += $count;
 
+                $codeKey = strtoupper(trim($node->node_code));
                 $items[] = [
                     'id'              => $node->id,
                     'node_code'       => $node->node_code,
@@ -146,6 +168,7 @@ class DeviceController extends Controller
                     'status'          => $runtime['status'],
                     'telemetry_count' => $count,
                     'last_active'     => $lastAt,
+                    'test_timer'      => $sensorTimers[$codeKey] ?? $timerService->getState($node->node_code, $runtime['is_online']),
                 ];
             }
 
@@ -160,6 +183,42 @@ class DeviceController extends Controller
         } catch (\Throwable $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
+    }
+
+    /**
+     * Kontrol Reset Sesi Waktu Pengujian Per Sensor (POST /sensor-timer/action)
+     */
+    public function sensorTimerAction(Request $request)
+    {
+        $validated = $request->validate([
+            'node_code' => 'required|string|max:50',
+            'action'    => 'required|string|in:reset',
+        ]);
+
+        $nodeCode = strtoupper(trim($validated['node_code']));
+        $action = $validated['action'];
+
+        $isOnline = false;
+        $cached = Cache::get('latest_gearsense_telemetry_' . $nodeCode);
+        if ($cached && isset($cached['cached_at'])) {
+            $isOnline = ((microtime(true) - (float) $cached['cached_at']) <= 2.5);
+        } else {
+            try {
+                $node = DeviceNode::where('node_code', $nodeCode)->first();
+                if ($node) {
+                    $isOnline = $this->resolveNodeRuntimeStatus($node)['is_online'];
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        $timerService = new SensorTestTimerService();
+        $timer = $timerService->reset($nodeCode, $isOnline);
+
+        return response()->json([
+            'success' => true,
+            'action'  => $action,
+            'timer'   => $timer,
+        ]);
     }
 
     /**

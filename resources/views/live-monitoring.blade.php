@@ -291,10 +291,10 @@
       color: #0f172a;
     }
 
-    /* KPI CARDS GRID */
+    /* KPI CARDS GRID (3 FITUR TERPILIH) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
@@ -598,18 +598,13 @@
             <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
             <select id="scopeNodeSelect" onchange="onScopeNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
-              <option value="ALL">Semua Node (Aktif)</option>
+              <option value="ALL">Semua Node</option>
               @foreach(($deviceNodes ?? collect([])) as $dn)
                 <option value="{{ $dn->node_code }}" {{ request('node_code') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
               @endforeach
             </select>
           </div>
         </div>
-      </div>
-
-      <!-- HERO SECTION TITLE -->
-      <div class="section-title">
-        <span>KONTROL AKUISISI &amp; STATUS TELEMETRI LIVE</span>
       </div>
 
       <!-- HERO STATUS CARD: STREAM CONTROLS -->
@@ -641,67 +636,67 @@
 
         <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 14px;">
           <div class="hero-details-row">
-            <span class="label">Standar Getaran ISO 10816-3 :</span>
-            <span class="value" id="heroIsoStandard" style="color: #64748b;">Memeriksa evaluasi getaran ISO...</span>
+            <span class="label">Evaluasi Klasifikasi FIS :</span>
+            <span class="value" id="heroIsoStandard" style="color: #64748b;">Menunggu hasil inferensi FIS Mamdani...</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Parameter Akuisisi Sensor :</span>
-            <span class="value" id="heroSensorParam" style="color: #64748b;">ADXL345 (Memeriksa Bus I2C...)</span>
+            <span class="value" id="heroSensorParam" style="color: #64748b;">ADXL345 &bull; Range &plusmn;2g &bull; 50 Hz</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Status IoT ESP32 &amp; Node :</span>
             <span class="value" id="heroIotNodeStatus" style="color: #64748b;">Memeriksa status node ESP32...</span>
+          </div>
+          <div class="hero-details-row" style="align-items: center;">
+            <span class="label">Waktu Pengujian Sensor :</span>
+            <div class="value" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span id="scopeTimerNodeCode" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #ffffff; color: #0d8a7c; padding: 2px 8px; border-radius: 6px; border: 1px solid #99f6e4;">ESP32-GEARSENSE-01</span>
+              <strong id="scopeTimerVal" style="font-family: 'JetBrains Mono', monospace; color: #0f172a;">00j : 00m : 00d</strong>
+              <span id="scopeTimerStatusBadge" style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #f1f5f9; color: #64748b;">STANDBY</span>
+              <button type="button" onclick="resetScopeSensorTimer()" style="background: #ffffff; color: #475569; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Reset</button>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- KPI SECTION TITLE -->
       <div class="section-title">
-        <span>METRIK TELEMETRI GETARAN REAL-TIME PER SUMBU (TRI-AXIAL METRICS)</span>
+        <span>METRIK 3 FITUR TERPILIH REAL-TIME</span>
       </div>
 
-      <!-- 4 KPI CARDS PER SUMBU -->
+      <!-- 3 KPI CARDS FITUR TERPILIH -->
       <div class="kpi-grid">
-        <!-- CARD 1: SUMBU Z (RADIAL) -->
+        <!-- CARD 1: WA_z -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #3b82f6;"></i><span>SUMBU Z (RADIAL)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #3b82f6;"></i><span>WA_z</span>
           </div>
-          <div class="kpi-value" id="kpiZVal" style="color: #0369a1;">-- g</div>
-          <div class="kpi-footer" id="kpiZFooter" style="color: #0284c7;">RMS: -- | Peak: --</div>
+          <div class="kpi-value" id="kpiWampZVal" style="color: #0369a1;">--</div>
+          <div class="kpi-footer" id="kpiWampZFooter" style="color: #0284c7;">Willison Amplitude Sumbu Z</div>
         </div>
 
-        <!-- CARD 2: SUMBU X (AKSIAL) -->
+        <!-- CARD 2: PEAK-TO-PEAK Z -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #065f46;">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #10b981;"></i><span>SUMBU X (AKSIAL)</span>
+            <i data-lucide="zap" style="width: 16px; height: 16px; color: #10b981;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
-          <div class="kpi-value" id="kpiXVal" style="color: #065f46;">-- g</div>
-          <div class="kpi-footer" id="kpiXFooter" style="color: #059669;">RMS: -- | Peak: --</div>
+          <div class="kpi-value" id="kpiP2pZVal" style="color: #065f46;">-- g</div>
+          <div class="kpi-footer" id="kpiP2pZFooter" style="color: #059669;">Amplitudo Puncak Sumbu Z</div>
         </div>
 
-        <!-- CARD 3: SUMBU Y (TANGENSIAL) -->
+        <!-- CARD 3: WA_y -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #f59e0b;"></i><span>SUMBU Y (TANGENSIAL)</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #f59e0b;"></i><span>WA_y</span>
           </div>
-          <div class="kpi-value" id="kpiYVal" style="color: #92400e;">-- g</div>
-          <div class="kpi-footer" id="kpiYFooter" style="color: #d97706;">RMS: -- | Peak: --</div>
-        </div>
-
-        <!-- CARD 4: RESULTAN MAGNITUDE -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
-          <div class="kpi-header">
-            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>RESULTAN TOTAL</span>
-          </div>
-          <div class="kpi-value" id="kpiMagVal">-- g</div>
-          <div class="kpi-footer" id="kpiMagFooter">Peak-to-Peak: --</div>
+          <div class="kpi-value" id="kpiWampYVal" style="color: #92400e;">--</div>
+          <div class="kpi-footer" id="kpiWampYFooter" style="color: #d97706;">Willison Amplitude Sumbu Y</div>
         </div>
       </div>
 
       <!-- CLASSIFICATION STREAM SECTION TITLE -->
       <div class="section-title">
-        <span>ALIRAN HASIL KLASIFIKASI KONDISI RODA GIGI (REAL-TIME CLASSIFICATION STREAM)</span>
+        <span>ALIRAN HASIL KLASIFIKASI KONDISI RODA GIGI</span>
       </div>
 
       <!-- MAIN CLASSIFICATION STREAM CARD -->
@@ -714,13 +709,13 @@
             </div>
             <div style="font-size: 13.5px; color: #64748b; font-weight: 600;">
               <span>Keyakinan AI: <strong id="liveConfidenceVal" style="color: #0d8a7c;">98.4%</strong></span> &bull; 
-              <span>Latensi Inferensi: <strong style="color: #0d8a7c;">&lt; 5 ms (Edge)</strong></span>
+              <span>Latensi Inferensi: <strong style="color: #0d8a7c;">&lt; 5 ms</strong></span>
             </div>
           </div>
 
           <div style="display: flex; align-items: center; gap: 12px;">
             <span style="font-size: 13px; font-weight: 700; color: #042f2e;">Node IoT:</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; background: #f0fdfa; color: #0d8a7c; padding: 4px 10px; border-radius: 8px; border: 1px solid #ccfbf1;">ESP32-GEARSENSE-01</span>
+            <span id="liveNodeCodeBadge" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; background: #f0fdfa; color: #0d8a7c; padding: 4px 10px; border-radius: 8px; border: 1px solid #ccfbf1;">ESP32-GEARSENSE-01</span>
             <span id="liveHeartbeatBadge" style="font-size: 12px; font-weight: 700; color: #065f46; background: #dcfce7; padding: 4px 10px; border-radius: 8px;">Heartbeat: 0s lalu</span>
           </div>
         </div>
@@ -728,7 +723,7 @@
         <!-- LIVE CLASSIFICATION STREAM TABLE -->
         <div style="margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <span style="font-size: 13.5px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em;">Riwayat Aliran Hasil Klasifikasi Telemetri (10 Paket Terakhir)</span>
+            <span style="font-size: 13.5px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em;">Riwayat Aliran Hasil Klasifikasi Telemetri</span>
             <button onclick="clearClassTable()" style="background: transparent; border: none; color: #64748b; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline;">Bersihkan Riwayat</button>
           </div>
 
@@ -736,22 +731,24 @@
             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
               <thead>
                 <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em;">
-                  <th style="padding: 12px 16px;">Waktu (WIB)</th>
+                  <th style="padding: 12px 16px;">Waktu WIB</th>
                   <th style="padding: 12px 16px;">Klasifikasi Kondisi</th>
-                  <th style="padding: 12px 16px;">RMS Getaran (Z)</th>
-                  <th style="padding: 12px 16px;">Peak-to-Peak (Z)</th>
-                  <th style="padding: 12px 16px;">AI Confidence</th>
-                  <th style="padding: 12px 16px;">Tindakan Preskriptif (CBM)</th>
+                  <th style="padding: 12px 16px;">WA_z</th>
+                  <th style="padding: 12px 16px;">Peak-to-Peak Z</th>
+                  <th style="padding: 12px 16px;">WA_y</th>
+                  <th style="padding: 12px 16px;">Skor FIS</th>
+                  <th style="padding: 12px 16px;">Tindakan Preskriptif</th>
                 </tr>
               </thead>
               <tbody id="liveClassTableBody">
-                <tr style="border-bottom: 1px solid #f1f5f9;">
+                <tr id="emptyClassRow" style="border-bottom: 1px solid #f1f5f9;">
                   <td style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">Menghubungkan...</td>
                   <td style="padding: 12px 16px;"><span style="background: #ecfdf5; color: #065f46; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #10b981 inset;">STREAMING AKTIF</span></td>
                   <td style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">--</td>
                   <td style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">--</td>
+                  <td style="padding: 12px 16px; font-family: 'JetBrains Mono', monospace;">--</td>
                   <td style="padding: 12px 16px; font-weight: 700;">--</td>
-                  <td style="padding: 12px 16px; color: #64748b;">Menerima aliran data telemetri dari node ESP32...</td>
+                  <td style="padding: 12px 16px; color: #64748b;">Menerima 3 fitur terpilih dari node ESP32...</td>
                 </tr>
               </tbody>
             </table>
@@ -759,30 +756,30 @@
         </div>
 
         <div class="telemetry-footer-bar" style="border-top: 1px solid #f1f5f9; padding-top: 14px;">
-          <span id="scopeSensorBadge">Status Sensor: <span id="scopeSensorDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span> <strong id="scopeSensorText" style="color: #0d8a7c;">ADXL345 (ONLINE - Hardware ESP32 Streaming)</strong></span>
+          <span id="scopeSensorBadge">Status Sensor: <span id="scopeSensorDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span> <strong id="scopeSensorText" style="color: #0d8a7c;">ADXL345 ONLINE</strong></span>
           <span>|</span>
           <span>Sampling Akuisisi: <strong id="liveSamplingRate">50 Hz</strong></span>
           <span>|</span>
-          <span>Metode Inferensi: <strong>Standar ISO 10816-3 &amp; FIS Edge</strong></span>
+          <span>Metode Inferensi: <strong>FIS Mamdani Terkuantisasi</strong></span>
           <span>|</span>
-          <span>Buffer: <strong>50 Sampel/Window</strong></span>
+          <span>Buffer: <strong>50 Sampel / 1.0 Detik</strong></span>
         </div>
       </div>
 
       <!-- CLASSIFICATION CRITERIA FULL WIDTH SECTION -->
       <div class="section-title">
-        <span>STANDAR AMBANG BATAS KLASIFIKASI GETARAN (ISO 10816-3 &amp; FUZZY INFERENCE SYSTEM)</span>
+        <span>STANDAR AMBANG BATAS KLASIFIKASI</span>
       </div>
 
-      <!-- FULL WIDTH CARD: KRITERIA KLASIFIKASI STANDAR ISO 10816-3 & FIS -->
+      <!-- FULL WIDTH CARD: KRITERIA KLASIFIKASI -->
       <div class="info-card" style="width: 100%; margin-bottom: 20px;">
         <div class="info-card-header" style="justify-content: space-between; align-items: center; border-bottom: 1px solid #ccfbf1; padding-bottom: 14px; margin-bottom: 18px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <i data-lucide="award" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
-            <span style="font-size: 15px; font-weight: 700; color: #042f2e;">KRITERIA KLASIFIKASI STANDAR ISO 10816-3 &amp; FIS</span>
+            <span style="font-size: 15px; font-weight: 700; color: #042f2e;">KRITERIA KLASIFIKASI</span>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="font-size: 12px; color: #0f766e; font-weight: 700; background: #ccfbf1; padding: 4px 12px; border-radius: 8px;">Evaluasi Getaran Sumbu Z (Radial)</span>
+            <span style="font-size: 12px; color: #0f766e; font-weight: 700; background: #ccfbf1; padding: 4px 12px; border-radius: 8px;">Defuzzifikasi Center-of-Sum</span>
             <span style="font-size: 12px; color: #0369a1; font-weight: 700; background: #e0f2fe; padding: 4px 12px; border-radius: 8px;">Edge Inferensi ESP32</span>
           </div>
         </div>
@@ -790,18 +787,18 @@
         <!-- 3 ZONA BERJAJAR SECARA HORIZONTAL KE SAMPING -->
         <div class="responsive-3col-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px;">
           
-          <!-- ZONA A: NORMAL -->
+          <!-- KELAS 1: NORMAL -->
           <div style="padding: 16px 20px; background: #f0fdf4; border-radius: 14px; border: 1px solid #bbf7d0; box-shadow: 0 2px 6px rgba(22, 101, 52, 0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s ease;">
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px rgba(22, 163, 74, 0.5);"></span>
-                  <strong style="color: #166534; font-size: 14px; letter-spacing: 0.3px;">ZONA A (NORMAL)</strong>
+                  <strong style="color: #166534; font-size: 14px; letter-spacing: 0.3px;">NORMAL</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 6px; border: 1px solid #86efac;">Z_RMS &lt; 0.06g | P2P &lt; 0.12g</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 6px; border: 1px solid #86efac;">z&#770; &lt; 73 | WA_z &le; 8 | P2P_z &lt; 0.09g</span>
               </div>
               <p style="font-size: 12.5px; color: #15803d; line-height: 1.5; margin: 0;">
-                Kondisi mesin baru atau beroperasi sangat optimal. Amplitudo getaran sangat rendah dan transmisi gear beroperasi bebas dari anomali.
+                Roda gigi dalam kondisi sehat tanpa cacat fisik permukaan. Nilai WAMP dan Peak-to-Peak Z berada pada rentang rendah.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #166534; padding-top: 10px; border-top: 1px dashed #bbf7d0; display: flex; justify-content: space-between;">
@@ -810,18 +807,18 @@
             </div>
           </div>
 
-          <!-- ZONA B/C: SCORING / TERKIKIS -->
+          <!-- KELAS 2: SCORING -->
           <div style="padding: 16px 20px; background: #fffbeb; border-radius: 14px; border: 1px solid #fde68a; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s ease;">
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308; box-shadow: 0 0 6px rgba(234, 179, 8, 0.5);"></span>
-                  <strong style="color: #92400e; font-size: 14px; letter-spacing: 0.3px;">ZONA B/C (SCORING / TERKIKIS)</strong>
+                  <strong style="color: #92400e; font-size: 14px; letter-spacing: 0.3px;">SCORING</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 6px; border: 1px solid #fcd34d;">0.06g &le; Z_RMS &lt; 0.12g | P2P &ge; 0.12g</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 6px; border: 1px solid #fcd34d;">73 &le; z&#770; &lt; 123 | WA_z 9&ndash;17</span>
               </div>
               <p style="font-size: 12.5px; color: #b45309; line-height: 1.5; margin: 0;">
-                Indikasi erosi addendum / keausan permukaan gigi gear sedang. Getaran mengalami peningkatan akibat gesekan antarmuka gigi.
+                Indikasi erosi ringan pada addendum gigi. Nilai WAMP Z &amp; Y meningkat akibat gesekan antarmuka gigi.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #92400e; padding-top: 10px; border-top: 1px dashed #fde68a; display: flex; justify-content: space-between;">
@@ -830,18 +827,18 @@
             </div>
           </div>
 
-          <!-- ZONA D: DAMAGED / RUSAK KRITIS -->
+          <!-- KELAS 3: DAMAGED -->
           <div style="padding: 16px 20px; background: #fef2f2; border-radius: 14px; border: 1px solid #fecaca; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.04); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s ease;">
             <div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #dc2626; box-shadow: 0 0 6px rgba(220, 38, 38, 0.5);"></span>
-                  <strong style="color: #991b1b; font-size: 14px; letter-spacing: 0.3px;">ZONA D (DAMAGED / RUSAK KRITIS)</strong>
+                  <strong style="color: #991b1b; font-size: 14px; letter-spacing: 0.3px;">DAMAGED</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #991b1b; background: #fee2e2; padding: 3px 10px; border-radius: 6px; border: 1px solid #fca5a5;">Z_RMS &ge; 0.12g | P2P &ge; 0.30g</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #991b1b; background: #fee2e2; padding: 3px 10px; border-radius: 6px; border: 1px solid #fca5a5;">z&#770; &ge; 123 | WA_z &ge; 18 | P2P_z &ge; 0.15g</span>
               </div>
               <p style="font-size: 12.5px; color: #b91c1c; line-height: 1.5; margin: 0;">
-                Retak, chipping, atau patah gigi transmisi. Amplitudo getaran dan beban kejut melonjak tinggi, berisiko fatal pada sistem transmisi.
+                Retak atau patah gigi meluas ke pitch circle &amp; dedendum. Lonjakan ekstrem WA_z, P2P_z, dan WA_y memicu penghentian segera.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #991b1b; padding-top: 10px; border-top: 1px dashed #fecaca; display: flex; justify-content: space-between;">
@@ -854,8 +851,8 @@
 
         <!-- FOOTER METADATA -->
         <div class="model-info-footer" style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 14px;">
-          <span>Standar Referensi: <strong style="color: #0d8a7c;">ISO 10816-3 (Mechanical Vibration Evaluation)</strong> &bull; Metrik: <strong style="color: #0d8a7c;">RMS Percepatan Getaran (g) Sumbu Z</strong></span>
-          <span>Klasifikasi Otomatis: <strong style="color: #0d8a7c;">Edge Fuzzy Inference System (FIS) pada Mikrokontroler ESP32</strong></span>
+          <span>Standar Referensi: <strong style="color: #0d8a7c;">FIS Mamdani Terkuantisasi</strong> &bull; Fitur: <strong style="color: #0d8a7c;">WA_z, P2P_z, WA_y</strong></span>
+          <span>Klasifikasi Otomatis: <strong style="color: #0d8a7c;">Edge Processing pada ESP32</strong></span>
         </div>
       </div>
     </main>
@@ -863,6 +860,7 @@
 
         
 
+  @include('partials.sensor-timer-helpers')
   <script>
     /**
      * =========================================================================
@@ -956,9 +954,11 @@
     let latestScopeState = {
       isOnline: false,
       condition: 'NORMAL',
-      confidence: 98.4,
-      rmsZ: 0.026,
-      p2pZ: 0.19,
+      confidence: 98.5,
+      wampZ: 0,
+      p2pZ: 0.0,
+      wampY: 0,
+      fisScore: 40.0,
       samplingRate: 50
     };
 
@@ -996,6 +996,63 @@
       }
     }
 
+    let activeScopeTimer = {
+      node_code: 'ESP32-GEARSENSE-01',
+      elapsed_seconds: 0,
+      is_running: false,
+      status_label: 'STANDBY'
+    };
+
+    function renderScopeSensorTimer() {
+      const codeEl = document.getElementById('scopeTimerNodeCode');
+      const valEl = document.getElementById('scopeTimerVal');
+      const badgeEl = document.getElementById('scopeTimerStatusBadge');
+      const meta = getSensorTimerStatusMeta(activeScopeTimer);
+
+      if (codeEl) codeEl.innerText = activeScopeTimer.node_code || 'ESP32-GEARSENSE-01';
+      if (valEl) {
+        valEl.innerText = formatSensorTestDuration(activeScopeTimer.elapsed_seconds);
+        valEl.style.color = meta.textColor;
+      }
+      if (badgeEl) {
+        badgeEl.innerText = meta.label;
+        badgeEl.style.background = meta.bg;
+        badgeEl.style.color = meta.color;
+      }
+    }
+
+    function syncScopeTimerFromApi(json) {
+      if (!json) return;
+      const nodeSel = document.getElementById('scopeNodeSelect');
+      const selected = nodeSel ? nodeSel.value : 'ALL';
+      const targetCode = (selected && selected !== 'ALL') ? selected : (json.node_code || activeScopeTimer.node_code);
+      const timerObj = json.test_timer || (json.sensor_timers && json.sensor_timers[String(targetCode).toUpperCase()]);
+      if (timerObj) {
+        activeScopeTimer = {
+          node_code: timerObj.node_code || targetCode,
+          elapsed_seconds: parseInt(timerObj.elapsed_seconds, 10) || 0,
+          is_running: !!timerObj.is_running,
+          status_label: timerObj.status_label || 'STANDBY'
+        };
+        renderScopeSensorTimer();
+      }
+    }
+
+    async function resetScopeSensorTimer() {
+      const timer = await postSensorTimerAction(activeScopeTimer.node_code, 'reset');
+      if (timer) {
+        activeScopeTimer = timer;
+        renderScopeSensorTimer();
+      }
+    }
+
+    setInterval(() => {
+      if (activeScopeTimer.is_running) {
+        activeScopeTimer.elapsed_seconds = (parseInt(activeScopeTimer.elapsed_seconds, 10) || 0) + 1;
+        renderScopeSensorTimer();
+      }
+    }, 1000);
+
     function onScopeNodeChange() {
       fetchLiveTelemetryScope();
     }
@@ -1015,10 +1072,10 @@
       const heroIso = document.getElementById('heroIsoStandard');
       const heroSensor = document.getElementById('heroSensorParam');
       const heroIotNode = document.getElementById('heroIotNodeStatus');
-      const footZ = document.getElementById('kpiZFooter');
-      const footX = document.getElementById('kpiXFooter');
-      const footY = document.getElementById('kpiYFooter');
-      const footMag = document.getElementById('kpiMagFooter');
+      const footWampZ = document.getElementById('kpiWampZFooter');
+      const footP2pZ = document.getElementById('kpiP2pZFooter');
+      const footWampY = document.getElementById('kpiWampYFooter');
+      const liveNodeBadge = document.getElementById('liveNodeCodeBadge');
 
       try {
         const nodeSel = document.getElementById('scopeNodeSelect');
@@ -1032,30 +1089,28 @@
 
         const isOnline = (json && json.status === 'ONLINE' && json.is_online !== false);
         latestScopeState.isOnline = isOnline;
+        syncScopeTimerFromApi(json);
 
         if (isOnline) {
-          latestScopeState.rawZ = parseFloat(json.raw_z) || 0.85;
-          latestScopeState.rawX = parseFloat(json.raw_x) || 0.01;
-          latestScopeState.rawY = parseFloat(json.raw_y) || 0.02;
-          latestScopeState.rmsZ = parseFloat(json.rms_z) || 0.026;
-          latestScopeState.p2pZ = parseFloat(json.p2p_z) || 0.19;
+          latestScopeState.wampZ = parseFloat(json.wamp_z) || 0;
+          latestScopeState.p2pZ = parseFloat(json.p2p_z) || 0;
+          latestScopeState.wampY = parseFloat(json.wamp_y) || 0;
+          latestScopeState.fisScore = parseFloat(json.fis_score) || 0;
           latestScopeState.condition = (json.condition || 'NORMAL').toUpperCase();
-          latestScopeState.confidence = parseFloat(json.confidence_score) || 98.4;
+          latestScopeState.confidence = parseFloat(json.confidence_score) || 98.5;
           latestScopeState.samplingRate = parseInt(json.sampling_rate_hz) || 50;
 
-          const newMag = Math.sqrt(latestScopeState.rawZ*latestScopeState.rawZ + latestScopeState.rawX*latestScopeState.rawX + latestScopeState.rawY*latestScopeState.rawY);
+          const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
 
-          // Update KPI Cards
-          const elZ = document.getElementById('kpiZVal');
-          const elX = document.getElementById('kpiXVal');
-          const elY = document.getElementById('kpiYVal');
-          const elMag = document.getElementById('kpiMagVal');
+          // Update 3 KPI Cards Fitur Terpilih
+          const elWampZ = document.getElementById('kpiWampZVal');
+          const elP2pZ = document.getElementById('kpiP2pZVal');
+          const elWampY = document.getElementById('kpiWampYVal');
           const elRate = document.getElementById('liveSamplingRate');
 
-          if (elZ) elZ.innerText = latestScopeState.rawZ.toFixed(4) + ' g';
-          if (elX) elX.innerText = latestScopeState.rawX.toFixed(4) + ' g';
-          if (elY) elY.innerText = latestScopeState.rawY.toFixed(4) + ' g';
-          if (elMag) elMag.innerText = newMag.toFixed(4) + ' g';
+          if (elWampZ) elWampZ.innerText = fmtWamp(latestScopeState.wampZ);
+          if (elP2pZ) elP2pZ.innerText = latestScopeState.p2pZ.toFixed(4) + ' g';
+          if (elWampY) elWampY.innerText = fmtWamp(latestScopeState.wampY);
           if (elRate) elRate.innerText = (latestScopeState.samplingRate || 50) + ' Hz';
           const heroRate = document.getElementById('heroSamplingRateText');
           if (heroRate) heroRate.innerText = (latestScopeState.samplingRate || 50) + ' Hz';
@@ -1066,50 +1121,47 @@
 
           // Update Status IoT ESP32 & Node secara dinamis
           const nodeName = json.node_code || 'ESP32-GEARSENSE-01';
-          const ipAddr = json.ip_address || '192.168.100.8';
+          const ipAddr = json.ip_address || '-';
+          if (liveNodeBadge) liveNodeBadge.innerText = nodeName;
           if (heroIotNode) {
-            heroIotNode.innerHTML = `Node: <strong>${nodeName}</strong> | IP: <strong>${ipAddr}</strong> | Status: <strong style="color: #059669;">ONLINE (WiFi Connected)</strong>`;
+            heroIotNode.innerHTML = `Node: <strong>${nodeName}</strong> | IP: <strong>${ipAddr}</strong> | Status: <strong style="color: #059669;">ONLINE</strong>`;
           }
 
-          // Update Standar Evaluasi Getaran ISO 10816-3 secara dinamis berdasarkan RMS Z
+          // Update Evaluasi Klasifikasi FIS Mamdani secara dinamis
           if (heroIso) {
-            const rmsVal = latestScopeState.rmsZ;
-            let isoText = '';
-            let isoColor = '#059669';
-            if (rmsVal < 0.05) {
-              isoText = 'Zona A (Kondisi Mesin Baru / Beroperasi Sangat Optimal, < 0.05g RMS)';
-              isoColor = '#059669';
-            } else if (rmsVal < 0.10) {
-              isoText = 'Zona B (Kondisi Mesin Masih Dapat Diterima Tanpa Batasan, 0.05g - 0.10g RMS)';
-              isoColor = '#0284c7';
-            } else if (rmsVal < 0.15) {
-              isoText = 'Zona C (Kondisi Mesin Waspada / Tidak Memuaskan, 0.10g - 0.15g RMS)';
-              isoColor = '#d97706';
+            const zHat = latestScopeState.fisScore;
+            let fisText = '';
+            let fisColor = '#059669';
+            if (latestScopeState.condition === 'DAMAGED' || zHat >= 123) {
+              fisText = `DAMAGED &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
+              fisColor = '#dc2626';
+            } else if (latestScopeState.condition === 'SCORING' || zHat >= 73) {
+              fisText = `SCORING &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
+              fisColor = '#d97706';
             } else {
-              isoText = 'Zona D (Batas Bahaya / Kerusakan Kritis, \u2265 0.15g RMS)';
-              isoColor = '#dc2626';
+              fisText = `NORMAL &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
+              fisColor = '#059669';
             }
-            heroIso.innerText = isoText;
-            heroIso.style.color = isoColor;
+            heroIso.innerHTML = fisText;
+            heroIso.style.color = fisColor;
           }
 
           // Update Parameter Sensor secara dinamis
           if (heroSensor) {
-            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #047857;">(I2C 0x53 Fast Mode 400kHz | Range \u00B116g | 200 Hz Sampling)</span>`;
+            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #047857;">I2C 0x53 &bull; Range &plusmn;2g &bull; 50 Hz</span>`;
           }
 
           // Update KPI Card Footers secara dinamis
-          if (footZ) footZ.innerText = `RMS: ${latestScopeState.rmsZ.toFixed(4)}g | Peak: ${latestScopeState.p2pZ.toFixed(4)}g`;
-          if (footX) footX.innerText = `Raw: ${latestScopeState.rawX.toFixed(4)}g | P2P: ${(parseFloat(json.p2p_x) || 0).toFixed(4)}g`;
-          if (footY) footY.innerText = `Raw: ${latestScopeState.rawY.toFixed(4)}g | P2P: ${(parseFloat(json.p2p_y) || 0).toFixed(4)}g`;
-          if (footMag) footMag.innerText = `Peak-to-Peak (P2P Z): ${latestScopeState.p2pZ.toFixed(4)} g`;
+          if (footWampZ) footWampZ.innerText = `Willison Amplitude Sumbu Z`;
+          if (footP2pZ) footP2pZ.innerText = `Amplitudo Puncak Sumbu Z`;
+          if (footWampY) footWampY.innerText = `Willison Amplitude Sumbu Y`;
 
           // Update Top Status Badge
           if (badge && statusText) {
             badge.style.background = '#ecfdf5';
             badge.style.color = '#065f46';
             badge.style.boxShadow = '0 0 0 0.5px #10b981 inset';
-            statusText.innerText = 'ONLINE (HARDWARE ESP32 & ADXL345 TERHUBUNG)';
+            statusText.innerText = 'ONLINE';
             const dot = badge.querySelector('.indicator-dot');
             if (dot) {
               dot.style.background = '#10b981';
@@ -1120,7 +1172,7 @@
           if (scopeDot && scopeTxt) {
             scopeDot.style.background = '#10b981';
             scopeDot.style.boxShadow = '0 0 8px #10b981';
-            scopeTxt.innerText = 'ADXL345 (ONLINE - Hardware ESP32 Streaming)';
+            scopeTxt.innerText = 'ADXL345 ONLINE';
             scopeTxt.style.color = '#0d8a7c';
           }
 
@@ -1132,54 +1184,63 @@
               mainBadge.style.boxShadow = '0 0 0 2px #ef4444 inset, 0 6px 20px rgba(239, 68, 68, 0.35)';
               mainDot.style.background = '#ef4444';
               mainDot.style.boxShadow = '0 0 12px #ef4444';
-              mainText.innerText = 'KLASIFIKASI: DAMAGED (RUSAK KRITIS)';
+              mainText.innerText = 'KLASIFIKASI: DAMAGED';
             } else if (latestScopeState.condition === 'SCORING') {
               mainBadge.style.background = '#fffbeb';
               mainBadge.style.color = '#92400e';
               mainBadge.style.boxShadow = '0 0 0 2px #f59e0b inset, 0 6px 20px rgba(245, 158, 11, 0.35)';
               mainDot.style.background = '#f59e0b';
               mainDot.style.boxShadow = '0 0 12px #f59e0b';
-              mainText.innerText = 'KLASIFIKASI: SCORING (TERKIKIS)';
+              mainText.innerText = 'KLASIFIKASI: SCORING';
             } else {
               mainBadge.style.background = '#ecfdf5';
               mainBadge.style.color = '#065f46';
               mainBadge.style.boxShadow = '0 0 0 2px #10b981 inset, 0 6px 20px rgba(16, 185, 129, 0.3)';
               mainDot.style.background = '#10b981';
               mainDot.style.boxShadow = '0 0 12px #10b981';
-              mainText.innerText = 'KLASIFIKASI: NORMAL (OPTIMAL)';
+              mainText.innerText = 'KLASIFIKASI: NORMAL';
             }
           }
 
           // Tambahkan ke tabel riwayat klasifikasi
           const curTime = json.formatted_time || new Date().toLocaleTimeString('id-ID');
           if (curTime !== previousLogTime) {
-            appendClassificationTableRow(curTime, latestScopeState.condition, latestScopeState.rmsZ, latestScopeState.p2pZ, latestScopeState.confidence);
+            appendClassificationTableRow(
+              curTime,
+              latestScopeState.condition,
+              latestScopeState.wampZ,
+              latestScopeState.p2pZ,
+              latestScopeState.wampY,
+              latestScopeState.fisScore
+            );
             previousLogTime = curTime;
           }
 
         } else {
           // SENSOR OFFLINE
+          if (liveNodeBadge && json && json.node_code) {
+            liveNodeBadge.innerText = json.node_code;
+          }
           if (heroIotNode) {
             const nodeName = (json && json.node_code) ? json.node_code : 'ESP32-GEARSENSE-01';
-            heroIotNode.innerHTML = `Node: <strong>${nodeName}</strong> | Status: <strong style="color: #dc2626;">OFFLINE (Terputus / Belum Terhubung)</strong>`;
+            heroIotNode.innerHTML = `Node: <strong>${nodeName}</strong> | Status: <strong style="color: #dc2626;">OFFLINE</strong>`;
           }
           if (heroIso) {
-            heroIso.innerText = 'STANDBY (Menunggu Sinyal Getaran Sensor ESP32)';
+            heroIso.innerText = 'STANDBY';
             heroIso.style.color = '#64748b';
           }
           if (heroSensor) {
-            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #dc2626;">(Sensor Offline / Tidak Terdeteksi)</span>`;
+            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #dc2626;">Offline</span>`;
           }
-          if (footZ) footZ.innerText = 'RMS: -- | Peak: --';
-          if (footX) footX.innerText = 'Raw: -- | P2P: --';
-          if (footY) footY.innerText = 'Raw: -- | P2P: --';
-          if (footMag) footMag.innerText = 'Peak-to-Peak: --';
+          if (footWampZ) footWampZ.innerText = 'Willison Amplitude Sumbu Z';
+          if (footP2pZ) footP2pZ.innerText = 'Amplitudo Puncak Sumbu Z';
+          if (footWampY) footWampY.innerText = 'Willison Amplitude Sumbu Y';
 
           if (badge && statusText) {
             badge.style.background = '#fef2f2';
             badge.style.color = '#991b1b';
             badge.style.boxShadow = '0 0 0 0.5px #ef4444 inset';
-            statusText.innerText = 'OFFLINE (SENSOR TERPUTUS / KABEL LEPAS)';
+            statusText.innerText = 'OFFLINE';
             const dot = badge.querySelector('.indicator-dot');
             if (dot) {
               dot.style.background = '#ef4444';
@@ -1189,7 +1250,7 @@
           if (scopeDot && scopeTxt) {
             scopeDot.style.background = '#ef4444';
             scopeDot.style.boxShadow = '0 0 8px #ef4444';
-            scopeTxt.innerText = 'ADXL345 (OFFLINE - Sensor / ESP32 Terputus)';
+            scopeTxt.innerText = 'ADXL345 OFFLINE';
             scopeTxt.style.color = '#ef4444';
           }
           if (hbBadge) {
@@ -1203,19 +1264,17 @@
             mainBadge.style.boxShadow = '0 0 0 1px #cbd5e1 inset';
             mainDot.style.background = '#94a3b8';
             mainDot.style.boxShadow = 'none';
-            mainText.innerText = 'STATUS: STANDBY (SENSOR TERPUTUS)';
+            mainText.innerText = 'STATUS: STANDBY';
           }
           if (confVal) confVal.innerText = '--';
 
           // Reset KPI kartu ke standby
-          const elZ = document.getElementById('kpiZVal');
-          const elX = document.getElementById('kpiXVal');
-          const elY = document.getElementById('kpiYVal');
-          const elMag = document.getElementById('kpiMagVal');
-          if (elZ) elZ.innerText = '-- g';
-          if (elX) elX.innerText = '-- g';
-          if (elY) elY.innerText = '-- g';
-          if (elMag) elMag.innerText = '-- g';
+          const elWampZ = document.getElementById('kpiWampZVal');
+          const elP2pZ = document.getElementById('kpiP2pZVal');
+          const elWampY = document.getElementById('kpiWampYVal');
+          if (elWampZ) elWampZ.innerText = '--';
+          if (elP2pZ) elP2pZ.innerText = '-- g';
+          if (elWampY) elWampY.innerText = '--';
         }
       } catch (e) {
       } finally {
@@ -1223,7 +1282,7 @@
       }
     }
 
-    function appendClassificationTableRow(timeStr, cond, rms, p2p, conf) {
+    function appendClassificationTableRow(timeStr, cond, wampZ, p2pZ, wampY, fisScore) {
       const tbody = document.getElementById('liveClassTableBody');
       if (!tbody) return;
 
@@ -1236,25 +1295,27 @@
       let actionText = '';
 
       if (cond === 'DAMAGED') {
-        badgeHtml = '<span style="background: #fee2e2; color: #991b1b; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #ef4444 inset;">DAMAGED (RUSAK)</span>';
+        badgeHtml = '<span style="background: #fee2e2; color: #991b1b; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #ef4444 inset;">DAMAGED</span>';
         actionText = '<strong style="color: #dc2626;">STOP KONVEYOR!</strong> Ganti modul roda gigi segera.';
       } else if (cond === 'SCORING') {
-        badgeHtml = '<span style="background: #fef3c7; color: #92400e; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #f59e0b inset;">SCORING (TERKIKIS)</span>';
+        badgeHtml = '<span style="background: #fef3c7; color: #92400e; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #f59e0b inset;">SCORING</span>';
         actionText = '<span style="color: #d97706;">Peringatan Keausan:</span> Bersihkan debris & pelumasan NLGI #2.';
       } else {
-        badgeHtml = '<span style="background: #dcfce7; color: #166534; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #10b981 inset;">NORMAL (AMAN)</span>';
+        badgeHtml = '<span style="background: #dcfce7; color: #166534; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 1px #10b981 inset;">NORMAL</span>';
         actionText = '<span style="color: #059669;">Operasi Optimal:</span> Tidak diperlukan tindakan korektif.';
       }
 
+      const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
       const tr = document.createElement('tr');
       tr.style.borderBottom = '1px solid #f1f5f9';
       tr.style.animation = 'fadeIn 0.3s ease';
       tr.innerHTML = `
         <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">${timeStr}</td>
         <td style="padding: 11px 16px;">${badgeHtml}</td>
-        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0f172a;">${rms.toFixed(4)} g</td>
-        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0f172a;">${p2p.toFixed(4)} g</td>
-        <td style="padding: 11px 16px; font-weight: 700; color: #0d8a7c;">${conf.toFixed(1)}%</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${fmtWamp(wampZ)}</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #059669;">${p2pZ.toFixed(4)} g</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${fmtWamp(wampY)}</td>
+        <td style="padding: 11px 16px; font-weight: 700; color: #0d8a7c;">${fisScore.toFixed(1)}</td>
         <td style="padding: 11px 16px; font-size: 12.5px;">${actionText}</td>
       `;
 
@@ -1269,8 +1330,8 @@
       if (tbody) {
         tbody.innerHTML = `
           <tr id="emptyClassRow">
-            <td colspan="6" style="padding: 24px; text-align: center; color: #94a3b8; font-size: 13px; font-style: italic;">
-              Riwayat aliran klasifikasi telah dibersihkan. Menunggu paket telemetri baru...
+            <td colspan="7" style="padding: 24px; text-align: center; color: #94a3b8; font-size: 13px; font-style: italic;">
+              Riwayat aliran klasifikasi telah dibersihkan. Menunggu 3 fitur terpilih dari node ESP32...
             </td>
           </tr>
         `;

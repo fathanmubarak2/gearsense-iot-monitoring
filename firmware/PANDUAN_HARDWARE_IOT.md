@@ -9,7 +9,7 @@
 | No | Komponen | Spesifikasi / Model | Fungsi Utama |
 |---|---|---|---|
 | 1 | **Mikrokontroler** | ESP32 DevKit V1 (30 atau 38 pin) | Mengambil sinyal getaran, ekstraksi fitur statistik, dan komunikasi WiFi ke server web |
-| 2 | **Sensor Getaran** | ADXL345 Digital Accelerometer (I2C) | Membaca getaran tri-axial ($X, Y, Z$) hingga $\pm 16\text{ g}$ |
+| 2 | **Sensor Getaran** | ADXL345 Digital Accelerometer (I2C) | Membaca getaran ($\pm 2\text{ g}$ operasional untuk presisi $\sim 3.9\text{ mg/LSB}$, mendukung hingga $\pm 16\text{ g}$) |
 | 3 | **Driver Motor** | Modul L298N / MOSFET IRF520 / Relay 5V | Mengatur saklar putar dan kecepatan (PWM) motor DC konveyor |
 | 4 | **Motor Penggerak** | Motor DC Gearbox 12V / 24V | Penggerak transmisi sabuk konveyor dan roda gigi uji |
 | 5 | **Catu Daya** | Adaptor 12V (untuk motor) & Micro-USB 5V (ESP32) | Sumber tegangan operasional perangkat keras |
@@ -77,7 +77,7 @@ graph TD
     ADAPTOR --> L298N
     L298N --> MOTOR
 
-    ESP32 -- "HTTP POST /api/telemetry<br/>(Data Getaran: X, Y, Z, RMS, P2P)" --> BACKEND
+    ESP32 -- "HTTP POST /api/telemetry<br/>(3 Fitur: WA_z, P2P_z, WA_y & FIS)" --> BACKEND
     BACKEND -- "JSON Response:<br/>device_command (Run/Stop, PWM)" --> ESP32
     BACKEND <--> DASHBOARD
 ```
@@ -101,7 +101,7 @@ Buka **Sketch** $\rightarrow$ **Include Library** $\rightarrow$ **Manage Librari
 3. **`ArduinoJson`** (oleh Benoit Blanchon - versi 6 atau 7)
 
 ### Langkah 3: Konfigurasi Parameter WiFi & IP Server
-Buka file `gearsense_firmware.ino`, lalu sesuaikan baris 24-31:
+Buka file `firmware/gearsense_firmware/gearsense_firmware.ino`, lalu sesuaikan baris 12–17:
 ```cpp
 const char* WIFI_SSID     = "NAMA_WIFI_HOTSPOT_ANDA";
 const char* WIFI_PASSWORD = "PASSWORD_WIFI_ANDA";
@@ -132,7 +132,7 @@ Anda **TIDAK PERLU** menunggu mesin konveyor tiba untuk membuktikan hardware ber
    ```text
    [WiFi] Terhubung!
    [ADXL345] BERHASIL TERHUBUNG!
-   [HTTP 201 OK] Z_RMS: 0.852 g | P2P_Z: 0.124 g | Kondisi: NORMAL
+   [KIRIM SUKSES] WA_z: 4 | P2P_z: 0.0620 g | WA_y: 5 | FIS(z): 45.20 | Kondisi: NORMAL (Raw lokal ESP32 terakhir Y=-0.012g Z=0.985g)
    ```
 4. Buka browser di laptop ke halaman **Live Monitoring**:
    * Goyangkan sensor ADXL345 perlahan dengan tangan $\rightarrow$ Nilai getaran akan naik sebanding dengan getaran tangan Anda.

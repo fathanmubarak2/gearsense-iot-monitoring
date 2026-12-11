@@ -614,7 +614,6 @@
             <div class="form-group">
               <label class="form-label" for="inputBotToken">
                 Bot Token API
-                <span style="font-weight: normal; color: #64748b;">(Wajib)</span>
               </label>
               <div style="position: relative;">
                 <input type="password" id="inputBotToken" class="form-input" style="padding-right: 42px; font-family: monospace;" 
@@ -623,13 +622,12 @@
                   <i data-lucide="eye" id="tokenViewIcon" style="width: 18px; height: 18px;"></i>
                 </button>
               </div>
-              <span class="form-help">Token resmi yang Anda dapatkan saat membuat bot di Telegram (@BotFather).</span>
+              <span class="form-help">Token resmi yang Anda dapatkan saat membuat bot di Telegram melalui @BotFather.</span>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="inputBotUsername">
                 Username Bot
-                <span style="font-weight: normal; color: #64748b;">(Opsional)</span>
               </label>
               <input type="text" id="inputBotUsername" class="form-input" 
                      value="{{ $config ? $config->bot_username : '' }}" placeholder="@GearsenseAlert_bot">
@@ -641,11 +639,11 @@
               <div class="checkbox-pill-group">
                 <label class="checkbox-pill">
                   <input type="checkbox" id="checkNotifyScoring" {{ ($config && $config->notify_on_scoring) ? 'checked' : '' }}>
-                  <span>⚠️ Roda Gigi Terkikis (Kondisi Scoring - Peringatan Awal)</span>
+                  <span>⚠️ Roda Gigi Terkikis &bull; Scoring</span>
                 </label>
                 <label class="checkbox-pill">
                   <input type="checkbox" id="checkNotifyDamaged" {{ ($config && $config->notify_on_damaged) ? 'checked' : '' }}>
-                  <span>🚨 Roda Gigi Rusak (Kondisi Damaged - Bahaya Kritis)</span>
+                  <span>🚨 Roda Gigi Rusak &bull; Damaged</span>
                 </label>
               </div>
             </div>
@@ -732,7 +730,7 @@
       <!-- KARTU BAWAH: PANDUAN CEPAT 3 LANGKAH -->
       <div class="section-title">
         <i data-lucide="help-circle" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
-        <span>PANDUAN MUDAH MENGHUBUNGKAN TELEGRAM (3 LANGKAH)</span>
+        <span>PANDUAN MUDAH MENGHUBUNGKAN TELEGRAM</span>
       </div>
 
       <div class="clean-card" style="margin-bottom: 24px;">
@@ -750,7 +748,7 @@
             <div class="guide-step-num">2</div>
             <div>
               <h5>Dapatkan Chat ID Anda</h5>
-              <p>Buka Telegram, cari akun <strong>@userinfobot</strong> lalu tekan <strong>Start</strong>. Salin angka <strong>Id</strong> Anda (contoh: <code>684920184</code>) ke daftar kontak.</p>
+              <p>Buka Telegram, cari akun <strong>@userinfobot</strong> lalu tekan <strong>Start</strong>. Salin angka <strong>Id</strong> Anda seperti <code>684920184</code> ke daftar kontak.</p>
             </div>
           </div>
 

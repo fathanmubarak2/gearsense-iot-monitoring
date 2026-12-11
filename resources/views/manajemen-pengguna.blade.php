@@ -662,11 +662,6 @@
         </div>
       </div>
 
-      <!-- HERO SECTION TITLE -->
-      <div class="section-title">
-        <span>KONTROL PENGGUNA SISTEM &amp; HAK AKSES ROLE-BASED ACCESS CONTROL (RBAC)</span>
-      </div>
-
       <!-- HERO PANEL BANNER: PRESISI SIMETRIS SEMPURNA -->
       <div class="hero-card">
         <div class="hero-header">
@@ -689,7 +684,7 @@
             <span>TOTAL PENGGUNA</span>
           </div>
           <div class="kpi-value" style="color: #042f2e;" id="kpiTotalUsers">{{ $totalUsers ?: 6 }} Pengguna</div>
-          <div class="kpi-footer" style="color: #097266;">2 Kategori Peran (Admin &amp; Operator)</div>
+          <div class="kpi-footer" style="color: #097266;">2 Kategori Peran: Admin &amp; Operator</div>
         </div>
 
         <!-- CARD 2: ADMINISTRATOR -->
@@ -723,9 +718,13 @@
         </div>
       </div>
 
+    <div>
+      <span></span>
+    </div>
+
       <!-- TABLE SECTION TITLE -->
       <div class="section-title">
-        <span>DAFTAR PENGGUNA TERDAFTAR &amp; HAK AKSES SISTEM (RBAC)</span>
+        <span>DAFTAR PENGGUNA TERDAFTAR &amp; HAK AKSES SISTEM</span>
       </div>
 
       <!-- MAIN DATA TABLE CARD -->
@@ -741,7 +740,7 @@
 
             <!-- Role Filter Select (HANYA 2 ROLE) -->
             <select id="roleFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
-              <option value="ALL">Semua Peran (Role)</option>
+              <option value="ALL">Semua Peran</option>
               <option value="ADMINISTRATOR">Administrator</option>
               <option value="OPERATOR">Operator</option>
             </select>
@@ -773,7 +772,7 @@
                 <th style="padding: 12px 14px; font-weight: 700; border-top-left-radius: 8px;">ID Pengguna</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Nama Lengkap</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Username</th>
-                <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Peran (Role)</th>
+                <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Peran</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Terakhir Login</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
@@ -910,7 +909,7 @@
         <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #64748b; font-weight: 600;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-            <span>Seluruh akun terhubung dengan sistem otentikasi role-based access control (RBAC).</span>
+            <span>Seluruh akun terhubung dengan sistem otentikasi role-based access control.</span>
           </div>
         </div>
       </div>
@@ -947,7 +946,7 @@
           <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <!-- ROLE HANYA 2 PILIHAN -->
             <div class="form-group">
-              <label class="form-label">Peran (Role)</label>
+              <label class="form-label">Peran</label>
               <select id="formRole" class="form-select" required>
                 <option value="ADMINISTRATOR">Administrator</option>
                 <option value="OPERATOR">Operator</option>
@@ -956,15 +955,15 @@
             <div class="form-group">
               <label class="form-label">Status Akun</label>
               <select id="formStatus" class="form-select">
-                <option value="AKTIF">Aktif (Diberikan Akses)</option>
-                <option value="NONAKTIF">Nonaktif (Akses Ditangguhkan)</option>
+                <option value="AKTIF">Aktif</option>
+                <option value="NONAKTIF">Nonaktif</option>
               </select>
             </div>
           </div>
 
           <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
             <div class="form-group">
-              <label class="form-label">Kata Sandi (Password)</label>
+              <label class="form-label">Kata Sandi</label>
               <input type="password" id="formPassword" class="form-input" placeholder="Minimal 8 karakter">
               <span id="passwordHelpText" style="font-size: 11px; color: #64748b; margin-top: 2px;">Kosongkan jika tidak ingin mengubah sandi</span>
             </div>
@@ -1244,7 +1243,7 @@
       document.getElementById('formUserId').value = '';
       document.getElementById('modalHeaderTitle').textContent = 'Tambah Pengguna Baru';
       document.getElementById('formSubmitBtnText').textContent = 'Simpan Pengguna';
-      document.getElementById('passwordHelpText').textContent = 'Wajib diisi untuk akun baru (min. 6 karakter)';
+      document.getElementById('passwordHelpText').textContent = 'Wajib diisi untuk akun baru, minimal 6 karakter';
       document.getElementById('formPassword').required = true;
       modal.classList.add('show');
       modal.style.display = 'flex';
