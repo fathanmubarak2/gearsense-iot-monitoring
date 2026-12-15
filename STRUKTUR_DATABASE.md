@@ -258,5 +258,5 @@ File cadangan database siap pakai telah disertakan dalam projek:
 cd C:\Users\USER\Downloads\gearsense
 
 # Import file SQL ke MySQL
-mysql -u root -p laravel < gearsense_db.sql
+mysql -u root -p gearsensedb < gearsense_db.sql
 ```

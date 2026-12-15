@@ -17,3 +17,4 @@ yarn-error.log
 .vercel
 firmware/gearsense_firmware/secrets.h
 **/secrets.h
+database/gearsensedb_export.sql
