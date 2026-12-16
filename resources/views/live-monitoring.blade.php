@@ -636,12 +636,12 @@
 
         <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 14px;">
           <div class="hero-details-row">
-            <span class="label">Evaluasi Klasifikasi FIS :</span>
-            <span class="value" id="heroIsoStandard" style="color: #64748b;">Menunggu hasil inferensi FIS Mamdani...</span>
+            <span class="label">Evaluasi Klasifikasi AI :</span>
+            <span class="value" id="heroIsoStandard" style="color: #64748b;">Menunggu hasil inferensi Random Forest...</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Parameter Akuisisi Sensor :</span>
-            <span class="value" id="heroSensorParam" style="color: #64748b;">ADXL345 &bull; Range &plusmn;2g &bull; 50 Hz</span>
+            <span class="value" id="heroSensorParam" style="color: #64748b;">ADXL345 SPI &bull; Range &plusmn;2g &bull; 50 Hz</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Status IoT ESP32 &amp; Node :</span>
@@ -666,13 +666,13 @@
 
       <!-- 3 KPI CARDS FITUR TERPILIH -->
       <div class="kpi-grid">
-        <!-- CARD 1: WA_z -->
+        <!-- CARD 1: WL_z -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #3b82f6;"></i><span>WA_z</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #3b82f6;"></i><span>WL_z</span>
           </div>
-          <div class="kpi-value" id="kpiWampZVal" style="color: #0369a1;">--</div>
-          <div class="kpi-footer" id="kpiWampZFooter" style="color: #0284c7;">Willison Amplitude Sumbu Z</div>
+          <div class="kpi-value" id="kpiWampZVal" style="color: #0369a1;">-- m/s&sup2;</div>
+          <div class="kpi-footer" id="kpiWampZFooter" style="color: #0284c7;">Waveform Length Sumbu Z</div>
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
@@ -680,17 +680,17 @@
           <div class="kpi-header" style="color: #065f46;">
             <i data-lucide="zap" style="width: 16px; height: 16px; color: #10b981;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
-          <div class="kpi-value" id="kpiP2pZVal" style="color: #065f46;">-- g</div>
+          <div class="kpi-value" id="kpiP2pZVal" style="color: #065f46;">-- m/s&sup2;</div>
           <div class="kpi-footer" id="kpiP2pZFooter" style="color: #059669;">Amplitudo Puncak Sumbu Z</div>
         </div>
 
-        <!-- CARD 3: WA_y -->
+        <!-- CARD 3: WL_y -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #f59e0b;"></i><span>WA_y</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #f59e0b;"></i><span>WL_y</span>
           </div>
-          <div class="kpi-value" id="kpiWampYVal" style="color: #92400e;">--</div>
-          <div class="kpi-footer" id="kpiWampYFooter" style="color: #d97706;">Willison Amplitude Sumbu Y</div>
+          <div class="kpi-value" id="kpiWampYVal" style="color: #92400e;">-- m/s&sup2;</div>
+          <div class="kpi-footer" id="kpiWampYFooter" style="color: #d97706;">Waveform Length Sumbu Y</div>
         </div>
       </div>
 
@@ -733,10 +733,10 @@
                 <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em;">
                   <th style="padding: 12px 16px;">Waktu WIB</th>
                   <th style="padding: 12px 16px;">Klasifikasi Kondisi</th>
-                  <th style="padding: 12px 16px;">WA_z</th>
-                  <th style="padding: 12px 16px;">Peak-to-Peak Z</th>
-                  <th style="padding: 12px 16px;">WA_y</th>
-                  <th style="padding: 12px 16px;">Skor FIS</th>
+                  <th style="padding: 12px 16px;">WL_z (m/s&sup2;)</th>
+                  <th style="padding: 12px 16px;">Peak-to-Peak Z (m/s&sup2;)</th>
+                  <th style="padding: 12px 16px;">WL_y (m/s&sup2;)</th>
+                  <th style="padding: 12px 16px;">Prob. RF</th>
                   <th style="padding: 12px 16px;">Tindakan Preskriptif</th>
                 </tr>
               </thead>
@@ -760,7 +760,7 @@
           <span>|</span>
           <span>Sampling Akuisisi: <strong id="liveSamplingRate">50 Hz</strong></span>
           <span>|</span>
-          <span>Metode Inferensi: <strong>FIS Mamdani Terkuantisasi</strong></span>
+          <span>Metode Inferensi: <strong>Random Forest (300 Trees)</strong></span>
           <span>|</span>
           <span>Buffer: <strong>50 Sampel / 1.0 Detik</strong></span>
         </div>
@@ -779,7 +779,7 @@
             <span style="font-size: 15px; font-weight: 700; color: #042f2e;">KRITERIA KLASIFIKASI</span>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="font-size: 12px; color: #0f766e; font-weight: 700; background: #ccfbf1; padding: 4px 12px; border-radius: 8px;">Defuzzifikasi Center-of-Sum</span>
+            <span style="font-size: 12px; color: #0f766e; font-weight: 700; background: #ccfbf1; padding: 4px 12px; border-radius: 8px;">Random Forest (300 Trees)</span>
             <span style="font-size: 12px; color: #0369a1; font-weight: 700; background: #e0f2fe; padding: 4px 12px; border-radius: 8px;">Edge Inferensi ESP32</span>
           </div>
         </div>
@@ -795,10 +795,10 @@
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px rgba(22, 163, 74, 0.5);"></span>
                   <strong style="color: #166534; font-size: 14px; letter-spacing: 0.3px;">NORMAL</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 6px; border: 1px solid #86efac;">z&#770; &lt; 73 | WA_z &le; 8 | P2P_z &lt; 0.09g</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #166534; background: #dcfce7; padding: 3px 10px; border-radius: 6px; border: 1px solid #86efac;">Kelas RF 0 | WL_z, P2P_z, WL_y</span>
               </div>
               <p style="font-size: 12.5px; color: #15803d; line-height: 1.5; margin: 0;">
-                Roda gigi dalam kondisi sehat tanpa cacat fisik permukaan. Nilai WAMP dan Peak-to-Peak Z berada pada rentang rendah.
+                Roda gigi dalam kondisi sehat tanpa cacat fisik permukaan. Nilai Waveform Length dan Peak-to-Peak Z berada pada rentang stabil.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #166534; padding-top: 10px; border-top: 1px dashed #bbf7d0; display: flex; justify-content: space-between;">
@@ -815,10 +815,10 @@
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308; box-shadow: 0 0 6px rgba(234, 179, 8, 0.5);"></span>
                   <strong style="color: #92400e; font-size: 14px; letter-spacing: 0.3px;">SCORING</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 6px; border: 1px solid #fcd34d;">73 &le; z&#770; &lt; 123 | WA_z 9&ndash;17</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 6px; border: 1px solid #fcd34d;">Kelas RF 2: Terkikis</span>
               </div>
               <p style="font-size: 12.5px; color: #b45309; line-height: 1.5; margin: 0;">
-                Indikasi erosi ringan pada addendum gigi. Nilai WAMP Z &amp; Y meningkat akibat gesekan antarmuka gigi.
+                Indikasi erosi ringan pada addendum gigi. Pola Waveform Length Z &amp; Y meningkat akibat gesekan antarmuka gigi.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #92400e; padding-top: 10px; border-top: 1px dashed #fde68a; display: flex; justify-content: space-between;">
@@ -835,10 +835,10 @@
                   <span style="width: 10px; height: 10px; border-radius: 50%; background: #dc2626; box-shadow: 0 0 6px rgba(220, 38, 38, 0.5);"></span>
                   <strong style="color: #991b1b; font-size: 14px; letter-spacing: 0.3px;">DAMAGED</strong>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #991b1b; background: #fee2e2; padding: 3px 10px; border-radius: 6px; border: 1px solid #fca5a5;">z&#770; &ge; 123 | WA_z &ge; 18 | P2P_z &ge; 0.15g</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #991b1b; background: #fee2e2; padding: 3px 10px; border-radius: 6px; border: 1px solid #fca5a5;">Kelas RF 1: Rusak</span>
               </div>
               <p style="font-size: 12.5px; color: #b91c1c; line-height: 1.5; margin: 0;">
-                Retak atau patah gigi meluas ke pitch circle &amp; dedendum. Lonjakan ekstrem WA_z, P2P_z, dan WA_y memicu penghentian segera.
+                Retak atau patah gigi meluas ke pitch circle &amp; dedendum. Lonjakan ekstrem WL_z, P2P_z, dan WL_y memicu penghentian segera.
               </p>
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: #991b1b; padding-top: 10px; border-top: 1px dashed #fecaca; display: flex; justify-content: space-between;">
@@ -851,7 +851,7 @@
 
         <!-- FOOTER METADATA -->
         <div class="model-info-footer" style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 14px;">
-          <span>Standar Referensi: <strong style="color: #0d8a7c;">FIS Mamdani Terkuantisasi</strong> &bull; Fitur: <strong style="color: #0d8a7c;">WA_z, P2P_z, WA_y</strong></span>
+          <span>Standar Referensi: <strong style="color: #0d8a7c;">Random Forest (300 Trees)</strong> &bull; Fitur: <strong style="color: #0d8a7c;">WL_z, P2P_z, WL_y (m/s&sup2;)</strong></span>
           <span>Klasifikasi Otomatis: <strong style="color: #0d8a7c;">Edge Processing pada ESP32</strong></span>
         </div>
       </div>
@@ -1092,25 +1092,23 @@
         syncScopeTimerFromApi(json);
 
         if (isOnline) {
-          latestScopeState.wampZ = parseFloat(json.wamp_z) || 0;
+          latestScopeState.wampZ = parseFloat(json.wl_z ?? json.wamp_z) || 0;
           latestScopeState.p2pZ = parseFloat(json.p2p_z) || 0;
-          latestScopeState.wampY = parseFloat(json.wamp_y) || 0;
-          latestScopeState.fisScore = parseFloat(json.fis_score) || 0;
+          latestScopeState.wampY = parseFloat(json.wl_y ?? json.wamp_y) || 0;
+          latestScopeState.fisScore = parseFloat(json.rf_score ?? json.fis_score) || 0;
           latestScopeState.condition = (json.condition || 'NORMAL').toUpperCase();
           latestScopeState.confidence = parseFloat(json.confidence_score) || 98.5;
           latestScopeState.samplingRate = parseInt(json.sampling_rate_hz) || 50;
 
-          const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
-
-          // Update 3 KPI Cards Fitur Terpilih
+          // Update 3 KPI Cards Fitur Terpilih (m/s^2)
           const elWampZ = document.getElementById('kpiWampZVal');
           const elP2pZ = document.getElementById('kpiP2pZVal');
           const elWampY = document.getElementById('kpiWampYVal');
           const elRate = document.getElementById('liveSamplingRate');
 
-          if (elWampZ) elWampZ.innerText = fmtWamp(latestScopeState.wampZ);
-          if (elP2pZ) elP2pZ.innerText = latestScopeState.p2pZ.toFixed(4) + ' g';
-          if (elWampY) elWampY.innerText = fmtWamp(latestScopeState.wampY);
+          if (elWampZ) elWampZ.innerText = latestScopeState.wampZ.toFixed(4) + ' m/s\u00B2';
+          if (elP2pZ) elP2pZ.innerText = latestScopeState.p2pZ.toFixed(4) + ' m/s\u00B2';
+          if (elWampY) elWampY.innerText = latestScopeState.wampY.toFixed(4) + ' m/s\u00B2';
           if (elRate) elRate.innerText = (latestScopeState.samplingRate || 50) + ' Hz';
           const heroRate = document.getElementById('heroSamplingRateText');
           if (heroRate) heroRate.innerText = (latestScopeState.samplingRate || 50) + ' Hz';
@@ -1127,34 +1125,34 @@
             heroIotNode.innerHTML = `Node: <strong>${nodeName}</strong> | IP: <strong>${ipAddr}</strong> | Status: <strong style="color: #059669;">ONLINE</strong>`;
           }
 
-          // Update Evaluasi Klasifikasi FIS Mamdani secara dinamis
+          // Update Evaluasi Klasifikasi Random Forest secara dinamis
           if (heroIso) {
-            const zHat = latestScopeState.fisScore;
-            let fisText = '';
-            let fisColor = '#059669';
-            if (latestScopeState.condition === 'DAMAGED' || zHat >= 123) {
-              fisText = `DAMAGED &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
-              fisColor = '#dc2626';
-            } else if (latestScopeState.condition === 'SCORING' || zHat >= 73) {
-              fisText = `SCORING &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
-              fisColor = '#d97706';
+            const confPct = latestScopeState.confidence;
+            let rfText = '';
+            let rfColor = '#059669';
+            if (latestScopeState.condition === 'DAMAGED') {
+              rfText = `DAMAGED (Rusak) &bull; Probabilitas RF = ${confPct.toFixed(1)}%`;
+              rfColor = '#dc2626';
+            } else if (latestScopeState.condition === 'SCORING') {
+              rfText = `SCORING (Terkikis) &bull; Probabilitas RF = ${confPct.toFixed(1)}%`;
+              rfColor = '#d97706';
             } else {
-              fisText = `NORMAL &bull; Skor FIS z\u0302 = ${zHat.toFixed(2)}`;
-              fisColor = '#059669';
+              rfText = `NORMAL &bull; Probabilitas RF = ${confPct.toFixed(1)}%`;
+              rfColor = '#059669';
             }
-            heroIso.innerHTML = fisText;
-            heroIso.style.color = fisColor;
+            heroIso.innerHTML = rfText;
+            heroIso.style.color = rfColor;
           }
 
           // Update Parameter Sensor secara dinamis
           if (heroSensor) {
-            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #047857;">I2C 0x53 &bull; Range &plusmn;2g &bull; 50 Hz</span>`;
+            heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #047857;">SPI Mode 3 (5 MHz) &bull; Range &plusmn;2g &bull; 50 Hz</span>`;
           }
 
           // Update KPI Card Footers secara dinamis
-          if (footWampZ) footWampZ.innerText = `Willison Amplitude Sumbu Z`;
+          if (footWampZ) footWampZ.innerText = `Waveform Length Sumbu Z`;
           if (footP2pZ) footP2pZ.innerText = `Amplitudo Puncak Sumbu Z`;
-          if (footWampY) footWampY.innerText = `Willison Amplitude Sumbu Y`;
+          if (footWampY) footWampY.innerText = `Waveform Length Sumbu Y`;
 
           // Update Top Status Badge
           if (badge && statusText) {
@@ -1211,7 +1209,7 @@
               latestScopeState.wampZ,
               latestScopeState.p2pZ,
               latestScopeState.wampY,
-              latestScopeState.fisScore
+              latestScopeState.confidence
             );
             previousLogTime = curTime;
           }
@@ -1232,9 +1230,9 @@
           if (heroSensor) {
             heroSensor.innerHTML = `ADXL345 <span style="font-size: 12px; font-weight: 600; color: #dc2626;">Offline</span>`;
           }
-          if (footWampZ) footWampZ.innerText = 'Willison Amplitude Sumbu Z';
+          if (footWampZ) footWampZ.innerText = 'Waveform Length Sumbu Z';
           if (footP2pZ) footP2pZ.innerText = 'Amplitudo Puncak Sumbu Z';
-          if (footWampY) footWampY.innerText = 'Willison Amplitude Sumbu Y';
+          if (footWampY) footWampY.innerText = 'Waveform Length Sumbu Y';
 
           if (badge && statusText) {
             badge.style.background = '#fef2f2';
@@ -1272,9 +1270,9 @@
           const elWampZ = document.getElementById('kpiWampZVal');
           const elP2pZ = document.getElementById('kpiP2pZVal');
           const elWampY = document.getElementById('kpiWampYVal');
-          if (elWampZ) elWampZ.innerText = '--';
-          if (elP2pZ) elP2pZ.innerText = '-- g';
-          if (elWampY) elWampY.innerText = '--';
+          if (elWampZ) elWampZ.innerText = '-- m/s\u00B2';
+          if (elP2pZ) elP2pZ.innerText = '-- m/s\u00B2';
+          if (elWampY) elWampY.innerText = '-- m/s\u00B2';
         }
       } catch (e) {
       } finally {
@@ -1305,17 +1303,16 @@
         actionText = '<span style="color: #059669;">Operasi Optimal:</span> Tidak diperlukan tindakan korektif.';
       }
 
-      const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
       const tr = document.createElement('tr');
       tr.style.borderBottom = '1px solid #f1f5f9';
       tr.style.animation = 'fadeIn 0.3s ease';
       tr.innerHTML = `
         <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">${timeStr}</td>
         <td style="padding: 11px 16px;">${badgeHtml}</td>
-        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${fmtWamp(wampZ)}</td>
-        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #059669;">${p2pZ.toFixed(4)} g</td>
-        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${fmtWamp(wampY)}</td>
-        <td style="padding: 11px 16px; font-weight: 700; color: #0d8a7c;">${fisScore.toFixed(1)}</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${wampZ.toFixed(4)} m/s&sup2;</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #059669;">${p2pZ.toFixed(4)} m/s&sup2;</td>
+        <td style="padding: 11px 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1;">${wampY.toFixed(4)} m/s&sup2;</td>
+        <td style="padding: 11px 16px; font-weight: 700; color: #0d8a7c;">${fisScore.toFixed(1)}%</td>
         <td style="padding: 11px 16px; font-size: 12.5px;">${actionText}</td>
       `;
 

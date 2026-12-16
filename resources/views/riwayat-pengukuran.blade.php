@@ -681,7 +681,7 @@
 
             <button type="button" onclick="openExportModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 12px; padding: 9px 20px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
-              <span>Ekspor to CSV</span>
+              <span>Ekspor Excel (.xlsx)</span>
             </button>
           </div>
         </div>
@@ -765,9 +765,8 @@
             </div>
           </div>
           <div style="font-size: 13px; font-weight: 700; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;">
-            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 6px;">● Nilai P2P_z Terukur</span>
-            <span style="color: #f59e0b; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Referensi Terkikis 0.09g</span>
-            <span style="color: #ef4444; display: flex; align-items: center; gap: 6px; font-size: 12px;">--- Referensi Rusak 0.15g</span>
+            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 6px;">● Nilai P2P_z Terukur (m/s&sup2;)</span>
+            <span style="color: #64748b; display: flex; align-items: center; gap: 6px; font-size: 12px;">Model Klasifikasi: Random Forest (300 Trees)</span>
           </div>
         </div>
 
@@ -778,11 +777,11 @@
         <div class="telemetry-footer-bar">
           <span>Rentang Analisis: <strong>24 Jam Terakhir</strong></span>
           <span>|</span>
-          <span>Puncak P2P_z Tertinggi: <strong>{{ $peakP2pVal ?? 0 }} g &bull; {{ $peakP2pTime ?? '-' }}</strong></span>
+          <span>Puncak P2P_z Tertinggi: <strong>{{ $peakP2pVal ?? 0 }} m/s&sup2; &bull; {{ $peakP2pTime ?? '-' }}</strong></span>
           <span>|</span>
-          <span>Rata-rata P2P_z 24 Jam: <strong>{{ $avgP2p24h ?? 0 }} g &bull; {{ ($avgP2p24h ?? 0) < 0.09 ? 'Rentang Normal' : (($avgP2p24h ?? 0) < 0.15 ? 'Rentang Terkikis' : 'Rentang Rusak') }}</strong></span>
+          <span>Rata-rata P2P_z 24 Jam: <strong>{{ $avgP2p24h ?? 0 }} m/s&sup2;</strong></span>
           <span>|</span>
-          <span>Fitur Evaluasi: <strong style="color: #059669;">WA_z, P2P_z, WA_y</strong></span>
+          <span>Fitur Evaluasi: <strong style="color: #059669;">WL_z, P2P_z, WL_y (m/s&sup2;)</strong></span>
         </div>
       </div>
 
@@ -832,9 +831,9 @@
               <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
                 <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px;">ID Sesi</th>
                 <th style="padding: 10px 12px; font-weight: 700;">Waktu &amp; Tanggal WIB</th>
-                <th style="padding: 10px 12px; font-weight: 700;">WA_z</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak Z</th>
-                <th style="padding: 10px 12px; font-weight: 700;">WA_y</th>
+                <th style="padding: 10px 12px; font-weight: 700;">WL_z (m/s&sup2;)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak Z (m/s&sup2;)</th>
+                <th style="padding: 10px 12px; font-weight: 700;">WL_y (m/s&sup2;)</th>
                 <th style="padding: 10px 12px; font-weight: 700; text-align: center;">Hasil Diagnosis AI</th>
                 <th style="padding: 10px 12px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
               </tr>
@@ -850,8 +849,8 @@
                   $timeWib = $t->recorded_at ? $t->recorded_at->copy()->setTimezone('Asia/Jakarta') : null;
                   $sessionId = '#GS-' . ($timeWib ? $timeWib->format('Ymd-Hi') : '20261031-1420') . '-' . str_pad($t->id, 3, '0', STR_PAD_LEFT);
                   $timeFormatted = $timeWib ? $timeWib->translatedFormat('d M Y, H:i:s') : '-';
-                  $wazFmt = (fmod((float)$t->wamp_z, 1.0) === 0.0) ? (string)(int)$t->wamp_z : number_format($t->wamp_z, 2);
-                  $wayFmt = (fmod((float)$t->wamp_y, 1.0) === 0.0) ? (string)(int)$t->wamp_y : number_format($t->wamp_y, 2);
+                  $wazFmt = number_format((float)$t->wamp_z, 4);
+                  $wayFmt = number_format((float)$t->wamp_y, 4);
                 @endphp
                 <tr id="row-tel-{{ $t->id }}" data-id="{{ $t->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;">
                   <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
@@ -859,9 +858,9 @@
                     <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}</div>
                   </td>
                   <td style="padding: 10px 12px;">{{ $timeFormatted }}</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wazFmt }}</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">{{ number_format($t->p2p_z, 4) }} g</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wayFmt }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wazFmt }} m/s&sup2;</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">{{ number_format($t->p2p_z, 4) }} m/s&sup2;</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wayFmt }} m/s&sup2;</td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <span style="background: {{ $condBg }}; color: {{ $condColor }}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px {{ $condBorder }} inset;">● {{ $condText }} ({{ number_format($t->confidence_score, 1) }}%)</span>
                   </td>
@@ -933,7 +932,7 @@
           <div style="width: 36px; height: 36px; border-radius: 10px; background: #ccfbf1; display: flex; align-items: center; justify-content: center;">
             <i data-lucide="file-spreadsheet" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
           </div>
-          <span id="exportModalTitle">Ekspor CSV: Pilih Rentang Waktu (1/2)</span>
+          <span id="exportModalTitle">Ekspor Excel: Pilih Rentang Waktu (1/2)</span>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeExportModal()" style="background: transparent; border: none; color: #94a3b8; cursor: pointer; padding: 4px; border-radius: 8px;">
           <i data-lucide="x" style="width: 20px; height: 20px;"></i>
@@ -1060,7 +1059,7 @@
             <button type="button" class="btn-action" onclick="closeExportModal()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
             <button type="button" onclick="executeExportCsv()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
-              <span>Unduh Berkas CSV</span>
+              <span>Unduh Excel (.xlsx)</span>
             </button>
           </div>
         </div>
@@ -1277,7 +1276,7 @@
         labels: trend24hLabels,
         datasets: [
           {
-            label: 'P2P_z Terukur',
+            label: 'P2P_z Terukur (m/s²)',
             data: trend24hP2p,
             borderColor: '#0d8a7c',
             backgroundColor: 'rgba(13, 138, 124, 0.08)',
@@ -1286,24 +1285,6 @@
             fill: true,
             pointRadius: 3,
             pointBackgroundColor: '#0d8a7c'
-          },
-          {
-            label: 'Referensi Terkikis 0.09g',
-            data: Array(trend24hLabels.length).fill(0.09),
-            borderColor: '#f59e0b',
-            borderDash: [5, 5],
-            borderWidth: 1.5,
-            pointRadius: 0,
-            fill: false
-          },
-          {
-            label: 'Referensi Rusak 0.15g',
-            data: Array(trend24hLabels.length).fill(0.15),
-            borderColor: '#ef4444',
-            borderDash: [5, 5],
-            borderWidth: 1.5,
-            pointRadius: 0,
-            fill: false
           }
         ]
       },
@@ -1317,12 +1298,12 @@
           },
           y: {
             min: 0,
-            suggestedMax: 0.20,
+            suggestedMax: 1.5,
             grid: { color: '#f1f5f9' },
             ticks: {
               color: '#0f172a',
               font: { size: 11, weight: 'bold', family: 'General Sans' },
-              callback: function(v) { return v.toFixed(2) + 'g'; }
+              callback: function(v) { return v.toFixed(2) + ' m/s²'; }
             }
           }
         },
@@ -1339,8 +1320,6 @@
       if (mode === '24h') {
         trendChart.data.labels = trend24hLabels;
         trendChart.data.datasets[0].data = trend24hP2p;
-        trendChart.data.datasets[1].data = Array(trend24hLabels.length).fill(0.09);
-        trendChart.data.datasets[2].data = Array(trend24hLabels.length).fill(0.15);
         document.getElementById('trendModeBadge').innerText = 'Interval Rata-rata 1 Jam';
         document.getElementById('btnMode24h').style.background = '#0d8a7c';
         document.getElementById('btnMode24h').style.color = '#ffffff';
@@ -1349,8 +1328,6 @@
       } else {
         trendChart.data.labels = trendRtLabels;
         trendChart.data.datasets[0].data = trendRtP2p;
-        trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.09);
-        trendChart.data.datasets[2].data = Array(trendRtLabels.length).fill(0.15);
         document.getElementById('trendModeBadge').innerText = 'Real-Time';
         document.getElementById('btnModeRt').style.background = '#0d8a7c';
         document.getElementById('btnModeRt').style.color = '#ffffff';
@@ -1466,14 +1443,14 @@
           <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${escapeHtmlAttr(nodeCode)}</div>
         </td>
         <td style="padding: 10px 12px;">${escapeHtmlAttr(item.time_formatted)}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wamp_z)}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${escapeHtmlAttr(item.p2p_z)} g</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wamp_y)}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wl_z ?? item.wamp_z)} m/s&sup2;</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${escapeHtmlAttr(item.p2p_z)} m/s&sup2;</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wl_y ?? item.wamp_y)} m/s&sup2;</td>
         <td style="padding: 10px 12px; text-align: center;">
           <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${escapeHtmlAttr(item.condition_text)} (${escapeHtmlAttr(item.confidence_score)}%)</span>
         </td>
         <td style="padding: 10px 12px; text-align: center;">
-          <button onclick="viewSessionDetail('${escapeHtmlAttr(item.session_id)}', '${escapeHtmlAttr(item.condition_text)}', '${escapeHtmlAttr(item.wamp_z)}', '${escapeHtmlAttr(item.p2p_z)}', '${escapeHtmlAttr(item.wamp_y)}', '${escapeHtmlAttr(item.time_formatted)}', '${escapeHtmlAttr(nodeCode)}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
+          <button onclick="viewSessionDetail('${escapeHtmlAttr(item.session_id)}', '${escapeHtmlAttr(item.condition_text)}', '${escapeHtmlAttr(item.wl_z ?? item.wamp_z)}', '${escapeHtmlAttr(item.p2p_z)}', '${escapeHtmlAttr(item.wl_y ?? item.wamp_y)}', '${escapeHtmlAttr(item.time_formatted)}', '${escapeHtmlAttr(nodeCode)}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
         </td>
       `;
       return tr;
@@ -1653,7 +1630,7 @@
       const title = document.getElementById('exportModalTitle');
       if (step1) step1.style.display = 'block';
       if (step2) step2.style.display = 'none';
-      if (title) title.innerText = 'Ekspor CSV: Pilih Rentang Waktu (1/2)';
+      if (title) title.innerText = 'Ekspor Excel: Pilih Rentang Waktu (1/2)';
     }
 
     function goToExportStep2() {
@@ -1664,7 +1641,7 @@
 
       if (step1) step1.style.display = 'none';
       if (step2) step2.style.display = 'block';
-      if (title) title.innerText = 'Ekspor CSV: Pilih Jenis Data (2/2)';
+      if (title) title.innerText = 'Ekspor Excel: Pilih Jenis Data (2/2)';
       if (summaryText) summaryText.innerText = rangeDisplayNames[selectedExportRange] || 'Hari Ini';
 
       if (window.lucide && typeof lucide.createIcons === 'function') {
@@ -2122,8 +2099,6 @@
           if (currentTrendMode === 'rt') {
             trendChart.data.labels = trendRtLabels;
             trendChart.data.datasets[0].data = trendRtP2p;
-            trendChart.data.datasets[1].data = Array(trendRtLabels.length).fill(0.09);
-            trendChart.data.datasets[2].data = Array(trendRtLabels.length).fill(0.15);
             trendChart.update('none');
           }
 
@@ -2210,10 +2185,10 @@
       alert('Detail Rekaman Telemetri: ' + sessionId + '\n\n' +
             '• Waktu: ' + (time || '-') + ' WIB\n' +
             '• Node Sensor: ' + (nodeCode || 'ESP32-GEARSENSE-01') + '\n' +
-            '• Hasil Diagnosis AI: ' + (cond || 'NORMAL') + '\n' +
-            '• WA_z: ' + (waz || '0') + '\n' +
-            '• Peak-to-Peak Z: ' + (p2p || '0.0000') + ' g\n' +
-            '• WA_y: ' + (way || '0') + '\n' +
+            '• Hasil Diagnosis AI (Random Forest): ' + (cond || 'NORMAL') + '\n' +
+            '• WL_z (Waveform Length Z): ' + (waz || '0.0000') + ' m/s²\n' +
+            '• Peak-to-Peak Z: ' + (p2p || '0.0000') + ' m/s²\n' +
+            '• WL_y (Waveform Length Y): ' + (way || '0.0000') + ' m/s²\n' +
             '• Sumber Data: Database Riil MySQL Gearsense');
     }
   </script>

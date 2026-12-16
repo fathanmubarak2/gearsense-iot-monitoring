@@ -224,14 +224,21 @@ class TelegramController extends Controller
             ], 422);
         }
 
-        $threshold = $config ? $config->alert_threshold_g : 0.85;
+        $triggers = [];
+        if (!$config || $config->notify_on_scoring) {
+            $triggers[] = 'SCORING';
+        }
+        if (!$config || $config->notify_on_damaged) {
+            $triggers[] = 'DAMAGED';
+        }
+        $triggerLabel = !empty($triggers) ? implode(' / ', $triggers) : 'Nonaktif (cek pengaturan)';
 
         $testText = "🔔 *UJI KONEKSI SISTEM NOTIFIKASI GEARSENSE*\n\n"
                   . "✅ Integrasi Bot Telegram berhasil terhubung ke server Gearsense!\n"
                   . "• *Target Penerima:* {$targetName}\n"
                   . "• *Waktu Pengujian:* " . Carbon::now('Asia/Jakarta')->format('d/m/Y H:i:s') . " WIB\n"
                   . "• *Status Bot:* Aktif & Siap Menerima Notifikasi Getaran\n"
-                  . "• *Ambang Batas Getaran:* `{$threshold} g`\n\n"
+                  . "• *Pemicu Alert AI (Random Forest):* `{$triggerLabel}` (`m/s²`)\n\n"
                   . "_Pesan ini dikirimkan secara otomatis oleh Gearsense Monitoring Server._";
 
         try {

@@ -688,7 +688,7 @@
                   <input type="checkbox" id="selectAllEsp" onclick="toggleSelectAllEsp(this)" title="Pilih Semua" style="width: 16px; height: 16px; cursor: pointer; accent-color: #0d8a7c;">
                 </th>
                 <th style="padding: 12px 14px; font-weight: 700;">Node ESP32 &amp; Unit Mesin</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Sensor &amp; Bus I2C</th>
+                <th style="padding: 12px 14px; font-weight: 700;">Sensor &amp; Antarmuka</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Alamat IP</th>
                 <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status Koneksi</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Data Telemetri &amp; Terakhir Aktif</th>
@@ -734,7 +734,7 @@
                   <td style="padding: 14px;">
                     <div style="font-weight: 600; color: #0f172a;">{{ $node->sensor_model ?: 'ADXL345' }}</div>
                     <div style="font-size: 12px; color: #64748b; font-family: 'JetBrains Mono', monospace;">
-                      I2C: {{ $node->i2c_address ?: '0x53' }} &bull; {{ $node->firmware_version ?: 'v1.4.2-esp32' }}
+                      Bus: {{ $node->i2c_address ?: 'SPI (CS:5)' }} &bull; {{ $node->firmware_version ?: 'v2.0-rf-spi' }}
                     </div>
                   </td>
 
@@ -776,7 +776,7 @@
                       <a href="{{ route('dashboard') }}?node_code={{ urlencode($node->node_code) }}" class="btn-action btn-action-monitor" title="Pantau Node Ini di Overview">
                         <i data-lucide="activity" style="width: 14px; height: 14px;"></i> Pantau
                       </a>
-                      <button type="button" class="btn-action" onclick="openSnippetModal('{{ addslashes($node->node_code) }}', '{{ addslashes($node->node_name) }}', '{{ addslashes($node->i2c_address ?: '0x53') }}')" title="Lihat Kode Konfigurasi Firmware Arduino">
+                      <button type="button" class="btn-action" onclick="openSnippetModal('{{ addslashes($node->node_code) }}', '{{ addslashes($node->node_name) }}', '{{ addslashes($node->i2c_address ?: 'SPI (CS:5)') }}')" title="Lihat Kode Konfigurasi Firmware Arduino">
                         <i data-lucide="code-2" style="width: 14px; height: 14px;"></i> Kode ESP
                       </button>
                       <button type="button" class="btn-action btn-action-edit" onclick="openEditEspModal({{ json_encode([
@@ -784,7 +784,6 @@
                         'node_code' => $node->node_code,
                         'node_name' => $node->node_name,
                         'sensor_model' => $node->sensor_model,
-                        'i2c_address' => $node->i2c_address,
                         'firmware_version' => $node->firmware_version,
                         'motor_speed_rpm' => $node->motor_speed_rpm,
                       ]) }})" title="Edit Node ESP32">
@@ -835,20 +834,10 @@
         <div class="modal-body">
           <input type="hidden" id="formEspId" value="">
 
-          <div class="responsive-2col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-            <div class="form-group">
-              <label class="form-label">Kode Node ESP32 <span style="color: #dc2626;">*</span></label>
-              <input type="text" id="formNodeCode" class="form-input" style="font-family: 'JetBrains Mono', monospace; text-transform: uppercase;" placeholder="ESP32-GEARSENSE-02" required>
-              <span style="font-size: 11px; color: #64748b;">Huruf kapital, angka, dan strip. Harus sama dengan kode Arduino ESP32.</span>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Alamat Bus I2C ADXL345</label>
-              <select id="formI2cAddress" class="form-select">
-                <option value="0x53">0x53 &bull; Default Pin SDO ke GND</option>
-                <option value="0x1D">0x1D &bull; Alternatif Pin SDO ke 3.3V</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label class="form-label">Kode Node ESP32 <span style="color: #dc2626;">*</span></label>
+            <input type="text" id="formNodeCode" class="form-input" style="font-family: 'JetBrains Mono', monospace; text-transform: uppercase;" placeholder="ESP32-GEARSENSE-02" required>
+            <span style="font-size: 11px; color: #64748b;">Huruf kapital, angka, dan strip. Harus sama dengan kode Arduino ESP32.</span>
           </div>
 
           <div class="form-group">
@@ -1090,9 +1079,8 @@
       document.getElementById('formNodeCode').value = suggestedCode;
       document.getElementById('formNodeName').value = '';
       document.getElementById('formSensorModel').value = 'ADXL345 Tri-Axis Digital Accelerometer';
-      document.getElementById('formI2cAddress').value = '0x53';
       document.getElementById('formMotorRpm').value = '1450';
-      document.getElementById('formFirmwareVersion').value = 'v1.4.2-esp32';
+      document.getElementById('formFirmwareVersion').value = 'v2.0-rf-spi';
       document.getElementById('espModalBackdrop').classList.add('show');
     }
 
@@ -1103,9 +1091,8 @@
       document.getElementById('formNodeCode').value = node.node_code || '';
       document.getElementById('formNodeName').value = node.node_name || '';
       document.getElementById('formSensorModel').value = node.sensor_model || 'ADXL345 Tri-Axis Digital Accelerometer';
-      document.getElementById('formI2cAddress').value = node.i2c_address || '0x53';
       document.getElementById('formMotorRpm').value = node.motor_speed_rpm ?? 1450;
-      document.getElementById('formFirmwareVersion').value = node.firmware_version || 'v1.4.2-esp32';
+      document.getElementById('formFirmwareVersion').value = node.firmware_version || 'v2.0-rf-spi';
       document.getElementById('espModalBackdrop').classList.add('show');
     }
 
@@ -1123,7 +1110,6 @@
         node_code: document.getElementById('formNodeCode').value,
         node_name: document.getElementById('formNodeName').value,
         sensor_model: document.getElementById('formSensorModel').value,
-        i2c_address: document.getElementById('formI2cAddress').value,
         motor_speed_rpm: document.getElementById('formMotorRpm').value,
         firmware_version: document.getElementById('formFirmwareVersion').value,
       };
@@ -1252,23 +1238,24 @@
     }
 
     // 8. MODAL SNIPPET FIRMWARE ARDUINO
-    function openSnippetModal(nodeCode, nodeName, i2cAddr) {
+    function openSnippetModal(nodeCode, nodeName, busInfo) {
       document.getElementById('snippetTitleCode').innerText = nodeCode;
       document.getElementById('snippetUnitName').innerText = nodeName;
       const hostUrl = window.location.origin;
       const iotApiKey = @json(config('services.gearsense_iot.api_key', ''));
       const code =
 `// Identitas Unik Node ESP32 (${nodeName})
-const char* NODE_CODE   = "${nodeCode}";
-const char* SERVER_URL  = "${hostUrl}/api/telemetry";
-const char* IOT_API_KEY = "${iotApiKey}";
-const uint8_t I2C_ADDR  = ${i2cAddr};
+// Antarmuka Sensor: ${busInfo || 'SPI (CS:5)'} | Model AI: Random Forest (300 Trees)
+#define GEARSENSE_NODE_CODE       "${nodeCode}"
+#define GEARSENSE_SERVER_BASE_URL "${hostUrl}"
+#define GEARSENSE_IOT_API_KEY     "${iotApiKey}"
+// Pin SPI ADXL345: SCK=18, MISO(SDO)=19, MOSI(SDA)=23, CS=5
 
 // Header wajib pada HTTP POST ESP32:
 // http.addHeader("X-API-KEY", IOT_API_KEY);
 
-// Payload JSON yang dikirim ke Server tiap 1 detik (50 Hz window, 3 fitur terpilih):
-// { "node_code": "${nodeCode}", "wamp_z": ..., "p2p_z": ..., "wamp_y": ..., "fis_score": ..., "condition": "NORMAL" }`;
+// Payload JSON yang dikirim ke /api/telemetry tiap 1 detik (50 Hz window, m/s^2):
+// { "node_code": "${nodeCode}", "wl_z": ..., "p2p_z": ..., "wl_y": ..., "rf_score": ..., "confidence_score": ..., "condition": "NORMAL" }`;
       document.getElementById('snippetCodeContent').innerText = code;
       document.getElementById('snippetModalBackdrop').classList.add('show');
     }

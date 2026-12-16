@@ -781,13 +781,13 @@
 
       <!-- 3 SELECTED VIBRATION PARAMETER KPI CARDS -->
       <div class="kpi-grid">
-        <!-- CARD 1: WA_z -->
+        <!-- CARD 1: WL_z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_z</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_z</span>
           </div>
-          <div class="kpi-value" id="kpiWampVal">--</div>
-          <div class="kpi-footer" id="kpiWampFooter">Willison Amplitude Sumbu Z</div>
+          <div class="kpi-value" id="kpiWampVal">-- m/s&sup2;</div>
+          <div class="kpi-footer" id="kpiWampFooter">Waveform Length Sumbu Z</div>
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
@@ -795,17 +795,17 @@
           <div class="kpi-header">
             <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
-          <div class="kpi-value" id="kpiP2pVal">-- g</div>
+          <div class="kpi-value" id="kpiP2pVal">-- m/s&sup2;</div>
           <div class="kpi-footer" id="kpiP2pFooter">Amplitudo Puncak Sumbu Z</div>
         </div>
 
-        <!-- CARD 3: WA_y -->
+        <!-- CARD 3: WL_y -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WA_y</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_y</span>
           </div>
-          <div class="kpi-value" id="kpiWampYVal">--</div>
-          <div class="kpi-footer" id="kpiWampYFooter">Willison Amplitude Sumbu Y</div>
+          <div class="kpi-value" id="kpiWampYVal">-- m/s&sup2;</div>
+          <div class="kpi-footer" id="kpiWampYFooter">Waveform Length Sumbu Y</div>
         </div>
       </div>
 
@@ -838,7 +838,7 @@
             </div>
             <div style="font-size: 26px; font-weight: 800; color: #065f46; margin-bottom: 8px;">NORMAL</div>
             <div style="font-size: 13px; color: #166534; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Kondisi Baru / Beroperasi Optimal. Bebas keausan permukaan dan fluktuasi rendah.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: z&#770; &lt; 73 | WA_z &le; 8, P2P_z &lt; 0.09g, WA_y &le; 7</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 0: Normal | WL_z, P2P_z, WL_y Stabil</div>
           </div>
 
           <!-- KELAS 2: SCORING -->
@@ -849,7 +849,7 @@
             </div>
             <div style="font-size: 26px; font-weight: 800; color: #92400e; margin-bottom: 8px;">SCORING</div>
             <div style="font-size: 13px; color: #78350f; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Peringatan Dini: Erosi addendum &amp; goresan permukaan gigi. Butuh pembersihan debris &amp; pelumasan ulang.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: 73 &le; z&#770; &lt; 123 | WA_z 9&ndash;17, P2P_z 0.09&ndash;0.15g</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 2: Terkikis | Keausan Permukaan Gigi</div>
           </div>
 
           <!-- KELAS 3: DAMAGED -->
@@ -860,7 +860,7 @@
             </div>
             <div style="font-size: 26px; font-weight: 800; color: #991b1b; margin-bottom: 8px;">DAMAGED</div>
             <div style="font-size: 13px; color: #7f1d1d; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Bahaya Kritis: Retak gigi atau patah pada dedendum. Konveyor harus segera dihentikan untuk ganti gear!</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px; display: inline-block;">Ambang: z&#770; &ge; 123 | WA_z &ge; 18, P2P_z &ge; 0.15g</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 1: Rusak | Lonjakan Ekstrem WL_z, P2P_z, WL_y</div>
           </div>
 
         </div>
@@ -918,7 +918,7 @@
           </div>
 
           <div class="model-info-footer">
-            Model: FIS Mamdani Terkuantisasi | Ambang: &lt;73 / &ge;123
+            Model: Random Forest (300 Trees) | Fitur: WL_z, P2P_z, WL_y (m/s&sup2;)
           </div>
         </div>
 
@@ -974,7 +974,7 @@
                       <span style="font-size: 11.5px; color: #64748b; font-weight: 600;">&bull; {{ $inc['node_code'] }} &bull; {{ $inc['started_at_wib'] }} WIB</span>
                     </div>
                     <div style="font-weight: 600; color: #334155;">
-                      Peak {{ number_format((float) $inc['peak_acceleration_g'], 3) }}g &bull; {{ \Illuminate\Support\Str::limit($inc['prescriptive_action'], 85) }}
+                      Peak {{ number_format((float) $inc['peak_acceleration_g'], 4) }} m/s&sup2; &bull; {{ \Illuminate\Support\Str::limit($inc['prescriptive_action'], 85) }}
                     </div>
                     @if($isResolved)
                       <div style="font-size: 11px; font-weight: 700; color: #059669; margin-top: 3px;">
@@ -1193,10 +1193,10 @@
         if (isOnline) {
           latestTelemetryState.condition = (data.condition || 'NORMAL').toUpperCase();
           latestTelemetryState.confidence = parseFloat(data.confidence_score) || 95.0;
-          latestTelemetryState.wampZ = parseFloat(data.wamp_z) || 0;
+          latestTelemetryState.wampZ = parseFloat(data.wl_z ?? data.wamp_z) || 0;
           latestTelemetryState.p2pZ = parseFloat(data.p2p_z) || 0;
-          latestTelemetryState.wampY = parseFloat(data.wamp_y) || 0;
-          latestTelemetryState.fisScore = parseFloat(data.fis_score) || 0;
+          latestTelemetryState.wampY = parseFloat(data.wl_y ?? data.wamp_y) || 0;
+          latestTelemetryState.fisScore = parseFloat(data.rf_score ?? data.fis_score) || 0;
 
           if (dot && txt) {
             dot.style.background = '#10b981';
@@ -1213,7 +1213,7 @@
             liveBadgeTxt.innerText = 'KLASIFIKASI AKTIF: ' + latestTelemetryState.condition;
           }
 
-          // Update KPI Cards (3 Fitur Parameter Sinyal Getaran Terpilih: WA_z, P2P_z, WA_y)
+          // Update KPI Cards (3 Fitur Parameter Sinyal Getaran Terpilih: WL_z, P2P_z, WL_y dalam m/s^2)
           const kpiP2p = document.getElementById('kpiP2pVal');
           const kpiP2pFoot = document.getElementById('kpiP2pFooter');
           const kpiWamp = document.getElementById('kpiWampVal');
@@ -1221,11 +1221,10 @@
 
           const wampZ = latestTelemetryState.wampZ;
           const wampY = latestTelemetryState.wampY;
-          const fmtWamp = (v) => Number.isInteger(v) ? String(v) : v.toFixed(2);
 
-          if (kpiWamp) kpiWamp.innerText = fmtWamp(wampZ);
-          if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' g';
-          if (kpiWampY) kpiWampY.innerText = fmtWamp(wampY);
+          if (kpiWamp) kpiWamp.innerText = wampZ.toFixed(4) + ' m/s\u00B2';
+          if (kpiP2p) kpiP2p.innerText = latestTelemetryState.p2pZ.toFixed(4) + ' m/s\u00B2';
+          if (kpiWampY) kpiWampY.innerText = wampY.toFixed(4) + ' m/s\u00B2';
 
           // Update Anomali Hari Ini & Status Uptime secara dinamis
           const anomEl = document.getElementById('kpiAnomaliVal');
@@ -1288,7 +1287,7 @@
             }
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: TINGGI';
             if (presc) presc.innerText = 'Peringatan kerusakan parah roda gigi! Hentikan konveyor segera dan ganti modul gigi.';
-            updateProbBars(2, 8, 90);
+            updateProbBarsFromConfidence('DAMAGED', latestTelemetryState.confidence);
           } else if (latestTelemetryState.condition === 'SCORING') {
             if (bScoring) { bScoring.style.opacity = '1'; bScoring.style.boxShadow = '0 0 14px rgba(245, 158, 11, 0.45)'; }
             if (cScoring) {
@@ -1300,7 +1299,7 @@
             }
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: SEDANG';
             if (presc) presc.innerText = 'Peringatan keausan roda gigi terdeteksi. Lakukan pembersihan debris dan pelumasan ulang NLGI #2.';
-            updateProbBars(12, 82, 6);
+            updateProbBarsFromConfidence('SCORING', latestTelemetryState.confidence);
           } else {
             if (bNormal) { bNormal.style.opacity = '1'; bNormal.style.boxShadow = '0 0 14px rgba(16, 185, 129, 0.45)'; }
             if (cNormal) {
@@ -1312,12 +1311,12 @@
             }
             if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: Rendah';
             if (presc) presc.innerText = 'Kondisi transmisi gear beroperasi optimal. Tidak diperlukan tindakan perbaikan saat ini.';
-            updateProbBars(96, 3, 1);
+            updateProbBarsFromConfidence('NORMAL', latestTelemetryState.confidence);
           }
 
           // Catat ke activity log jika kondisi berubah
           if (previousCondition && previousCondition !== latestTelemetryState.condition) {
-            appendActivityLog('Klasifikasi Roda Gigi berubah: ' + previousCondition + ' &rarr; ' + latestTelemetryState.condition + ' &bull; WA_z: ' + latestTelemetryState.wampZ + ', P2P_z: ' + latestTelemetryState.p2pZ.toFixed(4) + 'g, WA_y: ' + latestTelemetryState.wampY);
+            appendActivityLog('Klasifikasi Roda Gigi berubah: ' + previousCondition + ' &rarr; ' + latestTelemetryState.condition + ' &bull; WL_z: ' + latestTelemetryState.wampZ.toFixed(4) + ' m/s\u00B2, P2P_z: ' + latestTelemetryState.p2pZ.toFixed(4) + ' m/s\u00B2, WL_y: ' + latestTelemetryState.wampY.toFixed(4) + ' m/s\u00B2');
             if (latestTelemetryState.condition === 'SCORING' || latestTelemetryState.condition === 'DAMAGED') {
               refreshDashboardIncidents(true);
             }
@@ -1387,10 +1386,10 @@
           const kpiWamp = document.getElementById('kpiWampVal');
           const kpiWampY = document.getElementById('kpiWampYVal');
 
-          if (kpiWamp) kpiWamp.innerText = '--';
-          if (kpiP2p) kpiP2p.innerText = '-- g';
+          if (kpiWamp) kpiWamp.innerText = '-- m/s\u00B2';
+          if (kpiP2p) kpiP2p.innerText = '-- m/s\u00B2';
           if (kpiP2pFoot) kpiP2pFoot.innerText = 'Beban Kejut: --';
-          if (kpiWampY) kpiWampY.innerText = '--';
+          if (kpiWampY) kpiWampY.innerText = '-- m/s\u00B2';
 
           // Sinkronkan Uptime dengan waktu pengujian per sensor dari server
           syncDashboardTimerFromApi(data);
@@ -1468,7 +1467,7 @@
         const condition = String(inc.condition_detected || 'SCORING').toUpperCase();
         const isCritical = String(inc.severity || '').toUpperCase() === 'CRITICAL' || condition === 'DAMAGED';
         const dotColor = isResolved ? '#10b981' : (isCritical ? '#ef4444' : '#f59e0b');
-        const peakStr = (Number(inc.peak_acceleration_g) || 0).toFixed(3);
+        const peakStr = (Number(inc.peak_acceleration_g) || 0).toFixed(4);
         const adviceRaw = String(inc.prescriptive_action || '');
         const adviceShort = adviceRaw.length > 85 ? adviceRaw.slice(0, 82) + '...' : adviceRaw;
 
@@ -1495,7 +1494,7 @@
           + '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11.5px; font-weight: 700; color: #334155;">' + escapeIncidentHtml(inc.incident_code) + '</span>'
           + '<span style="font-size: 11.5px; color: #64748b; font-weight: 600;">&bull; ' + escapeIncidentHtml(inc.node_code) + ' &bull; ' + escapeIncidentHtml(inc.started_at_wib || '') + ' WIB</span>'
           + '</div>'
-          + '<div style="font-weight: 600; color: #334155;">Peak ' + peakStr + 'g &bull; ' + escapeIncidentHtml(adviceShort) + '</div>'
+          + '<div style="font-weight: 600; color: #334155;">Peak ' + peakStr + ' m/s&sup2; &bull; ' + escapeIncidentHtml(adviceShort) + '</div>'
           + resolvedHtml
           + '</div></div>'
           + actionBtnHtml
@@ -1605,6 +1604,24 @@
       // Batasi tepat 3 notifikasi transien terbaru agar log DB insiden tetap utuh
       while (list.children.length > 3) {
         list.removeChild(list.lastChild);
+      }
+    }
+
+    function updateProbBarsFromConfidence(condition, confidencePct) {
+      const mainPct = Math.round(Math.max(0, Math.min(100, Number(confidencePct) || 0)));
+      const rem = Math.max(0, 100 - mainPct);
+      if (condition === 'DAMAGED') {
+        const s = Math.round(rem * 0.7);
+        const n = rem - s;
+        updateProbBars(n, s, mainPct);
+      } else if (condition === 'SCORING') {
+        const d = Math.round(rem * 0.4);
+        const n = rem - d;
+        updateProbBars(n, mainPct, d);
+      } else {
+        const s = Math.round(rem * 0.75);
+        const d = rem - s;
+        updateProbBars(mainPct, s, d);
       }
     }
 

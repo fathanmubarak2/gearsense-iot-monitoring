@@ -145,7 +145,7 @@ Route::post('/login', function (Request $request) {
 Route::middleware(['gearsense.auth'])->group(function () {
     // Halaman Dashboard Monitoring Utama
     Route::get('/dashboard', function () {
-        $anomaliesToday = \App\Models\VibrationTelemetry::whereDate('recorded_at', \Carbon\Carbon::today())
+        $anomaliesToday = \App\Models\VibrationTelemetry::whereDate('recorded_at', \Carbon\Carbon::today('Asia/Jakarta'))
             ->whereIn('condition', ['SCORING', 'DAMAGED'])
             ->count();
         $deviceNodes = \App\Models\DeviceNode::orderBy('id', 'asc')->get();
@@ -237,17 +237,10 @@ Route::middleware(['gearsense.auth'])->group(function () {
     });
 });
 
-// Logout
+// Logout (hanya via POST + CSRF agar aman dari Logout CSRF)
 Route::post('/logout', function (Request $request) {
     $request->session()->forget(['gearsense_user', 'gearsense_username', 'gearsense_role', 'gearsense_user_id']);
     $request->session()->invalidate();
     $request->session()->regenerateToken();
     return redirect('/login');
 })->name('logout');
-
-Route::get('/logout', function (Request $request) {
-    $request->session()->forget(['gearsense_user', 'gearsense_username', 'gearsense_role', 'gearsense_user_id']);
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-    return redirect('/login');
-});

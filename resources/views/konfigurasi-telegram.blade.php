@@ -747,24 +747,24 @@
           <div class="guide-box">
             <div class="guide-step-num">1</div>
             <div>
-              <h5>Buat Bot Telegram</h5>
-              <p>Buka Telegram, cari akun <strong>@BotFather</strong>, ketik perintah <code>/newbot</code>, lalu salin kode <strong>Bot Token API</strong> yang diberikan ke form di atas.</p>
+              <h5>Buat Bot, Simpan &amp; Aktifkan</h5>
+              <p>Buka Telegram, cari <strong>@BotFather</strong> dan ketik <code>/newbot</code>. Salin <strong>Bot Token API</strong> ke form di atas, aktifkan switch <strong>Notifikasi Aktif</strong>, pilih pemicu (<strong>Scoring</strong>/<strong>Damaged</strong>), lalu klik <strong>Simpan Pengaturan</strong>.</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">2</div>
             <div>
-              <h5>Dapatkan Chat ID Anda</h5>
-              <p>Buka Telegram, cari akun <strong>@userinfobot</strong> lalu tekan <strong>Start</strong>. Salin angka <strong>Id</strong> Anda seperti <code>684920184</code> ke daftar kontak.</p>
+              <h5>Tekan Start di Bot &amp; Isi Chat ID</h5>
+              <p><strong>Wajib:</strong> buka chat bot milik Anda lalu tekan <strong>Start</strong> (atau undang bot ke grup). Ambil Chat ID pribadi dari <strong>@userinfobot</strong> (atau <code>-100xxx</code> grup via <strong>@RawDataBot</strong>), lalu tambahkan lewat <strong>Tambah Kontak</strong>.</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">3</div>
             <div>
-              <h5>Uji &amp; Selesai</h5>
-              <p>Klik tombol <strong>Uji Kirim Pesan</strong>. Jika pesan notifikasi berhasil masuk ke ponsel Anda, sistem siap memantau getaran roda gigi secara otomatis.</p>
+              <h5>Uji Kirim &amp; Siap Memantau</h5>
+              <p>Klik <strong>Uji Kirim Pesan</strong> (atau ikon kirim di baris kontak). Jika pesan uji masuk ke Telegram Anda, sistem otomatis mengirim peringatan saat terdeteksi anomali <strong>SCORING</strong> / <strong>DAMAGED</strong>.</p>
             </div>
           </div>
 

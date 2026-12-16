@@ -5,26 +5,26 @@
 [![ESP32](https://img.shields.io/badge/Hardware-ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
 [![Sensor](https://img.shields.io/badge/Sensor-ADXL345-0071C5?style=for-the-badge)](https://www.analog.com/)
 [![Telegram](https://img.shields.io/badge/Alerts-Telegram_Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://telegram.org)
-[![Standard](https://img.shields.io/badge/Model-FIS_Mamdani-059669?style=for-the-badge)](#standar-klasifikasi-fis-mamdani)
+[![Standard](https://img.shields.io/badge/Model-Random_Forest-059669?style=for-the-badge)](#standar-klasifikasi-random-forest)
 
-**GEARSENSE** adalah sistem pemantauan kondisi getaran roda gigi (*Condition-Based Monitoring & Predictive Maintenance*) pada transmisi konveyor berbasis **Internet of Things (IoT)** dan **Edge Computing**. Sistem ini memanfaatkan mikrokontroler **ESP32** dan sensor akselerometer tri-aksial **ADXL345** ($\pm 2\text{ g}$, $50\text{ Hz}$) untuk mengekstraksi **3 fitur terpilih domain waktu** (`WA_z`, `P2P_z`, `WA_y`), mengklasifikasikan kondisi roda gigi secara lokal (*edge*) menggunakan **FIS Mamdani Terkuantisasi**, serta mengirimkan peringatan dini anomali melalui **Bot Telegram**.
+**GEARSENSE** adalah sistem pemantauan kondisi getaran roda gigi (*Condition-Based Monitoring & Predictive Maintenance*) pada transmisi konveyor berbasis **Internet of Things (IoT)** dan **Edge Computing**. Sistem ini memanfaatkan mikrokontroler **ESP32** dan sensor akselerometer tri-aksial **ADXL345** via **SPI 4-wire** (`FULL_RES` $\pm 2\text{ g}$, $50\text{ Hz}$) untuk mengekstraksi **3 fitur terpilih domain waktu** dalam satuan $\text{m/s}^2$ (`WL_z`, `P2P_z`, `WL_y`), mengklasifikasikan kondisi roda gigi secara lokal (*edge*) menggunakan **Random Forest (300 Trees)**, serta mengirimkan peringatan dini anomali melalui **Bot Telegram**.
 
 ---
 
 ## 🌟 Fitur Utama Sistem
 
 1. **Edge Feature Extraction pada Mikrokontroler ESP32 (50 Hz):**
-   - Akuisisi sinyal mentah dilakukan secara lokal di ESP32 (`50 Hz`, jendela `50` sampel / `1.0` detik) — **data mentah tetap berada di ESP32** dan tidak dikirim ke web.
-   - Mengekstraksi **3 fitur terpilih** sesuai rancangan sistem: **Willison Amplitude Sumbu Z (`WA_z`)**, **Peak-to-Peak Sumbu Z (`P2P_z`)**, dan **Willison Amplitude Sumbu Y (`WA_y`)** dengan ambang WAMP `8 LSB` ($\approx 0.0312\text{ g}$).
-2. **Klasifikasi Kondisi Berbasis FIS Mamdani Terkuantisasi:**
-   - Menggunakan fungsi keanggotaan trapesium (skala integer `0–255`), 27 aturan inferensi Mamdani, dan defuzzifikasi *Center-of-Sum* ($\hat{z}$) untuk mengelompokkan kondisi roda gigi menjadi 3 kelas:
-     - 🟢 **NORMAL:** $\hat{z} < 73$ (`WA_z <= 8`, `P2P_z < 0.09 g`, `WA_y <= 7`). Kondisi transmisi optimal, bebas keausan permukaan.
-     - 🟡 **SCORING / TERKIKIS:** $73 \le \hat{z} < 123$ (`WA_z 9–17`, `P2P_z 0.09–0.15 g`). Peringatan dini erosi *addendum* / goresan permukaan gigi.
-     - 🔴 **DAMAGED / RUSAK:** $\hat{z} \ge 123$ (`WA_z >= 18`, `P2P_z >= 0.15 g`). Kerusakan retak / patah gigi transmisi; konveyor harus segera dihentikan.
+   - Akuisisi sinyal mentah dilakukan secara lokal di ESP32 (`50 Hz`, jendela non-overlapping `50` sampel / `1.0` detik, faktor skala $0.038246\text{ m/s}^2\text{/count}$) — **data mentah tetap berada di ESP32** dan tidak dikirim ke web.
+   - Mengekstraksi **3 fitur terpilih** sesuai model training Python: **Waveform Length Sumbu Z (`WL_z`)**, **Peak-to-Peak Sumbu Z (`P2P_z`)**, dan **Waveform Length Sumbu Y (`WL_y`)** dalam satuan $\text{m/s}^2$.
+2. **Klasifikasi Kondisi Berbasis Random Forest (300 Trees):**
+   - Menggunakan 300 pohon keputusan (`TA_GEAR_RF_Model.h`) dengan probabilitas rata-rata antar pohon untuk mengelompokkan kondisi roda gigi menjadi 3 kelas:
+     - 🟢 **NORMAL (`Normal`):** Kondisi transmisi optimal, pola gelombang getaran stabil dan bebas keausan.
+     - 🟡 **SCORING (`Terkikis`):** Peringatan dini erosi *addendum* / keausan permukaan gigi transmisi.
+     - 🔴 **DAMAGED (`Rusak`):** Kerusakan retak / patah gigi transmisi; konveyor harus segera dihentikan.
 3. **Dashboard Web Telemetri Real-Time:**
-   - **Dashboard Utama:** Ringkasan status kondisi roda gigi, metrik 3 fitur terpilih (`WA_z`, `P2P_z`, `WA_y`), timer pengujian sensor, distribusi probabilitas, dan log aktivitas insiden.
-   - **Live Monitoring:** Pemantauan *streaming* `50 Hz` untuk 3 fitur terpilih, nilai skor FIS ($\hat{z}$), aliran klasifikasi *real-time*, serta panduan kriteria ambang batas.
-   - **Riwayat Pengukuran:** Grafik tren historis `P2P_z` 24 jam & *real-time* 25 sampel, tabel log 3 fitur, hapus data per rentang tanggal WIB / semua tanggal, serta ekspor CSV 3 fitur.
+   - **Dashboard Utama:** Ringkasan status kondisi roda gigi, metrik 3 fitur terpilih (`WL_z`, `P2P_z`, `WL_y` dalam $\text{m/s}^2$), timer pengujian sensor, distribusi kelas, dan log aktivitas insiden (`OPEN` $\rightarrow$ `RESOLVED`).
+   - **Live Monitoring:** Pemantauan *streaming* `50 Hz` untuk 3 fitur terpilih, probabilitas kelas Random Forest, aliran klasifikasi *real-time*, serta panduan kategori kondisi.
+   - **Riwayat Pengukuran:** Grafik tren historis `P2P_z` 24 jam & *real-time* 25 sampel, filter per node, pencarian & paginasi seluruh database, hapus data per rentang tanggal WIB / semua tanggal, serta ekspor CSV 3 fitur.
    - **Manajemen ESP32 & Konfigurasi Telegram:** Dukungan multi-node ESP32, pengelolaan pengguna (*Administrator* & *Operator*), serta pengaturan filter notifikasi Telegram (`Scoring` / `Damaged`).
 4. **Early Warning System (EWS) Bot Telegram:**
    - Otomasi pengiriman pesan peringatan instan ke penerima aktif saat kondisi `SCORING` atau `DAMAGED` terdeteksi (mengikuti pengaturan checkbox aktif di web) dengan label klasifikasi pada baris teratas notifikasi.
@@ -41,15 +41,15 @@
                                  │ Getaran Mekanis
                                  ▼
                      ┌───────────────────────┐
-                     │ Sensor ADXL345 (I2C)  │
+                     │ Sensor ADXL345 (SPI)  │
                      └───────────┬───────────┘
                                  │ 50 Hz (50 Sampel / 1 Detik)
                                  ▼
                      ┌───────────────────────┐
                      │ Node ESP32 (Edge AI)  │
                      │ • Data Mentah Lokal   │
-                     │ • WA_z, P2P_z, WA_y   │
-                     │ • FIS Mamdani         │
+                     │ • WL_z, P2P_z, WL_y   │
+                     │ • Random Forest (300) │
                      └───────────┬───────────┘
                                  │ HTTP POST JSON (WiFi)
                                  ▼
@@ -72,16 +72,16 @@
 
 ## 🔌 Skema Wiring Hardware (ESP32 ke ADXL345)
 
-Komunikasi antara ESP32 dan ADXL345 menggunakan protokol **I2C Fast Mode (400 kHz)** pada alamat default **`0x53`**:
+Komunikasi antara ESP32 dan ADXL345 menggunakan protokol **SPI 4-Wire (`SPI_MODE3`, `5 MHz`)**:
 
 | Pin ADXL345 | Pin ESP32 (DOIT V1) | Keterangan |
 | :--- | :--- | :--- |
 | **VCC** | **3.3V** | Tegangan operasi modul ADXL345 (Gunakan 3.3V) |
 | **GND** | **GND** | Ground bersama |
-| **CS** | **3.3V** | Mengaktifkan mode komunikasi I2C |
-| **SDO** | **GND** | Mengatur alamat I2C ke `0x53` |
-| **SDA** | **GPIO 21 (D21)** | Jalur Data Serial I2C |
-| **SCL** | **GPIO 22 (D22)** | Jalur Clock Serial I2C |
+| **CS** | **GPIO 5** | Chip Select (SS) bus SPI |
+| **SDO** | **GPIO 19 (MISO)** | Jalur Data Keluar ADXL345 ke ESP32 |
+| **SDA / SDI** | **GPIO 23 (MOSI)** | Jalur Data Masuk ESP32 ke ADXL345 |
+| **SCL** | **GPIO 18 (SCK)** | Jalur Clock Serial SPI |
 
 > Panduan fisik wiring selengkapnya tersedia di: [`firmware/PANDUAN_HARDWARE_IOT.md`](firmware/PANDUAN_HARDWARE_IOT.md).
 

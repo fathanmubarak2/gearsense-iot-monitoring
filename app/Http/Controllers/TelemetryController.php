@@ -10,6 +10,7 @@ use App\Models\TelegramConfig;
 use App\Models\TelegramRecipient;
 use App\Models\SecurityAuditLog;
 use App\Services\SensorTestTimerService;
+use App\Services\SimpleXlsxExporter;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -30,6 +31,8 @@ class TelemetryController extends Controller
             'p2p_x'             => 'nullable|numeric',
             'p2p_y'             => 'nullable|numeric',
             'p2p_z'             => 'nullable|numeric',
+            'wl_z'              => 'nullable|numeric',
+            'wl_y'              => 'nullable|numeric',
             'wamp_z'            => 'nullable|numeric',
             'wamp_y'            => 'nullable|numeric',
             'rms_z'             => 'nullable|numeric',
@@ -37,6 +40,7 @@ class TelemetryController extends Controller
             'skewness_z'        => 'nullable|numeric',
             'condition'         => 'nullable|string|max:30', // NORMAL, SCORING, DAMAGED
             'confidence_score'  => 'nullable|numeric',
+            'rf_score'          => 'nullable|numeric',
             'fis_score'         => 'nullable|numeric',
             'sampling_rate_hz'  => 'nullable|integer',
             'recorded_at'       => 'nullable|date',
@@ -58,6 +62,11 @@ class TelemetryController extends Controller
 
         $recordedAt = isset($validated['recorded_at']) ? Carbon::parse($validated['recorded_at'])->setTimezone('Asia/Jakarta') : Carbon::now('Asia/Jakarta');
 
+        $wlZ = $validated['wl_z'] ?? $validated['wamp_z'] ?? 0.0;
+        $wlY = $validated['wl_y'] ?? $validated['wamp_y'] ?? 0.0;
+        $confidenceScore = $validated['confidence_score'] ?? 95.0;
+        $rfScore = $validated['rf_score'] ?? $validated['fis_score'] ?? $confidenceScore;
+
         // 1. Simpan ke database vibration_telemetries (data mentah tidak dikirim/disimpan dari ESP32)
         $telemetry = VibrationTelemetry::create([
             'node_code'         => $nodeCode,
@@ -67,15 +76,15 @@ class TelemetryController extends Controller
             'p2p_x'             => $validated['p2p_x'] ?? 0.0,
             'p2p_y'             => $validated['p2p_y'] ?? 0.0,
             'p2p_z'             => $validated['p2p_z'] ?? 0.0,
-            'wamp_z'            => $validated['wamp_z'] ?? 0.0,
-            'wamp_y'            => $validated['wamp_y'] ?? 0.0,
+            'wamp_z'            => $wlZ,
+            'wamp_y'            => $wlY,
             'rms_z'             => $validated['rms_z'] ?? 0.0,
             'kurtosis_z'        => $validated['kurtosis_z'] ?? 0.0,
             'skewness_z'        => $validated['skewness_z'] ?? 0.0,
             'condition'         => $condition,
-            'confidence_score'  => $validated['confidence_score'] ?? 95.0,
-            'fis_score'         => $validated['fis_score'] ?? 40.0,
-            'sampling_rate_hz'  => $validated['sampling_rate_hz'] ?? 50, // Standar Resmi Dokumen TA: 50 Hz
+            'confidence_score'  => $confidenceScore,
+            'fis_score'         => $rfScore,
+            'sampling_rate_hz'  => $validated['sampling_rate_hz'] ?? 50, // Standar Resmi: 50 Hz
             'recorded_at'       => $recordedAt,
         ]);
 
@@ -84,6 +93,7 @@ class TelemetryController extends Controller
             $device = DeviceNode::firstOrNew(['node_code' => $nodeCode]);
             if (!$device->exists && empty($device->node_name)) {
                 $device->node_name = 'Node Sensor ' . $nodeCode;
+                $device->i2c_address = $device->i2c_address ?: 'SPI (CS:5)';
             }
             $device->connection_status = 'ONLINE';
             $device->ip_address = $request->ip() ?: ($device->ip_address ?? '192.168.1.105');
@@ -120,9 +130,12 @@ class TelemetryController extends Controller
             'node_code'         => $nodeCode,
             'ip_address'        => $clientIp,
             'condition'         => $condition,
+            'wl_z'              => (float)($telemetry->wamp_z ?? 0),
             'wamp_z'            => (float)($telemetry->wamp_z ?? 0),
             'p2p_z'             => (float)($telemetry->p2p_z ?? 0),
+            'wl_y'              => (float)($telemetry->wamp_y ?? 0),
             'wamp_y'            => (float)($telemetry->wamp_y ?? 0),
+            'rf_score'          => (float)($telemetry->fis_score ?? 0),
             'fis_score'         => (float)($telemetry->fis_score ?? 0),
             'confidence_score'  => (float)($telemetry->confidence_score ?? 0),
             'sampling_rate_hz'  => (int)($telemetry->sampling_rate_hz ?? 50),
@@ -223,7 +236,7 @@ class TelemetryController extends Controller
 
         $cached = Cache::get($cacheKey);
 
-        $anomalyQuery = VibrationTelemetry::whereDate('recorded_at', Carbon::today())
+        $anomalyQuery = VibrationTelemetry::whereDate('recorded_at', Carbon::today('Asia/Jakarta'))
             ->whereIn('condition', ['SCORING', 'DAMAGED']);
         if ($filterByNode) {
             $anomalyQuery->where('node_code', $requestedNode);
@@ -284,9 +297,12 @@ class TelemetryController extends Controller
                 'node_code'         => $latestRow->node_code,
                 'ip_address'        => $nodeIp,
                 'condition'         => $isOnline ? $latestRow->condition : 'OFFLINE',
+                'wl_z'              => $isOnline ? (float)$latestRow->wamp_z : 0.0,
                 'wamp_z'            => $isOnline ? (float)$latestRow->wamp_z : 0.0,
                 'p2p_z'             => $isOnline ? (float)$latestRow->p2p_z : 0.0,
+                'wl_y'              => $isOnline ? (float)$latestRow->wamp_y : 0.0,
                 'wamp_y'            => $isOnline ? (float)$latestRow->wamp_y : 0.0,
+                'rf_score'          => $isOnline ? (float)$latestRow->fis_score : 0.0,
                 'fis_score'         => $isOnline ? (float)$latestRow->fis_score : 0.0,
                 'confidence_score'  => $isOnline ? (float)$latestRow->confidence_score : 0.0,
                 'sampling_rate_hz'  => 50,
@@ -305,9 +321,12 @@ class TelemetryController extends Controller
             'node_code'       => $activeCode,
             'ip_address'      => $nodeIp,
             'condition'       => 'STANDBY',
+            'wl_z'            => 0.0,
             'wamp_z'          => 0.0,
             'p2p_z'           => 0.0,
+            'wl_y'            => 0.0,
             'wamp_y'          => 0.0,
+            'rf_score'        => 0.0,
             'fis_score'       => 0.0,
             'diff_seconds'    => 999,
             'anomalies_today' => $anomaliesToday,
@@ -340,8 +359,10 @@ class TelemetryController extends Controller
             'time_clock'       => $timeWib ? $timeWib->format('H:i:s') : '00:00:00',
             'p2p_z'            => number_format((float)$t->p2p_z, 4),
             'p2p_z_num'        => round((float)$t->p2p_z, 4),
-            'wamp_z'           => (fmod($wz, 1.0) === 0.0) ? (string)(int)$wz : number_format($wz, 2),
-            'wamp_y'           => (fmod($wy, 1.0) === 0.0) ? (string)(int)$wy : number_format($wy, 2),
+            'wl_z'             => number_format($wz, 4),
+            'wl_y'             => number_format($wy, 4),
+            'wamp_z'           => number_format($wz, 4),
+            'wamp_y'           => number_format($wy, 4),
             'condition'        => $cond,
             'condition_text'   => $condText,
             'cond_bg'          => $condBg,
@@ -363,11 +384,11 @@ class TelemetryController extends Controller
         }
 
         if ($range === 'today') {
-            $query->whereDate('recorded_at', Carbon::today());
+            $query->whereDate('recorded_at', Carbon::today('Asia/Jakarta'));
         } elseif ($range === '7d' || $range === 'week') {
-            $query->where('recorded_at', '>=', Carbon::now()->subDays(7));
+            $query->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subDays(7));
         } elseif ($range === '30d') {
-            $query->where('recorded_at', '>=', Carbon::now()->subDays(30));
+            $query->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subDays(30));
         }
 
         $statusNorm = strtoupper(trim($status));
@@ -397,9 +418,9 @@ class TelemetryController extends Controller
             $query->where(function ($sub) use ($q, $like, $likeEn, $qLower) {
                 $sub->where('node_code', 'like', $like)
                     ->orWhere('condition', 'like', $like)
-                    ->orWhereRaw("CONCAT('#GS-', DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%Y%m%d-%H%i'), '-', LPAD(id, 3, '0')) LIKE ?", [$like])
-                    ->orWhereRaw("DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%Y-%m-%d %H:%i:%s') LIKE ?", [$like])
-                    ->orWhereRaw("DATE_FORMAT(DATE_ADD(recorded_at, INTERVAL 7 HOUR), '%d %b %Y, %H:%i:%s') LIKE ?", [$likeEn]);
+                    ->orWhereRaw("CONCAT('#GS-', DATE_FORMAT(recorded_at, '%Y%m%d-%H%i'), '-', LPAD(id, 3, '0')) LIKE ?", [$like])
+                    ->orWhereRaw("DATE_FORMAT(recorded_at, '%Y-%m-%d %H:%i:%s') LIKE ?", [$like])
+                    ->orWhereRaw("DATE_FORMAT(recorded_at, '%d %b %Y, %H:%i:%s') LIKE ?", [$likeEn]);
 
                 if (ctype_digit($q)) {
                     $sub->orWhere('id', (int) $q);
@@ -464,37 +485,37 @@ class TelemetryController extends Controller
             $scoringCount = (clone $baseQuery)->where('condition', 'SCORING')->count();
             $damagedCount = (clone $baseQuery)->where('condition', 'DAMAGED')->count();
 
-            // Kalkulasi Tren 24 Jam Terakhir (WIB)
+            // Kalkulasi Tren 24 Jam Terakhir (WIB — recorded_at disimpan dalam Asia/Jakarta)
             $hourlyBuckets = [];
             for ($i = 23; $i >= 0; $i--) {
                 $hourPoint = Carbon::now('Asia/Jakarta')->subHours($i);
                 $hourlyBuckets[] = [
                     'label'   => $hourPoint->format('H:00'),
-                    'utc_key' => $hourPoint->copy()->setTimezone('UTC')->format('Y-m-d H:00'),
+                    'wib_key' => $hourPoint->format('Y-m-d H:00'),
                 ];
             }
 
-            $rawHourly = (clone $baseQuery)->where('recorded_at', '>=', Carbon::now()->subHours(24))
-                ->selectRaw('DATE_FORMAT(recorded_at, "%Y-%m-%d %H:00") as utc_hour, AVG(p2p_z) as avg_p2p')
-                ->groupBy('utc_hour')
+            $rawHourly = (clone $baseQuery)->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subHours(24))
+                ->selectRaw('DATE_FORMAT(recorded_at, "%Y-%m-%d %H:00") as wib_hour, AVG(p2p_z) as avg_p2p')
+                ->groupBy('wib_hour')
                 ->get()
-                ->keyBy('utc_hour');
+                ->keyBy('wib_hour');
 
             $chart24hLabels = [];
             $chart24hP2p = [];
             foreach ($hourlyBuckets as $b) {
                 $chart24hLabels[] = $b['label'];
-                $val = isset($rawHourly[$b['utc_key']]) ? round((float)$rawHourly[$b['utc_key']]->avg_p2p, 4) : 0.0;
+                $val = isset($rawHourly[$b['wib_key']]) ? round((float)$rawHourly[$b['wib_key']]->avg_p2p, 4) : 0.0;
                 $chart24hP2p[] = $val;
             }
 
             // Statistik Peak-to-Peak Z (P2P_z) 24 Jam
-            $maxTelemetry24h = (clone $baseQuery)->where('recorded_at', '>=', Carbon::now()->subHours(24))
+            $maxTelemetry24h = (clone $baseQuery)->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subHours(24))
                 ->orderBy('p2p_z', 'desc')
                 ->first();
             $peakP2pVal = $maxTelemetry24h ? round((float)$maxTelemetry24h->p2p_z, 4) : 0.0;
             $peakP2pTime = $maxTelemetry24h && $maxTelemetry24h->recorded_at ? $maxTelemetry24h->recorded_at->copy()->setTimezone('Asia/Jakarta')->format('H:i') . ' WIB' : '-';
-            $avgP2p24h = round((float)((clone $baseQuery)->where('recorded_at', '>=', Carbon::now()->subHours(24))->avg('p2p_z') ?? 0), 4);
+            $avgP2p24h = round((float)((clone $baseQuery)->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subHours(24))->avg('p2p_z') ?? 0), 4);
 
             // 25 Sampel Real-time Terakhir (WIB)
             $recent25 = (clone $baseQuery)->orderBy('id', 'desc')->take(25)->get()->reverse()->values();
@@ -617,7 +638,28 @@ class TelemetryController extends Controller
     }
 
     /**
-     * Ekspor Data Riwayat Telemetri ke CSV (GET /riwayat-pengukuran/export-csv)
+     * Format satu baris data telemetri untuk kebutuhan ekspor Excel/CSV.
+     *
+     * @return array<string, mixed>
+     */
+    protected function formatExportRow(VibrationTelemetry $row): array
+    {
+        return [
+            'id'            => (int) $row->id,
+            'node_code'     => (string) ($row->node_code ?: 'ESP32-GEARSENSE-01'),
+            'timestamp_wib' => $row->recorded_at ? $row->recorded_at->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') : '-',
+            'condition'     => strtoupper((string) ($row->condition ?? 'NORMAL')),
+            'wl_z'          => round((float) ($row->wamp_z ?? 0), 4),
+            'p2p_z'         => round((float) ($row->p2p_z ?? 0), 4),
+            'wl_y'          => round((float) ($row->wamp_y ?? 0), 4),
+            'rf_score'      => round((float) ($row->fis_score ?? 0), 2),
+            'confidence'    => round((float) ($row->confidence_score ?? 0), 2),
+            'sampling_rate' => (int) ($row->sampling_rate_hz ?? 50),
+        ];
+    }
+
+    /**
+     * Ekspor Data Riwayat Telemetri ke Excel (.xlsx) (GET /riwayat-pengukuran/export-csv)
      */
     public function exportCsv(Request $request)
     {
@@ -632,11 +674,11 @@ class TelemetryController extends Controller
         }
 
         if ($range === 'today') {
-            $query->whereDate('recorded_at', Carbon::today());
+            $query->whereDate('recorded_at', Carbon::today('Asia/Jakarta'));
         } elseif ($range === 'week' || $range === '7d') {
-            $query->where('recorded_at', '>=', Carbon::now()->subDays(7));
+            $query->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subDays(7));
         } elseif ($range === 'month' || $range === '30d') {
-            $query->where('recorded_at', '>=', Carbon::now()->subDays(30));
+            $query->where('recorded_at', '>=', Carbon::now('Asia/Jakarta')->subDays(30));
         }
 
         if ($condition === 'normal') {
@@ -650,44 +692,38 @@ class TelemetryController extends Controller
         $records = $query->take(20000)->get();
         $nodeSuffix = $filterByNode ? '_' . strtolower($nodeCode) : '';
         $condSuffix = ($condition !== 'all') ? '_' . $condition : '';
-        $fileName = 'gearsense_telemetri_' . $range . $nodeSuffix . $condSuffix . '_' . date('Ymd_His') . '.csv';
-
-        $headers = [
-            'Content-type'        => 'text/csv',
-            'Content-Disposition' => "attachment; filename=\"$fileName\"",
-            'Pragma'              => 'no-cache',
-            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
-            'Expires'             => '0',
-        ];
+        $xlsxFileName = 'gearsense_telemetri_' . $range . $nodeSuffix . $condSuffix . '_' . date('Ymd_His') . '.xlsx';
 
         $columns = [
-            'ID', 'Node Code', 'Timestamp (WIB)', 'Condition', 'WA_z', 'P2P_z (g)',
-            'WA_y', 'FIS Score (z_hat)', 'Confidence (%)', 'Sampling Rate (Hz)'
+            'ID', 'Node Code', 'Timestamp (WIB)', 'Condition', 'WL_z (m/s^2)', 'P2P_z (m/s^2)',
+            'WL_y (m/s^2)', 'RF Score (%)', 'Confidence (%)', 'Sampling Rate (Hz)'
         ];
 
-        $callback = function() use ($records, $columns) {
-            $file = fopen('php://output', 'w');
-            fputcsv($file, $columns);
+        $xlsxRows = $records->map(function (VibrationTelemetry $row) {
+            $r = $this->formatExportRow($row);
+            return [
+                ['value' => $r['id'], 'type' => 'number', 'style' => 5],
+                ['value' => $r['node_code'], 'type' => 'string', 'style' => 0],
+                ['value' => $r['timestamp_wib'], 'type' => 'string', 'style' => 2],
+                ['value' => $r['condition'], 'type' => 'string', 'style' => 2],
+                ['value' => $r['wl_z'], 'type' => 'number', 'style' => 3],
+                ['value' => $r['p2p_z'], 'type' => 'number', 'style' => 3],
+                ['value' => $r['wl_y'], 'type' => 'number', 'style' => 3],
+                ['value' => $r['rf_score'], 'type' => 'number', 'style' => 4],
+                ['value' => $r['confidence'], 'type' => 'number', 'style' => 4],
+                ['value' => $r['sampling_rate'], 'type' => 'number', 'style' => 5],
+            ];
+        });
 
-            foreach ($records as $row) {
-                $timeWib = $row->recorded_at ? $row->recorded_at->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d H:i:s') : '-';
-                fputcsv($file, [
-                    $row->id,
-                    $row->node_code,
-                    $timeWib,
-                    $row->condition,
-                    $row->wamp_z,
-                    $row->p2p_z,
-                    $row->wamp_y,
-                    $row->fis_score,
-                    $row->confidence_score,
-                    $row->sampling_rate_hz,
-                ]);
-            }
-            fclose($file);
-        };
+        $minWidths = [10, 24, 24, 14, 15, 15, 15, 14, 16, 18];
+        $xlsxPath = SimpleXlsxExporter::buildTempFile($columns, $xlsxRows, $minWidths, 'Telemetri Gearsense');
 
-        return response()->stream($callback, 200, $headers);
+        return response()->download($xlsxPath, $xlsxFileName, [
+            'Content-Type'  => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Pragma'        => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires'       => '0',
+        ])->deleteFileAfterSend(true);
     }
 
     /**
@@ -859,6 +895,22 @@ class TelemetryController extends Controller
     }
 
     /**
+     * Hasilkan kode insiden unik INC-YYYY-NNN tanpa bentrok jika sebagian data lama pernah dihapus.
+     */
+    public static function generateNextIncidentCode(): string
+    {
+        $year = Carbon::now('Asia/Jakarta')->format('Y');
+        $nextSeq = ((int) (IncidentLog::max('id') ?? 0)) + 1;
+        $code = 'INC-' . $year . '-' . str_pad((string) $nextSeq, 3, '0', STR_PAD_LEFT);
+        while (IncidentLog::where('incident_code', $code)->exists()) {
+            $nextSeq++;
+            $code = 'INC-' . $year . '-' . str_pad((string) $nextSeq, 3, '0', STR_PAD_LEFT);
+        }
+
+        return $code;
+    }
+
+    /**
      * Helper deteksi anomali insiden & notifikasi telegram otomatis
      */
     protected function handleIncidentDetection($nodeCode, $condition, $telemetry)
@@ -869,7 +921,7 @@ class TelemetryController extends Controller
                 ? 'Peringatan kerusakan parah roda gigi! Hentikan konveyor segera dan lakukan penggantian modul gigi.'
                 : 'Peringatan keausan / erosi permukaan roda gigi terdeteksi. Lakukan pembersihan debris dan pelumasan ulang NLGI #2.';
 
-            $code = 'INC-' . date('Y') . '-' . str_pad(IncidentLog::count() + 1, 3, '0', STR_PAD_LEFT);
+            $code = self::generateNextIncidentCode();
 
             $incident = IncidentLog::create([
                 'incident_code'        => $code,
@@ -901,10 +953,10 @@ class TelemetryController extends Controller
                         : "⚠️ *KLASIFIKASI: SCORING*";
                     $message = "{$classHeader}\n\n"
                              . "• *Node:* `{$nodeCode}` | *Insiden:* `{$incident->incident_code}`\n"
-                             . "• *WA_z:* `{$telemetry->wamp_z}`\n"
-                             . "• *P2P_z:* `{$telemetry->p2p_z} g`\n"
-                             . "• *WA_y:* `{$telemetry->wamp_y}`\n"
-                             . "• *FIS Score:* `{$telemetry->fis_score}`\n"
+                             . "• *WL_z:* `{$telemetry->wamp_z} m/s²`\n"
+                             . "• *P2P_z:* `{$telemetry->p2p_z} m/s²`\n"
+                             . "• *WL_y:* `{$telemetry->wamp_y} m/s²`\n"
+                             . "• *Probabilitas RF:* `{$telemetry->confidence_score}%`\n"
                              . "• *Tindakan:* {$recommendation}\n"
                              . "• *Waktu:* " . Carbon::now('Asia/Jakarta')->format('d/m/Y H:i:s') . " WIB";
 
