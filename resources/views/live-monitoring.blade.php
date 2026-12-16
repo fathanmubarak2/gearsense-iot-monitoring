@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gearsense - Live Monitoring Getaran Real-Time</title>
   
     <!-- Font: General Sans (Fontshare CDN) -->
@@ -665,7 +665,7 @@
       </div>
 
       <!-- 3 KPI CARDS FITUR TERPILIH -->
-      <div class="kpi-grid">
+      <div class="kpi-grid kpi-grid-3">
         <!-- CARD 1: WL_z -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
@@ -727,8 +727,8 @@
             <button onclick="clearClassTable()" style="background: transparent; border: none; color: #64748b; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline;">Bersihkan Riwayat</button>
           </div>
 
-          <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+          <div role="region" tabindex="0" aria-label="Tabel Aliran Hasil Klasifikasi" style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+            <table style="width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 13px;">
               <thead>
                 <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em;">
                   <th style="padding: 12px 16px;">Waktu WIB</th>

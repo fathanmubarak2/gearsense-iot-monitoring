@@ -503,23 +503,24 @@
       width: 100% !important;
       background: #0d8a7c !important;
       color: #ffffff !important;
-      padding: 10px 14px !important;
-      padding-top: max(10px, env(safe-area-inset-top, 10px)) !important;
-      padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
-      padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+      padding: 7px 12px !important;
+      padding-top: max(7px, env(safe-area-inset-top, 7px)) !important;
+      padding-left: max(12px, env(safe-area-inset-left, 12px)) !important;
+      padding-right: max(12px, env(safe-area-inset-right, 12px)) !important;
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
       right: 0 !important;
       z-index: 99990 !important;
-      box-shadow: 0 4px 14px rgba(13, 138, 124, 0.28) !important;
+      box-shadow: 0 3px 12px rgba(13, 138, 124, 0.24) !important;
       flex-shrink: 0 !important;
     }
 
     .gs-mobile-menu-btn {
-      width: 42px !important;
-      height: 42px !important;
-      border-radius: 10px !important;
+      position: relative !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 9px !important;
       border: 1px solid rgba(255, 255, 255, 0.25) !important;
       background: rgba(255, 255, 255, 0.14) !important;
       color: #ffffff !important;
@@ -530,6 +531,12 @@
       flex-shrink: 0 !important;
     }
 
+    .gs-mobile-menu-btn::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: -4px !important;
+    }
+
     .gs-mobile-brand {
       display: flex !important;
       align-items: center !important;
@@ -537,16 +544,16 @@
     }
 
     .gs-mobile-brand img {
-      height: 28px !important;
+      height: 22px !important;
       width: auto !important;
       object-fit: contain !important;
     }
 
     .gs-mobile-role-badge {
-      font-size: 11px !important;
+      font-size: 10px !important;
       font-weight: 800 !important;
       letter-spacing: 0.4px !important;
-      padding: 4px 10px !important;
+      padding: 3px 8px !important;
       border-radius: 9999px !important;
       background: rgba(255, 255, 255, 0.18) !important;
       color: #ffffff !important;

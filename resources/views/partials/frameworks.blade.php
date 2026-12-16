@@ -121,14 +121,15 @@
       height: auto !important;
       min-height: 100dvh !important;
       overflow-y: auto !important;
-      overflow-x: visible !important;
-      scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px)) !important;
+      overflow-x: clip !important;
+      scroll-padding-top: calc(58px + env(safe-area-inset-top, 0px)) !important;
     }
 
     body {
       height: auto !important;
       min-height: 100dvh !important;
-      overflow: visible !important;
+      overflow-y: visible !important;
+      overflow-x: clip !important;
     }
 
     .app-container {
@@ -136,43 +137,50 @@
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
-      padding-top: calc(62px + env(safe-area-inset-top, 0px)) !important;
+      padding-top: calc(52px + env(safe-area-inset-top, 0px)) !important;
     }
 
     .main-content {
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
-      padding: 12px 12px 24px 12px !important;
-      gap: 10px !important;
+      padding: 10px max(10px, env(safe-area-inset-right, 10px)) max(22px, env(safe-area-inset-bottom, 22px)) max(10px, env(safe-area-inset-left, 10px)) !important;
+      gap: 8px !important;
     }
 
     .section-title {
-      font-size: 11.5px !important;
-      margin-bottom: 4px !important;
+      font-size: 10.5px !important;
+      margin: 4px 0 2px 0 !important;
       line-height: 1.3 !important;
+      letter-spacing: 0.04em !important;
     }
 
     .topbar-pill-container {
       width: 100% !important;
       justify-content: flex-start !important;
-      margin-bottom: 2px !important;
+      margin-bottom: 0 !important;
     }
 
     .topbar-pill {
       width: 100% !important;
       max-width: 100% !important;
       flex-wrap: wrap !important;
-      border-radius: 12px !important;
-      padding: 8px 12px !important;
-      gap: 6px 10px !important;
-      font-size: 11.5px !important;
+      border-radius: 10px !important;
+      padding: 6px 10px !important;
+      gap: 4px 8px !important;
+      font-size: 11px !important;
+    }
+
+    .topbar-pill span,
+    .topbar-pill strong {
+      font-size: 11px !important;
     }
 
     .hero-card,
     .telemetry-card,
-    .info-card {
-      padding: 12px 14px !important;
+    .info-card,
+    .clean-card {
+      padding: 11px 12px !important;
       border-radius: 12px !important;
     }
 
@@ -182,137 +190,234 @@
     }
 
     .hero-header {
-      font-size: 13px !important;
+      font-size: 12px !important;
       line-height: 1.3 !important;
-      margin-bottom: 6px !important;
+      margin-bottom: 4px !important;
       flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+
+    .hero-header svg {
+      width: 16px !important;
+      height: 16px !important;
     }
 
     .hero-details-list {
-      gap: 6px !important;
+      gap: 4px !important;
       padding-top: 8px !important;
     }
 
     .hero-details-row {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 1px !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 3px 6px !important;
     }
 
     .hero-details-row .label {
       width: auto !important;
-      font-size: 11.5px !important;
+      font-size: 11px !important;
     }
 
     .hero-details-row .value {
-      font-size: 12px !important;
+      font-size: 11px !important;
       line-height: 1.35 !important;
     }
 
     .bottom-two-cols,
     .grid-two-cols,
-    .guide-grid,
-    .responsive-3col-grid,
     .responsive-2col-grid {
       grid-template-columns: 1fr !important;
       gap: 10px !important;
     }
 
-    .responsive-3col-grid {
-      margin: 10px 0 !important;
+    /* 3-Card horizontal swipeable strip (Normal/Scoring/Damaged, Kriteria Klasifikasi, Panduan Telegram) */
+    .responsive-3col-grid,
+    .guide-grid {
+      display: grid !important;
+      grid-template-columns: none !important;
+      grid-auto-flow: column !important;
+      grid-auto-columns: minmax(215px, 74%) !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 10px !important;
+      margin: 8px 0 4px 0 !important;
+      padding-bottom: 6px !important;
+      scrollbar-width: thin !important;
     }
 
-    .responsive-3col-grid > div {
-      padding: 12px 14px !important;
+    .responsive-3col-grid > div,
+    .guide-grid > div {
+      scroll-snap-align: start !important;
+      padding: 11px 12px !important;
       border-radius: 12px !important;
     }
 
     .responsive-3col-grid [style*="font-size: 26px"] {
-      font-size: 16px !important;
+      font-size: 15px !important;
       margin-bottom: 4px !important;
     }
 
-    .responsive-3col-grid [style*="font-size: 13px"] {
-      font-size: 11.5px !important;
+    .responsive-3col-grid [style*="font-size: 13px"],
+    .responsive-3col-grid [style*="font-size: 12.5px"] {
+      font-size: 11px !important;
       line-height: 1.35 !important;
       margin-bottom: 6px !important;
     }
 
+    .responsive-3col-grid [style*="font-size: 11.5px"] {
+      font-size: 10px !important;
+      padding: 3px 7px !important;
+    }
+
+    /* 4-KPI cards: 2x2 compact grid */
     .kpi-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 10px !important;
+      gap: 8px !important;
+    }
+
+    /* 3-KPI cards (WL_z, Peak-to-Peak Z, WL_y): 3 columns horizontal side-by-side */
+    .kpi-grid.kpi-grid-3,
+    .kpi-grid:has(> .kpi-card:nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
     }
 
     .kpi-card {
-      padding: 10px 12px !important;
-      border-radius: 12px !important;
+      padding: 9px 10px !important;
+      border-radius: 11px !important;
+    }
+
+    .kpi-grid-3 .kpi-card,
+    .kpi-grid:has(> .kpi-card:nth-child(3):last-child) .kpi-card {
+      padding: 8px 6px !important;
+      align-items: center !important;
+      text-align: center !important;
     }
 
     .kpi-header {
-      font-size: 11px !important;
-      margin-bottom: 3px !important;
+      font-size: 10px !important;
+      margin-bottom: 2px !important;
       gap: 4px !important;
     }
 
+    .kpi-header svg {
+      width: 12px !important;
+      height: 12px !important;
+    }
+
+    .kpi-grid-3 .kpi-header,
+    .kpi-grid:has(> .kpi-card:nth-child(3):last-child) .kpi-header {
+      font-size: 9px !important;
+      gap: 3px !important;
+    }
+
     .kpi-value {
-      font-size: clamp(15px, 4.2vw, 20px) !important;
-      margin-bottom: 3px !important;
+      font-size: clamp(13px, 3.6vw, 17px) !important;
+      margin-bottom: 2px !important;
+    }
+
+    .kpi-grid-3 .kpi-value,
+    .kpi-grid:has(> .kpi-card:nth-child(3):last-child) .kpi-value {
+      font-size: clamp(12px, 3.2vw, 15px) !important;
     }
 
     .kpi-footer {
-      font-size: 10.5px !important;
-      line-height: 1.25 !important;
+      font-size: 9.5px !important;
+      line-height: 1.2 !important;
+    }
+
+    .kpi-grid-3 .kpi-footer,
+    .kpi-grid:has(> .kpi-card:nth-child(3):last-child) .kpi-footer {
+      font-size: 8.5px !important;
     }
 
     .chart-container-box {
-      height: 165px !important;
+      height: 150px !important;
     }
 
-    .info-card-header {
-      font-size: 12.5px !important;
-      margin-bottom: 10px !important;
-      padding-bottom: 8px !important;
+    .telemetry-title,
+    .info-card-header,
+    .clean-card-title {
+      font-size: 11.5px !important;
+      margin-bottom: 8px !important;
+      padding-bottom: 6px !important;
     }
 
     .telemetry-footer-bar {
       flex-wrap: wrap !important;
-      gap: 4px 10px !important;
-      font-size: 11px !important;
+      gap: 4px 8px !important;
+      font-size: 10.5px !important;
       margin-top: 8px !important;
       padding-top: 8px !important;
     }
 
     .telemetry-header-bar {
-      gap: 8px !important;
-      margin-bottom: 10px !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      margin-bottom: 8px !important;
+    }
+
+    #liveClassMainBadge {
+      padding: 7px 12px !important;
+      font-size: 12.5px !important;
+      border-radius: 10px !important;
+    }
+
+    .status-banner {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      padding: 12px !important;
+      gap: 10px !important;
+      border-radius: 12px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .status-banner-icon {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 9px !important;
+    }
+
+    .status-banner-text h4 {
+      font-size: 12.5px !important;
+    }
+
+    .status-banner-text p {
+      font-size: 11px !important;
     }
 
     .activity-log-item {
-      padding: 8px 10px !important;
-      font-size: 11.5px !important;
-      gap: 8px !important;
+      padding: 7px 10px !important;
+      font-size: 11px !important;
+      gap: 6px !important;
     }
 
     table th,
     table td {
-      padding: 8px 10px !important;
-      font-size: 11.5px !important;
+      padding: 7px 9px !important;
+      font-size: 11px !important;
+    }
+
+    .form-label {
+      font-size: 12px !important;
+    }
+
+    .form-input {
+      height: 38px !important;
+      font-size: 12.5px !important;
+    }
+
+    .btn-primary-gs,
+    .btn-outline-gs {
+      padding: 8px 14px !important;
+      font-size: 12px !important;
     }
   }
 
   /* ==================== BREAKPOINT: PONSEL KECIL (<= 640px) ==================== */
   @media (max-width: 640px) {
-    .kpi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-    }
-
-    .kpi-card {
-      padding: 9px 10px !important;
-      align-items: flex-start !important;
-      text-align: left !important;
-    }
-
     .topbar-pill .separator {
       display: none !important;
     }
@@ -321,23 +426,23 @@
       width: auto !important;
       justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 5px !important;
+      gap: 4px !important;
     }
 
     .condition-badges-row {
       flex-wrap: wrap !important;
       gap: 6px !important;
-      margin-bottom: 10px !important;
+      margin-bottom: 8px !important;
     }
 
     .status-badge {
-      font-size: 11.5px !important;
-      padding: 5px 10px !important;
+      font-size: 10.5px !important;
+      padding: 4px 9px !important;
     }
 
     .btn-action {
       padding: 4px 8px !important;
-      font-size: 11px !important;
+      font-size: 10.5px !important;
     }
 
     #espSearchInput,
@@ -375,7 +480,7 @@
       min-width: 0 !important;
       width: 100% !important;
       padding: 10px 14px !important;
-      font-size: 12px !important;
+      font-size: 11.5px !important;
     }
 
     .prob-row {
@@ -383,8 +488,23 @@
     }
 
     .prob-label {
-      width: 62px !important;
-      font-size: 11.5px !important;
+      width: 58px !important;
+      font-size: 11px !important;
+    }
+
+    .prob-pct {
+      font-size: 11px !important;
+    }
+  }
+
+  /* Mencegah auto-zoom di iOS Safari saat tap input/select tanpa membesarkan teks di Android */
+  @supports (-webkit-touch-callout: none) {
+    @media (max-width: 992px) {
+      input:not([type="checkbox"], [type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
     }
   }
 

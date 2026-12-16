@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Login - Gearsense Monitoring</title>
 
           <!-- Font: General Sans (Fontshare CDN) -->
@@ -409,63 +409,142 @@
 
     /* RESPONSIVE MOBILE & TABLET LOGIN */
     @media (max-width: 960px) {
-      .login-container {
-        flex-direction: column !important;
+      html, body {
+        width: 100% !important;
         height: auto !important;
         min-height: 100dvh !important;
+        display: block !important;
+        overflow-x: clip !important;
+        overflow-y: auto !important;
+        background: linear-gradient(180deg, #f0fdfa 0%, #e6f7f5 100%) !important;
+      }
+
+      .login-container {
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+        padding: max(16px, env(safe-area-inset-top, 0px)) 14px max(20px, env(safe-area-inset-bottom, 0px)) 14px !important;
+        gap: 12px !important;
+        background: transparent !important;
       }
 
       .left-section {
         flex: none !important;
+        width: 100% !important;
         height: auto !important;
-        padding: 18px 16px 14px 16px !important;
+        padding: 4px 8px !important;
+        background: transparent !important;
+      }
+
+      .branding-box {
+        max-width: 320px !important;
       }
 
       .brand-logo {
-        width: 175px !important;
-        max-width: 65vw !important;
-        margin-bottom: 8px !important;
+        width: 136px !important;
+        max-width: 44vw !important;
+        margin-bottom: 6px !important;
       }
 
       .brand-tagline {
-        font-size: 12.5px !important;
-        line-height: 1.35 !important;
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+        text-wrap: balance;
+      }
+
+      .brand-tagline br {
+        display: none !important;
       }
 
       .right-section {
-        flex: 1 0 auto !important;
+        flex: none !important;
+        width: 100% !important;
+        max-width: 400px !important;
         height: auto !important;
-        border-top-left-radius: 22px !important;
-        border-top-right-radius: 22px !important;
-        border-bottom-left-radius: 0 !important;
-        padding: 22px 18px 26px 18px !important;
-        box-shadow: 0 -8px 24px rgba(13, 148, 136, 0.14) !important;
+        border-radius: 20px !important;
+        padding: 20px 18px !important;
+        box-shadow: 0 12px 28px rgba(13, 148, 136, 0.20), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+      }
+
+      .login-form-wrapper {
+        max-width: 100% !important;
       }
 
       .login-title {
-        font-size: 20px !important;
+        font-size: 17.5px !important;
+        color: #ffffff !important;
+        margin-bottom: 2px !important;
+        line-height: 1.25 !important;
       }
 
       .login-subtitle {
-        font-size: 13px !important;
-        margin-bottom: 16px !important;
+        font-size: 12px !important;
+        color: #ccfbf1 !important;
+        margin-bottom: 14px !important;
       }
 
       .input-card {
-        padding: 9px 14px !important;
-        margin-bottom: 12px !important;
+        padding: 8px 12px !important;
+        gap: 10px !important;
+        border-radius: 12px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .input-icon-box svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+
+      .input-label {
+        font-size: 11px !important;
+      }
+
+      .input-field {
+        font-size: 14px !important;
+      }
+
+      .input-field::placeholder {
+        font-size: 12.5px !important;
       }
 
       .options-row {
         flex-wrap: wrap !important;
         gap: 8px !important;
-        margin-bottom: 16px !important;
+        margin-top: 2px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .remember-me-label,
+      .forgot-password-link {
+        font-size: 12px !important;
+      }
+
+      .custom-checkbox-box {
+        width: 16px !important;
+        height: 16px !important;
       }
 
       .submit-login-btn {
         height: 44px !important;
-        font-size: 15px !important;
-        margin-bottom: 12px !important;
+        font-size: 14.5px !important;
+        border-radius: 12px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .admin-note-text {
+        font-size: 11px !important;
+        color: #ccfbf1 !important;
+      }
+    }
+
+    @supports (-webkit-touch-callout: none) {
+      @media (max-width: 960px) {
+        .input-field {
+          font-size: 16px !important;
+        }
       }
     }
   </style>
