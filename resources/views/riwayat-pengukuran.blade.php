@@ -129,7 +129,7 @@
 
     .section-title {
       font-size: 13.5px;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 12px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -166,8 +166,8 @@
     }
 
     .topbar-pill {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 0.5px #99f6e4 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 0.5px #b7dfc8 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
       padding: 12px 28px;
       border-radius: 14px;
       display: flex;
@@ -211,8 +211,8 @@
 
     /* HERO CARD: STATUS & AI DIAGNOSIS */
     .hero-card {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       border-radius: 18px;
       padding: 24px 30px;
     }
@@ -255,8 +255,8 @@
 
     .badge-normal {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
     }
     .badge-normal .indicator-dot {
       background: #115e59;
@@ -273,8 +273,8 @@
 
     .badge-scoring {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset;
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset;
     }
     .badge-scoring .indicator-dot {
       background: #facc15;
@@ -314,20 +314,20 @@
     }
 
     .kpi-card {
-      background: #5eead4;
+      background: #93e5a6;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .kpi-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 0 0.5px #0f766e inset, 0 8px 18px rgba(94, 234, 212, 0.35);
+      box-shadow: 0 0 0 0.5px #156347 inset, 0 8px 18px rgba(147, 229, 166, 0.35);
     }
 
     .kpi-header {
@@ -342,7 +342,7 @@
     .kpi-value {
       font-size: 24px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
     }
@@ -350,7 +350,7 @@
     .kpi-footer {
       font-size: 13px;
       font-weight: 700;
-      color: #0f766e;
+      color: #156347;
     }
 
     /* TELEMETRY CARD */
@@ -371,7 +371,7 @@
     .telemetry-title {
       font-size: 15px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       font-family: 'General Sans', sans-serif;
     }
 
@@ -422,7 +422,7 @@
       gap: 10px;
       font-size: 14px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 16px;
       border-bottom: 1px solid #f1f5f9;
       padding-bottom: 12px;
@@ -534,11 +534,11 @@
      * EFEK ELEVASI SHADOW MODERN PADA SETIAP CARD (FRAME)
      * ========================================================================= */
     .hero-card {
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .hero-card:hover {
-      box-shadow: 0 0 0 1px rgba(94, 234, 212, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 0 0 1px rgba(147, 229, 166, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
       transform: translateY(-2px);
     }
 
@@ -585,8 +585,8 @@
       display: flex !important;
     }
     .export-option-label:hover {
-      background: #f0fdfa !important;
-      border-color: #0d8a7c !important;
+      background: #eef7f1 !important;
+      border-color: #156347 !important;
     }
 
     /* MODAL DELETE DATA TELEMETRI */
@@ -826,7 +826,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -837,9 +837,9 @@
           </div>
           <span class="separator">|</span>
           <div class="item" style="gap: 8px;">
-            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #156347;"></i>
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
-            <select id="historyNodeSelect" onchange="onHistoryNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
+            <select id="historyNodeSelect" onchange="onHistoryNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #143328; outline: none; cursor: pointer;">
               <option value="ALL" {{ ($selectedNode ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Node</option>
               @foreach(($deviceNodes ?? collect([])) as $dn)
                 <option value="{{ $dn->node_code }}" {{ ($selectedNode ?? 'ALL') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
@@ -866,14 +866,14 @@
               <span id="liveSyncText">Live Auto-Sync</span>
             </div>
 
-            <button type="button" class="history-export-btn" onclick="openExportModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 12px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button type="button" class="history-export-btn" onclick="openExportModal()" style="background: #156347; color: #ffffff; border: none; border-radius: 12px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
               <span>Ekspor Excel (.xlsx)</span>
             </button>
           </div>
         </div>
 
-        <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 14px;">
+        <div class="hero-details-list" style="border-top: 1px solid #d7eadf; padding-top: 14px;">
           <div class="hero-details-row">
             <span class="label">Sumber Data :</span>
             <span class="value" style="color: #059669; font-weight: 700;">{{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Semua Node ESP32' : $selectedNode }}</span>
@@ -897,7 +897,7 @@
       <!-- 4 KPI SUMMARY CARDS -->
       <div class="kpi-grid">
         <!-- CARD 1: TOTAL SESI -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
             <span>TOTAL PENGUKURAN</span>
           </div>
@@ -906,16 +906,16 @@
         </div>
 
         <!-- CARD 2: KONDISI NORMAL -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
-          <div class="kpi-header" style="color: #042f2e;">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
+          <div class="kpi-header" style="color: #143328;">
             <span>RASIO NORMAL</span>
           </div>
-          <div class="kpi-value" style="color: #042f2e;" id="summaryNormalRatio">{{ $totalCount > 0 ? number_format(($normalCount / $totalCount) * 100, 1) : 0 }}%</div>
-          <div class="kpi-footer" style="color: #097266;" id="summaryNormalCountFoot">{{ number_format($normalCount) }} Data Normal</div>
+          <div class="kpi-value" style="color: #143328;" id="summaryNormalRatio">{{ $totalCount > 0 ? number_format(($normalCount / $totalCount) * 100, 1) : 0 }}%</div>
+          <div class="kpi-footer" style="color: #104d37;" id="summaryNormalCountFoot">{{ number_format($normalCount) }} Data Normal</div>
         </div>
 
         <!-- CARD 3: TOTAL ANOMALI -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
             <span>TOTAL ANOMALI</span>
           </div>
@@ -924,7 +924,7 @@
         </div>
 
         <!-- CARD 4: STATUS PERANGKAT (REAL-TIME ONLINE/OFFLINE) -->
-        <div class="kpi-card" id="summaryDeviceCard" style="background: {{ !empty($isOnline) ? '#f0fdfa' : '#fef2f2' }}; box-shadow: 0 0 0 1px {{ !empty($isOnline) ? '#059669' : '#ef4444' }} inset, 0 8px 20px -2px {{ !empty($isOnline) ? 'rgba(5, 150, 105, 0.20)' : 'rgba(239, 68, 68, 0.20)' }}, 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" id="summaryDeviceCard" style="background: {{ !empty($isOnline) ? '#eef7f1' : '#fef2f2' }}; box-shadow: 0 0 0 1px {{ !empty($isOnline) ? '#059669' : '#ef4444' }} inset, 0 8px 20px -2px {{ !empty($isOnline) ? 'rgba(5, 150, 105, 0.20)' : 'rgba(239, 68, 68, 0.20)' }}, 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" id="summaryDeviceHeader" style="color: {{ !empty($isOnline) ? '#065f46' : '#991b1b' }};">
             <span>STATUS PERANGKAT</span>
           </div>
@@ -947,12 +947,12 @@
             
             <!-- Mode Switcher -->
             <div class="history-trend-switcher" style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; padding: 3px 6px; border-radius: 8px; box-shadow: 0 0 0 0.5px #cbd5e1 inset;">
-              <button id="btnMode24h" onclick="switchTrendMode('24h')" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">24 Jam</button>
+              <button id="btnMode24h" onclick="switchTrendMode('24h')" style="background: #156347; color: #ffffff; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">24 Jam</button>
               <button id="btnModeRt" onclick="switchTrendMode('rt')" style="background: transparent; color: #64748b; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Real-Time</button>
             </div>
           </div>
           <div class="history-trend-legend" style="font-size: 12px; font-weight: 700; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 5px;">● P2P_z (m/s&sup2;)</span>
+            <span style="color: #156347; display: flex; align-items: center; gap: 5px;">● P2P_z (m/s&sup2;)</span>
           </div>
         </div>
 
@@ -983,7 +983,7 @@
             </div>
 
             <!-- Filter Status Dropdown -->
-            <select id="statusFilterSelect" onchange="filterTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
+            <select id="statusFilterSelect" onchange="filterTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #143328; font-weight: 600; outline: none; cursor: pointer;">
               <option value="ALL" {{ ($selectedStatus ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Status ({{ number_format($totalCount) }})</option>
               <option value="NORMAL" {{ ($selectedStatus ?? 'ALL') === 'NORMAL' ? 'selected' : '' }}>Normal ({{ number_format($normalCount) }})</option>
               <option value="TERKIKIS" {{ ($selectedStatus ?? 'ALL') === 'TERKIKIS' ? 'selected' : '' }}>Terkikis / Scoring ({{ number_format($scoringCount) }})</option>
@@ -993,7 +993,7 @@
 
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
             <div style="font-size: 12px; color: #64748b; font-weight: 600;">
-              Menampilkan <span id="showingCountText" style="color: #0d8a7c; font-weight: 700;">{{ count($telemetries) }}</span> dari <span id="filteredTotalText" style="font-weight: 700; color: #0f172a;">{{ number_format($tablePaginationMeta['total'] ?? $totalCount) }}</span> data
+              Menampilkan <span id="showingCountText" style="color: #156347; font-weight: 700;">{{ count($telemetries) }}</span> dari <span id="filteredTotalText" style="font-weight: 700; color: #0f172a;">{{ number_format($tablePaginationMeta['total'] ?? $totalCount) }}</span> data
             </div>
 
             @if($isAdmin)
@@ -1010,7 +1010,7 @@
         <div role="region" tabindex="0" aria-label="Tabel Riwayat Pengukuran" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
           <table id="historyTable" style="width: 100%; min-width: 740px; border-collapse: collapse; font-size: 12.5px; text-align: left;">
             <thead>
-              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
+              <tr style="background: #f1f5f9; color: #143328; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
                 <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px; white-space: nowrap;">ID Sesi</th>
                 <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">Waktu WIB</th>
                 <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">WL_z (m/s&sup2;)</th>
@@ -1025,9 +1025,9 @@
                 @php
                   $cond = $t->condition;
                   $condText = ($cond === 'DAMAGED') ? 'RUSAK' : (($cond === 'SCORING') ? 'TERKIKIS' : 'NORMAL');
-                  $condBg = ($cond === 'DAMAGED') ? '#fee2e2' : (($cond === 'SCORING') ? '#fef3c7' : '#ccfbf1');
-                  $condColor = ($cond === 'DAMAGED') ? '#dc2626' : (($cond === 'SCORING') ? '#d97706' : '#0d8a7c');
-                  $condBorder = ($cond === 'DAMAGED') ? '#ef4444' : (($cond === 'SCORING') ? '#f59e0b' : '#14b8a6');
+                  $condBg = ($cond === 'DAMAGED') ? '#fee2e2' : (($cond === 'SCORING') ? '#fef3c7' : '#d7eadf');
+                  $condColor = ($cond === 'DAMAGED') ? '#dc2626' : (($cond === 'SCORING') ? '#d97706' : '#156347');
+                  $condBorder = ($cond === 'DAMAGED') ? '#ef4444' : (($cond === 'SCORING') ? '#f59e0b' : '#228b63');
                   $timeWib = $t->recorded_at ? $t->recorded_at->copy()->setTimezone('Asia/Jakarta') : null;
                   $sessionId = '#GS-' . ($timeWib ? $timeWib->format('Ymd-Hi') : '20261031-1420') . '-' . str_pad($t->id, 3, '0', STR_PAD_LEFT);
                   $timeFormatted = $timeWib ? $timeWib->translatedFormat('d M Y, H:i:s') : '-';
@@ -1035,7 +1035,7 @@
                   $wayFmt = number_format((float)$t->wamp_y, 4);
                 @endphp
                 <tr id="row-tel-{{ $t->id }}" data-id="{{ $t->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;">
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c; white-space: nowrap;">
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #156347; white-space: nowrap;">
                     <div>{{ $sessionId }}</div>
                     <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}</div>
                   </td>
@@ -1065,11 +1065,11 @@
           <div id="paginationContainer" style="display: flex; align-items: center; gap: 6px;">
             <button id="btnPrevPage" onclick="changeHistoryPage('prev')" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer;">Sebelumnya</button>
             <div id="paginationNumbers" style="display: flex; align-items: center; gap: 6px;">
-              <button onclick="goToPage(1)" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">1</button>
-              <button onclick="goToPage(2)" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #042f2e; cursor: pointer;">2</button>
-              <button onclick="goToPage(3)" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #042f2e; cursor: pointer;">3</button>
+              <button onclick="goToPage(1)" style="background: #156347; color: #ffffff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">1</button>
+              <button onclick="goToPage(2)" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #143328; cursor: pointer;">2</button>
+              <button onclick="goToPage(3)" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #143328; cursor: pointer;">3</button>
             </div>
-            <button id="btnNextPage" onclick="changeHistoryPage('next')" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #042f2e; cursor: pointer;">Selanjutnya</button>
+            <button id="btnNextPage" onclick="changeHistoryPage('next')" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #143328; cursor: pointer;">Selanjutnya</button>
           </div>
         </div>
       </div>
@@ -1084,10 +1084,10 @@
         <div class="info-card">
           <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="bar-chart-3" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+              <i data-lucide="bar-chart-3" style="width: 18px; height: 18px; color: #156347;"></i>
               <span>TOTAL DISTRIBUSI KONDISI</span>
             </div>
-            <span id="donutTotalCount" style="font-size: 11.5px; color: #0d8a7c; font-weight: 700; background: #ccfbf1; padding: 2px 8px; border-radius: 6px;">{{ number_format($totalCount) }} Sampel</span>
+            <span id="donutTotalCount" style="font-size: 11.5px; color: #156347; font-weight: 700; background: #d7eadf; padding: 2px 8px; border-radius: 6px;">{{ number_format($totalCount) }} Sampel</span>
           </div>
 
           <div class="chart-container-box history-dist-chart-box" style="width: 100%; height: 210px; position: relative;">
@@ -1110,9 +1110,9 @@
       
       <!-- MODAL HEADER -->
       <div class="modal-header" style="padding: 18px 24px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
-        <div class="modal-title" style="font-size: 15.5px; font-weight: 700; color: #042f2e; display: flex; align-items: center; gap: 10px;">
-          <div style="width: 36px; height: 36px; border-radius: 10px; background: #ccfbf1; display: flex; align-items: center; justify-content: center;">
-            <i data-lucide="file-spreadsheet" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+        <div class="modal-title" style="font-size: 15.5px; font-weight: 700; color: #143328; display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: #d7eadf; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="file-spreadsheet" style="width: 20px; height: 20px; color: #156347;"></i>
           </div>
           <span id="exportModalTitle">Ekspor Excel: Pilih Rentang Waktu (1/2)</span>
         </div>
@@ -1125,7 +1125,7 @@
       <div id="exportStep1" style="display: block;">
         <div class="modal-body" style="padding: 22px 24px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-            <span style="font-size: 12px; font-weight: 700; color: #0d8a7c; background: #f0fdfa; padding: 3px 10px; border-radius: 6px; border: 1px solid #ccfbf1;">Langkah 1 dari 2</span>
+            <span style="font-size: 12px; font-weight: 700; color: #156347; background: #eef7f1; padding: 3px 10px; border-radius: 6px; border: 1px solid #d7eadf;">Langkah 1 dari 2</span>
             <span style="font-size: 12px; color: #94a3b8;">Tentukan periode waktu</span>
           </div>
           <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 16px; line-height: 1.5;">
@@ -1134,8 +1134,8 @@
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <!-- Opsi 1: Per Hari -->
-            <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #0d8a7c; background: #f0fdfa; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('today', this)">
-              <input type="radio" name="exportRangeOption" value="today" checked style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #156347; background: #eef7f1; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('today', this)">
+              <input type="radio" name="exportRangeOption" value="today" checked style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📅 Per Hari</div>
                 <div style="font-size: 12px; color: #64748b;">Hanya mengunduh data rekaman sensor telemetri hari ini</div>
@@ -1144,7 +1144,7 @@
 
             <!-- Opsi 2: Per Minggu -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('7d', this)">
-              <input type="radio" name="exportRangeOption" value="7d" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+              <input type="radio" name="exportRangeOption" value="7d" style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">📆 Per Minggu</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh data rekaman 7 hari terakhir untuk analisis mingguan</div>
@@ -1153,7 +1153,7 @@
 
             <!-- Opsi 3: Per Bulan -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('30d', this)">
-              <input type="radio" name="exportRangeOption" value="30d" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+              <input type="radio" name="exportRangeOption" value="30d" style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗓️ Per Bulan</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh akumulasi data 30 hari terakhir untuk laporan bulanan</div>
@@ -1162,7 +1162,7 @@
 
             <!-- Opsi 4: Semua Data -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-range-label" onclick="selectExportRange('all', this)">
-              <input type="radio" name="exportRangeOption" value="all" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+              <input type="radio" name="exportRangeOption" value="all" style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🗄️ Semua Data</div>
                 <div style="font-size: 12px; color: #64748b;">Mengunduh seluruh log telemetri yang tersimpan di MySQL database</div>
@@ -1173,7 +1173,7 @@
 
         <div class="modal-footer" style="padding: 16px 24px; border-top: 1px solid #f1f5f9; background: #f8fafc; display: flex; justify-content: flex-end; gap: 10px;">
           <button type="button" class="btn-action" onclick="closeExportModal()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
-          <button type="button" onclick="goToExportStep2()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+          <button type="button" onclick="goToExportStep2()" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
             <span>Lanjut: Pilih Jenis Data</span>
             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
           </button>
@@ -1184,9 +1184,9 @@
       <div id="exportStep2" style="display: none;">
         <div class="modal-body" style="padding: 22px 24px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-            <span style="font-size: 12px; font-weight: 700; color: #0d8a7c; background: #f0fdfa; padding: 3px 10px; border-radius: 6px; border: 1px solid #ccfbf1;">Langkah 2 dari 2</span>
+            <span style="font-size: 12px; font-weight: 700; color: #156347; background: #eef7f1; padding: 3px 10px; border-radius: 6px; border: 1px solid #d7eadf;">Langkah 2 dari 2</span>
             <div style="font-size: 12px; color: #475569;">
-              Rentang: <strong id="summarySelectedRangeText" style="color: #0d8a7c;">Hari Ini</strong>
+              Rentang: <strong id="summarySelectedRangeText" style="color: #156347;">Hari Ini</strong>
             </div>
           </div>
           <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 16px; line-height: 1.5;">
@@ -1195,8 +1195,8 @@
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <!-- Kondisi: Semua -->
-            <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #0d8a7c; background: #f0fdfa; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('all', this)">
-              <input type="radio" name="exportConditionOption" value="all" checked style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+            <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #156347; background: #eef7f1; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('all', this)">
+              <input type="radio" name="exportConditionOption" value="all" checked style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🌐 Semua Jenis Data</div>
                 <div style="font-size: 12px; color: #64748b;">Mengekspor seluruh rekaman getaran tanpa filter kondisi</div>
@@ -1205,7 +1205,7 @@
 
             <!-- Kondisi: Normal -->
             <label style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" class="export-condition-label" onclick="selectExportCondition('normal', this)">
-              <input type="radio" name="exportConditionOption" value="normal" style="accent-color: #0d8a7c; width: 18px; height: 18px; cursor: pointer;">
+              <input type="radio" name="exportConditionOption" value="normal" style="accent-color: #156347; width: 18px; height: 18px; cursor: pointer;">
               <div>
                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">🟢 Hanya Data Normal</div>
                 <div style="font-size: 12px; color: #64748b;">Hanya rekaman getaran saat roda gigi beroperasi optimal</div>
@@ -1239,7 +1239,7 @@
           </button>
           <div style="display: flex; gap: 10px;">
             <button type="button" class="btn-action" onclick="closeExportModal()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
-            <button type="button" onclick="executeExportCsv()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button type="button" onclick="executeExportCsv()" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
               <span>Unduh Excel (.xlsx)</span>
             </button>
@@ -1303,7 +1303,7 @@
             2. Jenis Data Telemetri yang Ingin Dihapus
           </label>
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <label style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #0d8a7c; background: #f0fdfa; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;" class="delete-cond-label" onclick="selectDeleteCondition('all', this)">
+            <label style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #156347; background: #eef7f1; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;" class="delete-cond-label" onclick="selectDeleteCondition('all', this)">
               <input type="radio" name="deleteConditionOption" value="all" checked style="accent-color: #dc2626; width: 16px; height: 16px; cursor: pointer;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">Semua Jenis Data</strong>
@@ -1336,7 +1336,7 @@
         <!-- BAGIAN 3: PREVIEW JUMLAH DATA COCOK -->
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 12.5px; color: #475569; font-weight: 600;">Data yang Teridentifikasi:</span>
-          <span id="deleteMatchedCountBadge" style="font-size: 13px; font-weight: 700; color: #0d8a7c; background: #ffffff; padding: 4px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">Menghitung data...</span>
+          <span id="deleteMatchedCountBadge" style="font-size: 13px; font-weight: 700; color: #156347; background: #ffffff; padding: 4px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">Menghitung data...</span>
         </div>
 
         <!-- BAGIAN 4: ALERT KEAMANAN -->
@@ -1463,14 +1463,14 @@
           {
             label: 'P2P_z Terukur (m/s²)',
             data: trend24hP2p,
-            borderColor: '#0d8a7c',
-            backgroundColor: 'rgba(13, 138, 124, 0.08)',
+            borderColor: '#156347',
+            backgroundColor: 'rgba(21, 99, 71, 0.08)',
             borderWidth: isTrendMobile() ? 1.8 : 2.2,
             tension: 0.35,
             fill: true,
             pointRadius: isTrendMobile() ? 2 : 3,
             pointHoverRadius: isTrendMobile() ? 4 : 5,
-            pointBackgroundColor: '#0d8a7c'
+            pointBackgroundColor: '#156347'
           }
         ]
       },
@@ -1545,7 +1545,7 @@
         trendChart.data.labels = trend24hLabels;
         trendChart.data.datasets[0].data = trend24hP2p;
         document.getElementById('trendModeBadge').innerText = 'Interval Rata-rata 1 Jam';
-        document.getElementById('btnMode24h').style.background = '#0d8a7c';
+        document.getElementById('btnMode24h').style.background = '#156347';
         document.getElementById('btnMode24h').style.color = '#ffffff';
         document.getElementById('btnModeRt').style.background = 'transparent';
         document.getElementById('btnModeRt').style.color = '#64748b';
@@ -1553,7 +1553,7 @@
         trendChart.data.labels = trendRtLabels;
         trendChart.data.datasets[0].data = trendRtP2p;
         document.getElementById('trendModeBadge').innerText = 'Real-Time';
-        document.getElementById('btnModeRt').style.background = '#0d8a7c';
+        document.getElementById('btnModeRt').style.background = '#156347';
         document.getElementById('btnModeRt').style.color = '#ffffff';
         document.getElementById('btnMode24h').style.background = 'transparent';
         document.getElementById('btnMode24h').style.color = '#64748b';
@@ -1574,11 +1574,11 @@
           label: 'Jumlah Data',
           data: [{{ $normalCount }}, {{ $scoringCount }}, {{ $damagedCount }}],
           backgroundColor: [
-            'rgba(13, 138, 124, 0.88)',
+            'rgba(21, 99, 71, 0.88)',
             'rgba(217, 119, 6, 0.88)',
             'rgba(239, 68, 68, 0.88)'
           ],
-          borderColor: ['#0d8a7c', '#d97706', '#ef4444'],
+          borderColor: ['#156347', '#d97706', '#ef4444'],
           borderWidth: 1.5,
           borderRadius: 10,
           borderSkipped: false,
@@ -1657,12 +1657,12 @@
       tr.id = `row-tel-${item.id}`;
       tr.setAttribute('data-id', item.id);
       tr.style.borderBottom = '1px solid #f1f5f9';
-      tr.style.background = highlight ? '#f0fdfa' : '#ffffff';
+      tr.style.background = highlight ? '#eef7f1' : '#ffffff';
       if (highlight) tr.style.transition = 'background 1.5s ease';
 
       const nodeCode = item.node_code || 'ESP32-GEARSENSE-01';
       tr.innerHTML = `
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c; white-space: nowrap;">
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #156347; white-space: nowrap;">
           <div>${escapeHtmlAttr(item.session_id)}</div>
           <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${escapeHtmlAttr(nodeCode)}</div>
         </td>
@@ -1708,8 +1708,8 @@
           btn.textContent = p;
           btn.onclick = () => goToPage(p);
           btn.style.cssText = p === currentPage
-            ? 'background: #0d8a7c; color: #ffffff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;'
-            : 'background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #042f2e; cursor: pointer;';
+            ? 'background: #156347; color: #ffffff; border: none; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;'
+            : 'background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #143328; cursor: pointer;';
           numBox.appendChild(btn);
         }
 
@@ -1722,7 +1722,7 @@
           const lastBtn = document.createElement('button');
           lastBtn.textContent = totalPages;
           lastBtn.onclick = () => goToPage(totalPages);
-          lastBtn.style.cssText = 'background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #042f2e; cursor: pointer;';
+          lastBtn.style.cssText = 'background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #143328; cursor: pointer;';
           numBox.appendChild(lastBtn);
         }
       }
@@ -1880,8 +1880,8 @@
         l.style.background = '#ffffff';
       });
       if (el) {
-        el.style.borderColor = '#0d8a7c';
-        el.style.background = '#f0fdfa';
+        el.style.borderColor = '#156347';
+        el.style.background = '#eef7f1';
         const radio = el.querySelector('input[type="radio"]');
         if (radio) radio.checked = true;
       }
@@ -1894,8 +1894,8 @@
         l.style.background = '#ffffff';
       });
       if (el) {
-        const borderCol = (cond === 'normal') ? '#10b981' : ((cond === 'terkikis') ? '#f59e0b' : ((cond === 'rusak') ? '#ef4444' : '#0d8a7c'));
-        const bgCol = (cond === 'normal') ? '#f0fdf4' : ((cond === 'terkikis') ? '#fffbeb' : ((cond === 'rusak') ? '#fef2f2' : '#f0fdfa'));
+        const borderCol = (cond === 'normal') ? '#10b981' : ((cond === 'terkikis') ? '#f59e0b' : ((cond === 'rusak') ? '#ef4444' : '#156347'));
+        const bgCol = (cond === 'normal') ? '#f0fdf4' : ((cond === 'terkikis') ? '#fffbeb' : ((cond === 'rusak') ? '#fef2f2' : '#eef7f1'));
         el.style.borderColor = borderCol;
         el.style.background = bgCol;
         const radio = el.querySelector('input[type="radio"]');
@@ -2265,7 +2265,7 @@
               summaryUptime.style.color = '#065f46';
             }
             if (summaryDeviceCard) {
-              summaryDeviceCard.style.background = '#f0fdfa';
+              summaryDeviceCard.style.background = '#eef7f1';
               summaryDeviceCard.style.boxShadow = '0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05)';
             }
             if (summaryDeviceHeader) summaryDeviceHeader.style.color = '#065f46';

@@ -97,7 +97,7 @@
     .section-title {
       font-size: 14px;
       font-weight: 600;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 12px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -135,8 +135,8 @@
     }
 
     .topbar-pill {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 0.5px #99f6e4 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 0.5px #b7dfc8 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
       padding: 12px 28px;
       border-radius: 14px;
       display: flex;
@@ -180,8 +180,8 @@
 
     /* HERO CARD: STATUS & AI DIAGNOSIS */
     .hero-card {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       border-radius: 18px;
       padding: 24px 30px;
     }
@@ -224,8 +224,8 @@
 
     .badge-normal {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
     }
     .badge-normal .indicator-dot {
       background: #115e59;
@@ -242,8 +242,8 @@
 
     .badge-scoring {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset;
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset;
     }
     .badge-scoring .indicator-dot {
       background: #facc15;
@@ -283,20 +283,20 @@
     }
 
     .kpi-card {
-      background: #5eead4;
+      background: #93e5a6;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .kpi-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 0 0.5px #0f766e inset, 0 8px 18px rgba(94, 234, 212, 0.35);
+      box-shadow: 0 0 0 0.5px #156347 inset, 0 8px 18px rgba(147, 229, 166, 0.35);
     }
 
     .kpi-header {
@@ -305,7 +305,7 @@
       gap: 8px;
       font-size: 14px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
@@ -313,7 +313,7 @@
     .kpi-value {
       font-size: 24px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
     }
@@ -321,7 +321,7 @@
     .kpi-footer {
       font-size: 13px;
       font-weight: 700;
-      color: #0f766e;
+      color: #156347;
     }
 
     /* TELEMETRY CARD */
@@ -579,7 +579,7 @@
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
-      background: #0d8a7c;
+      background: #156347;
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -592,7 +592,7 @@
     }
 
     .btn-resolve-incident:hover:not(:disabled) {
-      background: #0f766e;
+      background: #156347;
     }
 
     .btn-resolve-incident:disabled {
@@ -632,11 +632,11 @@
      * EFEK ELEVASI SHADOW MODERN PADA SETIAP CARD (FRAME)
      * ========================================================================= */
     .hero-card {
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .hero-card:hover {
-      box-shadow: 0 0 0 1px rgba(94, 234, 212, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 0 0 1px rgba(147, 229, 166, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
       transform: translateY(-2px);
     }
 
@@ -840,7 +840,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -851,9 +851,9 @@
           </div>
           <span class="separator">|</span>
           <div class="item" style="gap: 8px;">
-            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #156347;"></i>
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
-            <select id="dashboardNodeSelect" onchange="onDashboardNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
+            <select id="dashboardNodeSelect" onchange="onDashboardNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #143328; outline: none; cursor: pointer;">
               <option value="ALL">Semua Node</option>
               @foreach(($deviceNodes ?? collect([])) as $dn)
                 <option value="{{ $dn->node_code }}" {{ request('node_code') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
@@ -886,19 +886,19 @@
       <!-- KPI SECTION HEADER WITH OPERATIONAL STATUS PILLS -->
       <div class="dash-kpi-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
         <div class="section-title" style="margin: 0;">
-          <i data-lucide="activity" style="width: 18px; height: 18px; color: #0d8a7c; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
+          <i data-lucide="activity" style="width: 18px; height: 18px; color: #156347; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
           <span>METRIK GETARAN REAL-TIME</span>
         </div>
         <div class="dash-status-pills" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <div class="dash-uptime-pill" style="background: #ffffff; padding: 5px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-            <i data-lucide="clock" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
+            <i data-lucide="clock" style="width: 15px; height: 15px; color: #156347;"></i>
             <span class="dash-uptime-label" style="color: #64748b; font-weight: 600;">Uptime (<span id="dashTimerNodeCode" style="color: #0f172a; font-family: 'JetBrains Mono', monospace;">ESP32-GEARSENSE-01</span>):</span>
             <strong id="kpiUptimeVal" style="color: #64748b; font-family: 'JetBrains Mono', monospace;">00j : 00m : 00d</strong>
             <span id="dashTimerStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f1f5f9; color: #64748b;">STANDBY</span>
             <button type="button" class="dash-timer-reset-btn" onclick="resetDashboardSensorTimer()" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
           </div>
           <div class="dash-anomali-pill" style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-            <i data-lucide="bell" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
+            <i data-lucide="bell" style="width: 15px; height: 15px; color: #156347;"></i>
             <span style="color: #64748b; font-weight: 600;">Anomali Hari Ini:</span>
             <strong id="kpiAnomaliVal" style="color: {{ ($anomaliesToday ?? 0) > 0 ? '#dc2626' : '#059669' }};">
               {{ $anomaliesToday ?? 0 }} Insiden
@@ -912,7 +912,7 @@
         <!-- CARD 1: WL_z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_z</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #156347;"></i><span>WL_z</span>
           </div>
           <div class="kpi-value" id="kpiWampVal">-- m/s&sup2;</div>
           <div class="kpi-footer" id="kpiWampFooter">Waveform Sumbu Z</div>
@@ -921,7 +921,7 @@
         <!-- CARD 2: PEAK-TO-PEAK Z -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK Z</span>
+            <i data-lucide="zap" style="width: 16px; height: 16px; color: #156347;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
           <div class="kpi-value" id="kpiP2pVal">-- m/s&sup2;</div>
           <div class="kpi-footer" id="kpiP2pFooter">Amplitudo Puncak Z</div>
@@ -930,7 +930,7 @@
         <!-- CARD 3: WL_y -->
         <div class="kpi-card">
           <div class="kpi-header">
-            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_y</span>
+            <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #156347;"></i><span>WL_y</span>
           </div>
           <div class="kpi-value" id="kpiWampYVal">-- m/s&sup2;</div>
           <div class="kpi-footer" id="kpiWampYFooter">Waveform Sumbu Y</div>
@@ -946,7 +946,7 @@
       <div class="telemetry-card">
         <div class="telemetry-header-bar" style="flex-wrap: wrap; gap: 8px;">
           <div class="telemetry-title" style="display: flex; align-items: center; gap: 8px;">
-            <i data-lucide="shield-check" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; color: #156347;"></i>
             <span>Kondisi Roda Gigi</span>
           </div>
           <div id="classificationLiveStatusBadge" style="font-size: 12.5px; font-weight: 700; background: #ecfdf5; color: #065f46; padding: 4px 12px; border-radius: 8px; box-shadow: 0 0 0 0.5px #10b981 inset; display: flex; align-items: center; gap: 7px;">
@@ -1017,7 +1017,7 @@
         <!-- KOLOM KIRI: DISTRIBUSI PROBABILITAS -->
         <div class="info-card">
           <div class="info-card-header">
-            <i data-lucide="cpu" style="width: 18px; height: 18px; color: #0d8a7c;"></i><span>PROBABILITAS KLASIFIKASI AI</span>
+            <i data-lucide="cpu" style="width: 18px; height: 18px; color: #156347;"></i><span>PROBABILITAS KLASIFIKASI AI</span>
           </div>
 
           <div class="prob-rows-list">
@@ -1073,7 +1073,7 @@
         <div class="info-card">
           <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+              <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #156347;"></i>
               <span>LOG INSIDEN TERAKHIR</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -1699,7 +1699,7 @@
       const timeStr = ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2) + ':' + ('0'+now.getSeconds()).slice(-2);
       const li = document.createElement('li');
       li.className = 'activity-log-item';
-      li.innerHTML = '<span class="bullet-point" style="color: #0d8a7c; font-weight: bold;">&bull;</span><span>' + timeStr + ' - ' + msg + '</span>';
+      li.innerHTML = '<span class="bullet-point" style="color: #156347; font-weight: bold;">&bull;</span><span>' + timeStr + ' - ' + msg + '</span>';
       if (list.firstChild) {
         list.insertBefore(li, list.firstChild);
       } else {

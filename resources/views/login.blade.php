@@ -70,7 +70,7 @@
     }
 
     body {
-      background-color: #f3fbfa;
+      background-color: #eef7f1;
       color: #1e293b;
       overflow-x: hidden;
       width: 100vw;
@@ -101,7 +101,7 @@
       display: flex;
       width: 100%;
       height: 100vh;
-      background-color: #f3fbfa;
+      background-color: #eef7f1;
       position: relative;
     }
 
@@ -113,47 +113,134 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px;
-      background-color: #f3fbfa;
+      padding: 40px 48px;
+      background-color: #eef7f1;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(147, 229, 166, 0.30), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(21, 99, 71, 0.10), transparent 48%),
+        linear-gradient(to right, rgba(21, 99, 71, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 99, 71, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      position: relative;
+      overflow: hidden;
     }
 
     .branding-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 540px;
+      max-width: 560px;
+      width: 100%;
       text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cfe6d8;
+      color: #156347;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(18, 53, 40, 0.05);
+    }
+
+    .brand-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
     }
 
     .brand-logo {
-      width: 440px;
-      max-width: 90%;
+      width: 340px;
+      max-width: 85%;
       height: auto;
       object-fit: contain;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
     }
 
     .brand-tagline {
-      font-size: 20px;
-      font-weight: 700;
-      color: #075049;
-      line-height: 1.5;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: #143328;
+      line-height: 1.55;
       text-align: center;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.15px;
+      margin-bottom: 28px;
+    }
+
+    .brand-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .brand-highlight-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d7eadf;
+      border-radius: 14px;
+      padding: 14px 14px;
+      box-shadow: 0 4px 14px rgba(18, 53, 40, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .brand-highlight-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(18, 53, 40, 0.08);
+    }
+
+    .brand-highlight-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #dff2e6;
+      color: #156347;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-highlight-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #143328;
+      line-height: 1.3;
+    }
+
+    .brand-highlight-desc {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #52685d;
+      line-height: 1.4;
     }
 
     /* ================= RIGHT SIDE (TEAL LOGIN CARD) ================= */
     .right-section {
       flex: 1; /* Sekitar 42% lebar layar */
       height: 100%;
-      background-color: #0d9488;
+      background-color: #123528;
       border-top-left-radius: 32px;
       border-bottom-left-radius: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 50px 70px;
-      box-shadow: -8px 0 24px rgba(13, 148, 136, 0.15);
+      box-shadow: -8px 0 24px rgba(18, 53, 40, 0.15);
     }
 
     .login-form-wrapper {
@@ -175,7 +262,7 @@
       font-family: 'General Sans', sans-serif !important;
       font-weight: 700 !important;
       font-size: 15px;
-      color: #ccfbf1;
+      color: #d7eadf;
       margin-bottom: 30px;
       letter-spacing: 0.2px;
     }
@@ -187,7 +274,7 @@
 
     /* INPUT CARD (WHITE / PALE MINT CONTAINER) */
     .input-card {
-      background: #f3fbfa;
+      background: #eef7f1;
       border-radius: 16px;
       padding: 12px 18px;
       display: flex;
@@ -199,7 +286,7 @@
     }
 
     .input-card:focus-within {
-      box-shadow: 0 0 0 1.5px #03796f inset, 0 4px 14px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 0 0 1.5px #156347 inset, 0 4px 14px rgba(0, 0, 0, 0.08);
       background: #ffffff;
     }
 
@@ -207,7 +294,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #0d9488;
+      color: #123528;
       flex-shrink: 0;
     }
 
@@ -222,7 +309,7 @@
     .input-label {
       font-size: 12.5px;
       font-weight: 700;
-      color: #0d9488;
+      color: #123528;
       letter-spacing: 0.2px;
       line-height: 1.2;
     }
@@ -257,7 +344,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #0d9488;
+      color: #123528;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -267,7 +354,7 @@
     }
 
     .toggle-password-btn:hover {
-      color: #03796f;
+      color: #156347;
       transform: scale(1.1);
     }
 
@@ -309,7 +396,7 @@
     }
 
     .remember-checkbox-input:checked + .custom-checkbox-box {
-      background: #03796f;
+      background: #156347;
     }
 
     .remember-checkbox-input:checked + .custom-checkbox-box::after {
@@ -340,8 +427,8 @@
     .submit-login-btn {
       width: 100%;
       height: 52px;
-      background: #03796f;
-      color: #ffffff;
+      background: #93e5a6;
+      color: #123528;
       border-radius: 14px;
       font-size: 17px;
       font-weight: 700;
@@ -357,7 +444,7 @@
     }
 
     .submit-login-btn:hover {
-      background: #02635a;
+      background: #a8ecba;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
@@ -416,7 +503,13 @@
         display: block !important;
         overflow-x: clip !important;
         overflow-y: auto !important;
-        background: linear-gradient(180deg, #f0fdfa 0%, #e6f7f5 100%) !important;
+        background-color: #eef7f1 !important;
+        background-image:
+          radial-gradient(circle at 18% 12%, rgba(147, 229, 166, 0.30), transparent 45%),
+          radial-gradient(circle at 85% 88%, rgba(21, 99, 71, 0.10), transparent 48%),
+          linear-gradient(to right, rgba(21, 99, 71, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(21, 99, 71, 0.035) 1px, transparent 1px) !important;
+        background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px !important;
       }
 
       .login-container {
@@ -426,8 +519,8 @@
         width: 100% !important;
         height: auto !important;
         min-height: 100dvh !important;
-        padding: max(16px, env(safe-area-inset-top, 0px)) 14px max(20px, env(safe-area-inset-bottom, 0px)) 14px !important;
-        gap: 12px !important;
+        padding: max(18px, env(safe-area-inset-top, 0px)) 14px max(22px, env(safe-area-inset-bottom, 0px)) 14px !important;
+        gap: 14px !important;
         background: transparent !important;
       }
 
@@ -435,24 +528,72 @@
         flex: none !important;
         width: 100% !important;
         height: auto !important;
-        padding: 4px 8px !important;
+        padding: 4px 2px !important;
         background: transparent !important;
       }
 
       .branding-box {
-        max-width: 320px !important;
+        max-width: 400px !important;
+      }
+
+      .brand-pill {
+        display: inline-flex !important;
+        font-size: 9px !important;
+        padding: 4px 10px !important;
+        margin-bottom: 10px !important;
+        gap: 6px !important;
+      }
+
+      .brand-pill-dot {
+        width: 6px !important;
+        height: 6px !important;
       }
 
       .brand-logo {
-        width: 136px !important;
+        width: 148px !important;
         max-width: 44vw !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 8px !important;
       }
 
       .brand-tagline {
         font-size: 11.5px !important;
         line-height: 1.4 !important;
+        margin-bottom: 12px !important;
         text-wrap: balance;
+      }
+
+      .brand-highlights {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-bottom: 2px !important;
+      }
+
+      .brand-highlight-card {
+        padding: 8px 7px !important;
+        border-radius: 10px !important;
+        gap: 4px !important;
+      }
+
+      .brand-highlight-icon {
+        width: 24px !important;
+        height: 24px !important;
+        border-radius: 6px !important;
+      }
+
+      .brand-highlight-icon svg {
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      .brand-highlight-title {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+      }
+
+      .brand-highlight-desc {
+        font-size: 8.5px !important;
+        line-height: 1.3 !important;
       }
 
       .brand-tagline br {
@@ -466,7 +607,7 @@
         height: auto !important;
         border-radius: 20px !important;
         padding: 20px 18px !important;
-        box-shadow: 0 12px 28px rgba(13, 148, 136, 0.20), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+        box-shadow: 0 12px 28px rgba(18, 53, 40, 0.20), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
       }
 
       .login-form-wrapper {
@@ -482,7 +623,7 @@
 
       .login-subtitle {
         font-size: 12px !important;
-        color: #ccfbf1 !important;
+        color: #d7eadf !important;
         margin-bottom: 14px !important;
       }
 
@@ -536,7 +677,7 @@
 
       .admin-note-text {
         font-size: 11px !important;
-        color: #ccfbf1 !important;
+        color: #d7eadf !important;
       }
     }
 
@@ -556,15 +697,45 @@
     <!-- LEFT SIDE: LOGO & TAGLINE -->
     <section class="left-section">
       <div class="branding-box">
+        <div class="brand-pill">
+          <span class="brand-pill-dot"></span>
+          <span>Industrial IoT &bull; Edge Vibration Monitoring</span>
+        </div>
+
         <!-- Logo Bersih Gearsense Transparan -->
         <img src="{{ asset('assets/logo_teal_clean.png') }}" alt="Gearsense Logo" class="brand-logo" onerror="this.src='{{ asset('assets/logo.png') }}'">
         
-        <!-- Tagline 3 Baris Persis Screenshot -->
+        <!-- Tagline 3 Baris -->
         <p class="brand-tagline">
           Pantau kondisi mesin secara real-time,<br>
           deteksi potensi kerusakan lebih awal,<br>
           dan tingkatkan efisiensi operasional
         </p>
+
+        <!-- 3 Highlight Cards -->
+        <div class="brand-highlights">
+          <div class="brand-highlight-card">
+            <div class="brand-highlight-icon">
+              <i data-lucide="cpu" style="width: 17px; height: 17px;"></i>
+            </div>
+            <div class="brand-highlight-title">ESP32 + ADXL345</div>
+            <div class="brand-highlight-desc">Akuisisi sinyal getaran 3-sumbu secara real-time.</div>
+          </div>
+          <div class="brand-highlight-card">
+            <div class="brand-highlight-icon">
+              <i data-lucide="activity" style="width: 17px; height: 17px;"></i>
+            </div>
+            <div class="brand-highlight-title">Random Forest AI</div>
+            <div class="brand-highlight-desc">Klasifikasi kondisi Normal, Scoring, hingga Damaged.</div>
+          </div>
+          <div class="brand-highlight-card">
+            <div class="brand-highlight-icon">
+              <i data-lucide="bell-ring" style="width: 17px; height: 17px;"></i>
+            </div>
+            <div class="brand-highlight-title">Notifikasi Telegram</div>
+            <div class="brand-highlight-desc">Peringatan dini otomatis saat anomali terdeteksi.</div>
+          </div>
+        </div>
       </div>
     </section>
 

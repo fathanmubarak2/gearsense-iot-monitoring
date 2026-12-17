@@ -114,7 +114,7 @@
 
     .section-title {
       font-size: 13.5px;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 12px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -151,8 +151,8 @@
     }
 
     .topbar-pill {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 0.5px #99f6e4 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 0.5px #b7dfc8 inset, 0 2px 8px rgba(0, 0, 0, 0.04);
       padding: 12px 28px;
       border-radius: 14px;
       display: flex;
@@ -196,8 +196,8 @@
 
     /* HERO CARD: STATUS & AI DIAGNOSIS */
     .hero-card {
-      background: #f0fdfa;
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      background: #eef7f1;
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       border-radius: 18px;
       padding: 24px 30px;
     }
@@ -240,8 +240,8 @@
 
     .badge-normal {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset, 0 2px 6px rgba(45, 212, 191, 0.3);
     }
     .badge-normal .indicator-dot {
       background: #115e59;
@@ -258,8 +258,8 @@
 
     .badge-scoring {
       background: #2dd4bf;
-      color: #042f2e;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset;
+      color: #143328;
+      box-shadow: 0 0 0 0.5px #228b63 inset;
     }
     .badge-scoring .indicator-dot {
       background: #facc15;
@@ -299,20 +299,20 @@
     }
 
     .kpi-card {
-      background: #5eead4;
+      background: #93e5a6;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .kpi-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 0 0.5px #0f766e inset, 0 8px 18px rgba(94, 234, 212, 0.35);
+      box-shadow: 0 0 0 0.5px #156347 inset, 0 8px 18px rgba(147, 229, 166, 0.35);
     }
 
     .kpi-header {
@@ -327,7 +327,7 @@
     .kpi-value {
       font-size: 24px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
     }
@@ -335,7 +335,7 @@
     .kpi-footer {
       font-size: 13px;
       font-weight: 700;
-      color: #0f766e;
+      color: #156347;
     }
 
     /* TELEMETRY CARD */
@@ -356,7 +356,7 @@
     .telemetry-title {
       font-size: 15px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       font-family: 'General Sans', sans-serif;
     }
 
@@ -407,7 +407,7 @@
       gap: 10px;
       font-size: 14px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 16px;
       border-bottom: 1px solid #f1f5f9;
       padding-bottom: 12px;
@@ -519,11 +519,11 @@
      * EFEK ELEVASI SHADOW MODERN PADA SETIAP CARD (FRAME)
      * ========================================================================= */
     .hero-card {
-      box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 0 0 1px rgba(183, 223, 200, 0.7) inset, 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .hero-card:hover {
-      box-shadow: 0 0 0 1px rgba(94, 234, 212, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 0 0 1px rgba(147, 229, 166, 1) inset, 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
       transform: translateY(-2px);
     }
 
@@ -737,7 +737,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -748,9 +748,9 @@
           </div>
           <span class="separator">|</span>
           <div class="item" style="gap: 8px;">
-            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #156347;"></i>
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">ESP32:</span>
-            <select id="scopeNodeSelect" onchange="onScopeNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #042f2e; outline: none; cursor: pointer;">
+            <select id="scopeNodeSelect" onchange="onScopeNodeChange()" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #143328; outline: none; cursor: pointer;">
               <option value="ALL">Semua Node</option>
               @foreach(($deviceNodes ?? collect([])) as $dn)
                 <option value="{{ $dn->node_code }}" {{ request('node_code') === $dn->node_code ? 'selected' : '' }}>{{ $dn->node_code }}</option>
@@ -768,7 +768,7 @@
               <span class="indicator-dot" style="background: #94a3b8; box-shadow: none;"></span>
               <span id="streamStatusText">MEMERIKSA KONEKSI SENSOR ESP32...</span>
             </div>
-            <button id="pauseResumeBtn" onclick="toggleStream()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 12px; padding: 8px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button id="pauseResumeBtn" onclick="toggleStream()" style="background: #156347; color: #ffffff; border: none; border-radius: 12px; padding: 8px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="pause" id="pauseResumeIcon" style="width: 16px; height: 16px;"></i>
               <span id="pauseResumeText">Jeda Live Stream</span>
             </button>
@@ -776,18 +776,18 @@
 
           <!-- INDIKATOR TEKNIS AKUISISI -->
           <div class="live-hero-metrics" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; padding: 6px 14px; border-radius: 10px; box-shadow: 0 0 0 1px #ccfbf1 inset; font-size: 13px;">
-              <span style="font-weight: 700; color: #042f2e;">Frekuensi Sampling:</span>
-              <strong id="heroSamplingRateText" style="color: #0d8a7c; font-family: 'JetBrains Mono', monospace;">50 Hz</strong>
+            <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; padding: 6px 14px; border-radius: 10px; box-shadow: 0 0 0 1px #d7eadf inset; font-size: 13px;">
+              <span style="font-weight: 700; color: #143328;">Frekuensi Sampling:</span>
+              <strong id="heroSamplingRateText" style="color: #156347; font-family: 'JetBrains Mono', monospace;">50 Hz</strong>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; padding: 6px 14px; border-radius: 10px; box-shadow: 0 0 0 1px #ccfbf1 inset; font-size: 13px;">
-              <span style="font-weight: 700; color: #042f2e;">Buffer Window:</span>
-              <strong id="heroBufferWindowText" style="color: #0d8a7c; font-family: 'JetBrains Mono', monospace;">50 Sampel / 1.0 Detik</strong>
+            <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; padding: 6px 14px; border-radius: 10px; box-shadow: 0 0 0 1px #d7eadf inset; font-size: 13px;">
+              <span style="font-weight: 700; color: #143328;">Buffer Window:</span>
+              <strong id="heroBufferWindowText" style="color: #156347; font-family: 'JetBrains Mono', monospace;">50 Sampel / 1.0 Detik</strong>
             </div>
           </div>
         </div>
 
-        <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 14px;">
+        <div class="hero-details-list" style="border-top: 1px solid #d7eadf; padding-top: 14px;">
           <div class="hero-details-row">
             <span class="label">Evaluasi Klasifikasi AI :</span>
             <span class="value" id="heroIsoStandard" style="color: #64748b;">STANDBY</span>
@@ -800,7 +800,7 @@
             <span class="label">Waktu Pengujian Sensor :</span>
             <div class="value scope-timer-row" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span class="scope-timer-summary" style="display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <span id="scopeTimerNodeCode" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #ffffff; color: #0d8a7c; padding: 2px 8px; border-radius: 6px; border: 1px solid #99f6e4;">ESP32-GEARSENSE-01</span>
+                <span id="scopeTimerNodeCode" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #ffffff; color: #156347; padding: 2px 8px; border-radius: 6px; border: 1px solid #b7dfc8;">ESP32-GEARSENSE-01</span>
                 <strong id="scopeTimerVal" style="font-family: 'JetBrains Mono', monospace; color: #0f172a;">00j : 00m : 00d</strong>
                 <span id="scopeTimerStatusBadge" style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #f1f5f9; color: #64748b;">STANDBY</span>
               </span>
@@ -818,7 +818,7 @@
       <!-- 3 KPI CARDS FITUR TERPILIH -->
       <div class="kpi-grid kpi-grid-3">
         <!-- CARD 1: WL_z -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
             <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #3b82f6;"></i><span>WL_z</span>
           </div>
@@ -827,7 +827,7 @@
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #065f46;">
             <i data-lucide="zap" style="width: 16px; height: 16px; color: #10b981;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
@@ -836,7 +836,7 @@
         </div>
 
         <!-- CARD 3: WL_y -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
             <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #f59e0b;"></i><span>WL_y</span>
           </div>
@@ -852,21 +852,21 @@
 
       <!-- MAIN CLASSIFICATION STREAM CARD -->
       <div class="telemetry-card live-stream-card" style="padding: 24px 28px;">
-        <div class="live-stream-top" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccfbf1; padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div class="live-stream-top" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d7eadf; padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
           <div class="live-stream-meta" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
             <div id="liveClassMainBadge" style="padding: 10px 24px; border-radius: 12px; font-size: 18px; font-weight: 800; background: #f8fafc; color: #64748b; box-shadow: 0 0 0 1px #cbd5e1 inset; display: flex; align-items: center; gap: 10px; transition: all 0.25s ease;">
               <span id="liveClassMainDot" style="width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; box-shadow: none;"></span>
               <span id="liveClassMainText">STATUS: MENUNGGU DATA SENSOR</span>
             </div>
             <div style="font-size: 13.5px; color: #64748b; font-weight: 600;">
-              <span>Keyakinan AI: <strong id="liveConfidenceVal" style="color: #0d8a7c;">98.4%</strong></span> &bull; 
-              <span>Latensi Inferensi: <strong style="color: #0d8a7c;">&lt; 5 ms</strong></span>
+              <span>Keyakinan AI: <strong id="liveConfidenceVal" style="color: #156347;">98.4%</strong></span> &bull; 
+              <span>Latensi Inferensi: <strong style="color: #156347;">&lt; 5 ms</strong></span>
             </div>
           </div>
 
           <div class="live-stream-node-row" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span style="font-size: 13px; font-weight: 700; color: #042f2e;">Node IoT:</span>
-            <span id="liveNodeCodeBadge" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; background: #f0fdfa; color: #0d8a7c; padding: 4px 10px; border-radius: 8px; border: 1px solid #ccfbf1;">ESP32-GEARSENSE-01</span>
+            <span style="font-size: 13px; font-weight: 700; color: #143328;">Node IoT:</span>
+            <span id="liveNodeCodeBadge" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; background: #eef7f1; color: #156347; padding: 4px 10px; border-radius: 8px; border: 1px solid #d7eadf;">ESP32-GEARSENSE-01</span>
             <span id="liveHeartbeatBadge" style="font-size: 12px; font-weight: 700; color: #065f46; background: #dcfce7; padding: 4px 10px; border-radius: 8px;">Heartbeat: 0s lalu</span>
           </div>
         </div>
@@ -914,13 +914,13 @@
 
       <!-- FULL WIDTH CARD: KRITERIA KLASIFIKASI -->
       <div class="info-card" style="width: 100%; margin-bottom: 20px;">
-        <div class="info-card-header scope-criteria-header" style="justify-content: space-between; align-items: center; border-bottom: 1px solid #ccfbf1; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+        <div class="info-card-header scope-criteria-header" style="justify-content: space-between; align-items: center; border-bottom: 1px solid #d7eadf; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <i data-lucide="award" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
-            <span style="font-size: 15px; font-weight: 700; color: #042f2e;">KRITERIA KLASIFIKASI</span>
+            <i data-lucide="award" style="width: 20px; height: 20px; color: #156347;"></i>
+            <span style="font-size: 15px; font-weight: 700; color: #143328;">KRITERIA KLASIFIKASI</span>
           </div>
           <div class="scope-criteria-badges" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span style="font-size: 12px; color: #0f766e; font-weight: 700; background: #ccfbf1; padding: 4px 12px; border-radius: 8px;">Random Forest (300 Trees)</span>
+            <span style="font-size: 12px; color: #156347; font-weight: 700; background: #d7eadf; padding: 4px 12px; border-radius: 8px;">Random Forest (300 Trees)</span>
             <span style="font-size: 12px; color: #0369a1; font-weight: 700; background: #e0f2fe; padding: 4px 12px; border-radius: 8px;">Edge Inferensi ESP32</span>
           </div>
         </div>
@@ -1119,8 +1119,8 @@
         }
       } else {
         if (btn) {
-          btn.style.background = '#0d8a7c';
-          btn.style.boxShadow = '0 2px 8px rgba(13, 138, 124, 0.25)';
+          btn.style.background = '#156347';
+          btn.style.boxShadow = '0 2px 8px rgba(21, 99, 71, 0.25)';
         }
         if (txt) txt.innerText = 'Jeda Live Stream';
         if (icon) {
@@ -1420,7 +1420,7 @@
         <td style="padding: 11px 14px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1; white-space: nowrap;">${wampZ.toFixed(4)} m/s&sup2;</td>
         <td style="padding: 11px 14px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #059669; white-space: nowrap;">${p2pZ.toFixed(4)} m/s&sup2;</td>
         <td style="padding: 11px 14px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #0369a1; white-space: nowrap;">${wampY.toFixed(4)} m/s&sup2;</td>
-        <td style="padding: 11px 14px; font-weight: 700; color: #0d8a7c; white-space: nowrap;">${fisScore.toFixed(1)}%</td>
+        <td style="padding: 11px 14px; font-weight: 700; color: #156347; white-space: nowrap;">${fisScore.toFixed(1)}%</td>
         <td style="padding: 11px 14px; font-size: 12.5px; white-space: nowrap;">${actionText}</td>
       `;
 

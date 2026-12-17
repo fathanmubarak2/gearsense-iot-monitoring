@@ -43,7 +43,7 @@
     height: auto !important;
     overflow-y: auto !important;
     overflow-x: auto !important;
-    background-color: #f3fbfa !important;
+    background-color: #eef7f1 !important;
   }
 
   .app-container {

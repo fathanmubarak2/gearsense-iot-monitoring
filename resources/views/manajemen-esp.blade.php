@@ -96,7 +96,7 @@
 
     .section-title {
       font-size: 13.5px;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 12px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -157,20 +157,20 @@
     }
 
     .topbar-pill .time-badge {
-      color: #0d8a7c;
+      color: #156347;
       font-weight: 700;
     }
 
     /* HERO PANEL */
     .hero-card {
-      background: linear-gradient(135deg, #0d8a7c 0%, #097266 100%) !important;
+      background: linear-gradient(135deg, #156347 0%, #104d37 100%) !important;
       border-radius: 14px !important;
       padding: 14px 22px !important;
       min-height: 52px !important;
       color: #ffffff !important;
       position: relative !important;
       overflow: hidden !important;
-      box-shadow: 0 4px 16px rgba(13, 138, 124, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
+      box-shadow: 0 4px 16px rgba(21, 99, 71, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
@@ -205,14 +205,14 @@
     }
 
     .kpi-card {
-      background: #f0fdfa;
+      background: #eef7f1;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -232,7 +232,7 @@
     .kpi-value {
       font-size: 24px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 6px;
       letter-spacing: -0.5px;
     }
@@ -240,7 +240,7 @@
     .kpi-footer {
       font-size: 12.5px;
       font-weight: 700;
-      color: #0f766e;
+      color: #156347;
     }
 
     /* TABLE CARD */
@@ -291,13 +291,13 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0d8a7c 0%, #097266 100%);
+      background: linear-gradient(135deg, #156347 0%, #104d37 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(13, 138, 124, 0.25);
+      box-shadow: 0 2px 6px rgba(21, 99, 71, 0.25);
     }
 
     /* ACTION BUTTONS */
@@ -324,15 +324,15 @@
     }
 
     .btn-action-monitor {
-      color: #0d8a7c;
-      border-color: #99f6e4;
-      background: #f0fdfa;
+      color: #156347;
+      border-color: #b7dfc8;
+      background: #eef7f1;
     }
 
     .btn-action-monitor:hover {
-      background: #ccfbf1;
-      border-color: #14b8a6;
-      color: #0f766e;
+      background: #d7eadf;
+      border-color: #228b63;
+      color: #156347;
     }
 
     .btn-action-edit:hover {
@@ -424,7 +424,7 @@
     .modal-title {
       font-size: 16px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -487,8 +487,8 @@
     }
 
     .form-input:focus, .form-select:focus {
-      border-color: #0d8a7c;
-      box-shadow: 0 0 0 3px rgba(13, 138, 124, 0.15);
+      border-color: #156347;
+      box-shadow: 0 0 0 3px rgba(21, 99, 71, 0.15);
     }
 
     .code-snippet-box {
@@ -539,7 +539,7 @@
     .toast-success { border-left: 4px solid #10b981; }
     .toast-warning { border-left: 4px solid #f59e0b; }
     .toast-danger  { border-left: 4px solid #ef4444; }
-    .toast-info    { border-left: 4px solid #0d8a7c; }
+    .toast-info    { border-left: 4px solid #156347; }
 
     /* MOBILE RESPONSIVE: HALAMAN PERANGKAT ESP32 */
     @media (max-width: 992px) {
@@ -835,7 +835,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -853,7 +853,7 @@
           <i data-lucide="cpu"></i>
           <span>PANEL TAMBAH, KURANGI &amp; KELOLA NODE PERANGKAT ESP32</span>
         </div>
-        <div class="esp-hero-subtitle" style="font-size: 12.5px; color: #ccfbf1; font-weight: 600;">
+        <div class="esp-hero-subtitle" style="font-size: 12.5px; color: #d7eadf; font-weight: 600;">
           Mendukung Multi-Node ESP32 + ADXL345
         </div>
       </div>
@@ -870,17 +870,17 @@
       <!-- 4 KPI CARDS -->
       <div class="kpi-grid">
         <!-- CARD 1: TOTAL NODE ESP32 -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
-          <div class="kpi-header" style="color: #042f2e;">
-            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
+          <div class="kpi-header" style="color: #143328;">
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #156347;"></i>
             <span>TOTAL NODE ESP32</span>
           </div>
-          <div class="kpi-value" style="color: #042f2e;" id="kpiTotalNodes">{{ $totalNodes }} Unit</div>
-          <div class="kpi-footer" style="color: #097266;">Terdaftar di Database Sistem</div>
+          <div class="kpi-value" style="color: #143328;" id="kpiTotalNodes">{{ $totalNodes }} Unit</div>
+          <div class="kpi-footer" style="color: #104d37;">Terdaftar di Database Sistem</div>
         </div>
 
         <!-- CARD 2: PERANGKAT ONLINE -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #065f46;">
             <i data-lucide="wifi" style="width: 16px; height: 16px; color: #059669;"></i>
             <span>PERANGKAT ONLINE</span>
@@ -890,7 +890,7 @@
         </div>
 
         <!-- CARD 3: PERANGKAT OFFLINE -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
             <i data-lucide="wifi-off" style="width: 16px; height: 16px; color: #d97706;"></i>
             <span>PERANGKAT OFFLINE</span>
@@ -900,7 +900,7 @@
         </div>
 
         <!-- CARD 4: TOTAL DATA TELEMETRI -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
             <i data-lucide="database" style="width: 16px; height: 16px; color: #0284c7;"></i>
             <span>TOTAL TELEMETRI</span>
@@ -930,7 +930,7 @@
             </div>
 
             <!-- Filter Status -->
-            <select id="espStatusFilter" onchange="filterEspTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
+            <select id="espStatusFilter" onchange="filterEspTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; color: #143328; font-weight: 600; outline: none; cursor: pointer;">
               <option value="ALL">Semua Status Koneksi</option>
               <option value="ONLINE">Online</option>
               <option value="OFFLINE">Offline / Standby</option>
@@ -940,7 +940,7 @@
           <!-- Action Buttons: Kurangi Banyak & Tambah ESP -->
           <div class="esp-toolbar-actions" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <div class="esp-count-label" style="font-size: 13px; color: #64748b; font-weight: 600;">
-              Menampilkan <span id="showingEspCount" style="color: #0d8a7c; font-weight: 700;">{{ $totalNodes }}</span> perangkat
+              Menampilkan <span id="showingEspCount" style="color: #156347; font-weight: 700;">{{ $totalNodes }}</span> perangkat
             </div>
 
             <button type="button" id="btnBulkDeleteEsp" class="esp-bulk-btn" onclick="openBulkDeleteModal()" style="display: none; background: #dc2626; color: #ffffff; border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; align-items: center; gap: 6px; cursor: pointer;">
@@ -948,7 +948,7 @@
               <span>Kurangi Terpilih (<span id="selectedCountLabel">0</span>)</span>
             </button>
 
-            <button type="button" class="esp-add-btn" onclick="openAddEspModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button type="button" class="esp-add-btn" onclick="openAddEspModal()" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
               <span>Tambah ESP32</span>
             </button>
@@ -958,9 +958,9 @@
         <div style="overflow-x: auto;">
           <table id="espTable" style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
             <thead>
-              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
+              <tr style="background: #f1f5f9; color: #143328; border-bottom: 2px solid #cbd5e1;">
                 <th style="padding: 12px 14px; width: 42px; text-align: center; border-top-left-radius: 8px;">
-                  <input type="checkbox" id="selectAllEsp" onclick="toggleSelectAllEsp(this)" title="Pilih Semua" style="width: 16px; height: 16px; cursor: pointer; accent-color: #0d8a7c;">
+                  <input type="checkbox" id="selectAllEsp" onclick="toggleSelectAllEsp(this)" title="Pilih Semua" style="width: 16px; height: 16px; cursor: pointer; accent-color: #156347;">
                 </th>
                 <th style="padding: 12px 14px; font-weight: 700;">Node ESP32 &amp; Unit Mesin</th>
                 <th style="padding: 12px 14px; font-weight: 700;">Sensor &amp; Antarmuka</th>
@@ -991,7 +991,7 @@
                   onmouseout="this.style.background='transparent'"
                 >
                   <td class="esp-td-check" style="padding: 14px; text-align: center;">
-                    <input type="checkbox" class="esp-checkbox" value="{{ $node->id }}" data-code="{{ $node->node_code }}" onchange="updateSelectedCount()" style="width: 16px; height: 16px; cursor: pointer; accent-color: #0d8a7c;">
+                    <input type="checkbox" class="esp-checkbox" value="{{ $node->id }}" data-code="{{ $node->node_code }}" onchange="updateSelectedCount()" style="width: 16px; height: 16px; cursor: pointer; accent-color: #156347;">
                   </td>
 
                   <td class="esp-td-node" style="padding: 14px;">
@@ -1000,7 +1000,7 @@
                         <i data-lucide="cpu" style="width: 18px; height: 18px;"></i>
                       </div>
                       <div style="min-width: 0;">
-                        <div class="esp-node-code" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13.5px; color: #042f2e;">{{ $node->node_code }}</div>
+                        <div class="esp-node-code" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13.5px; color: #143328;">{{ $node->node_code }}</div>
                         <div class="esp-node-name" style="font-size: 12.5px; font-weight: 600; color: #475569;">{{ $node->node_name }}</div>
                       </div>
                     </div>
@@ -1103,7 +1103,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title">
-          <i data-lucide="cpu" id="espModalIcon" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+          <i data-lucide="cpu" id="espModalIcon" style="width: 20px; height: 20px; color: #156347;"></i>
           <span id="espModalTitle">Tambah Perangkat ESP32 Baru</span>
         </div>
         <button class="modal-close-btn" onclick="closeEspModal()">
@@ -1145,7 +1145,7 @@
 
         <div class="modal-footer">
           <button type="button" class="btn-action" onclick="closeEspModal()" style="padding: 9px 18px; font-size: 13.5px;">Batal</button>
-          <button type="submit" id="btnSubmitEsp" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+          <button type="submit" id="btnSubmitEsp" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
             <span id="espSubmitBtnText">Simpan Perangkat ESP32</span>
           </button>
         </div>
@@ -1230,7 +1230,7 @@
     <div class="modal-box" style="width: 620px;">
       <div class="modal-header">
         <div class="modal-title">
-          <i data-lucide="code-2" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+          <i data-lucide="code-2" style="width: 20px; height: 20px; color: #156347;"></i>
           <span>Konfigurasi Kode Arduino untuk <span id="snippetTitleCode">ESP32</span></span>
         </div>
         <button class="modal-close-btn" onclick="closeSnippetModal()">
@@ -1246,7 +1246,7 @@
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn-action" onclick="copySnippetCode()" style="background: #f0fdfa; color: #0d8a7c; border-color: #14b8a6; padding: 9px 16px; font-size: 13px;">
+        <button type="button" class="btn-action" onclick="copySnippetCode()" style="background: #eef7f1; color: #156347; border-color: #228b63; padding: 9px 16px; font-size: 13px;">
           <i data-lucide="copy" style="width: 15px; height: 15px;"></i> Salin Konfigurasi
         </button>
         <button type="button" class="btn-action" onclick="closeSnippetModal()" style="padding: 9px 18px; font-size: 13px;">Tutup</button>

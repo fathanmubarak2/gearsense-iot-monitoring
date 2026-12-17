@@ -113,7 +113,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      color: #0d8a7c;
+      color: #156347;
       font-weight: 700;
     }
 
@@ -165,8 +165,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%);
-      border: 1px solid #99f6e4;
+      background: linear-gradient(135deg, #eef7f1 0%, #e6fffa 100%);
+      border: 1px solid #b7dfc8;
       border-radius: 16px;
       padding: 18px 24px;
       margin-bottom: 22px;
@@ -180,7 +180,7 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: #0d8a7c;
+      background: #156347;
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -190,12 +190,12 @@
     .status-banner-text h4 {
       font-size: 15px;
       font-weight: 700;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 2px;
     }
     .status-banner-text p {
       font-size: 13px;
-      color: #0f766e;
+      color: #156347;
       margin: 0;
     }
 
@@ -232,7 +232,7 @@
       border-radius: 50%;
       box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
-    input:checked + .slider { background-color: #0d8a7c; }
+    input:checked + .slider { background-color: #156347; }
     input:checked + .slider:before { transform: translateX(22px); }
 
     /* 2 COLUMNS GRID */
@@ -267,8 +267,8 @@
       outline: none;
     }
     .form-input:focus {
-      border-color: #0d8a7c;
-      box-shadow: 0 0 0 3px rgba(13, 138, 124, 0.15);
+      border-color: #156347;
+      box-shadow: 0 0 0 3px rgba(21, 99, 71, 0.15);
     }
     .form-help {
       display: block;
@@ -302,7 +302,7 @@
     .checkbox-pill input[type="checkbox"] {
       width: 18px;
       height: 18px;
-      accent-color: #0d8a7c;
+      accent-color: #156347;
       cursor: pointer;
     }
     .checkbox-pill span {
@@ -313,7 +313,7 @@
 
     /* BUTTONS */
     .btn-primary-gs {
-      background: #0d8a7c;
+      background: #156347;
       color: #ffffff;
       border: none;
       border-radius: 10px;
@@ -327,15 +327,15 @@
       transition: all 0.2s ease;
     }
     .btn-primary-gs:hover {
-      background: #0b786c;
+      background: #12563d;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(13, 138, 124, 0.25);
+      box-shadow: 0 4px 12px rgba(21, 99, 71, 0.25);
     }
 
     .btn-outline-gs {
       background: #ffffff;
-      color: #0d8a7c;
-      border: 1px solid #0d8a7c;
+      color: #156347;
+      border: 1px solid #156347;
       border-radius: 10px;
       padding: 10px 20px;
       font-size: 13.5px;
@@ -347,7 +347,7 @@
       transition: all 0.2s ease;
     }
     .btn-outline-gs:hover {
-      background: #f0fdfa;
+      background: #eef7f1;
       transform: translateY(-1px);
     }
 
@@ -371,9 +371,9 @@
     }
 
     .btn-sm-ping {
-      background: #f0fdfa;
-      color: #0d8a7c;
-      border: 1px solid #99f6e4;
+      background: #eef7f1;
+      color: #156347;
+      border: 1px solid #b7dfc8;
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 12px;
@@ -385,7 +385,7 @@
       transition: all 0.15s ease;
     }
     .btn-sm-ping:hover {
-      background: #0d8a7c;
+      background: #156347;
       color: #ffffff;
     }
 
@@ -431,7 +431,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: #0d8a7c;
+      background: #156347;
       color: #ffffff;
       font-weight: 700;
       font-size: 14px;
@@ -479,9 +479,9 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .custom-modal-header {
-      background: #f0fdfa;
+      background: #eef7f1;
       padding: 18px 22px;
-      border-bottom: 1px solid #ccfbf1;
+      border-bottom: 1px solid #d7eadf;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -489,7 +489,7 @@
     .custom-modal-header h5 {
       font-size: 15px;
       font-weight: 700;
-      color: #042f2e;
+      color: #143328;
       margin: 0;
       display: flex;
       align-items: center;
@@ -530,7 +530,7 @@
       font-weight: 600;
       color: #0f172a;
       min-width: 300px;
-      border-left: 4px solid #0d8a7c;
+      border-left: 4px solid #156347;
       transform: translateY(12px);
       opacity: 0;
       transition: all 0.25s ease;
@@ -555,7 +555,7 @@
         width: 100% !important;
         justify-content: space-between !important;
         padding-top: 8px !important;
-        border-top: 1px solid rgba(13, 138, 124, 0.14) !important;
+        border-top: 1px solid rgba(21, 99, 71, 0.14) !important;
       }
 
       #monitoringStatusLabel {
@@ -802,7 +802,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -816,7 +816,7 @@
 
       <!-- SECTION TITLE -->
       <div class="section-title">
-        <i data-lucide="send" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+        <i data-lucide="send" style="width: 18px; height: 18px; color: #156347;"></i>
         <span>PENGATURAN NOTIFIKASI TELEGRAM</span>
       </div>
 
@@ -833,7 +833,7 @@
         </div>
 
         <div class="switch-container">
-          <span id="monitoringStatusLabel" style="font-size: 13.5px; font-weight: 700; color: {{ ($config && $config->status_monitoring) ? '#0d8a7c' : '#64748b' }};">
+          <span id="monitoringStatusLabel" style="font-size: 13.5px; font-weight: 700; color: {{ ($config && $config->status_monitoring) ? '#156347' : '#64748b' }};">
             {{ ($config && $config->status_monitoring) ? 'Notifikasi Aktif' : 'Notifikasi Nonaktif' }}
           </span>
           <label class="switch">
@@ -850,7 +850,7 @@
         <div class="clean-card">
           <div class="clean-card-header">
             <div class="clean-card-title">
-              <i data-lucide="bot" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+              <i data-lucide="bot" style="width: 20px; height: 20px; color: #156347;"></i>
               <span>Akun Bot Telegram</span>
             </div>
           </div>
@@ -916,7 +916,7 @@
         <div class="clean-card">
           <div class="clean-card-header">
             <div class="clean-card-title">
-              <i data-lucide="users" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+              <i data-lucide="users" style="width: 20px; height: 20px; color: #156347;"></i>
               <span>Daftar Penerima Notifikasi</span>
             </div>
             <button type="button" class="btn-primary-gs tg-add-recipient-btn" onclick="openModalAdd()" style="padding: 8px 16px; font-size: 13px;">
@@ -942,11 +942,11 @@
                       <div style="font-weight: 700; color: #0f172a;">{{ $rec->recipient_name }}</div>
                       <div style="font-size: 11px; color: #64748b;">{{ $rec->type === 'GROUP' ? 'Grup Telegram' : 'Akun Pribadi' }}</div>
                     </td>
-                    <td class="tg-rec-chatid" data-label="Chat ID" style="font-family: monospace; font-weight: 700; color: #0d8a7c;">
+                    <td class="tg-rec-chatid" data-label="Chat ID" style="font-family: monospace; font-weight: 700; color: #156347;">
                       {{ $rec->chat_id }}
                     </td>
                     <td class="tg-rec-status" style="text-align: center;">
-                      <span id="badge-mute-{{ $rec->id }}" style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; {{ $rec->is_active ? 'background: #ccfbf1; color: #0f766e;' : 'background: #fee2e2; color: #b91c1c;' }}">
+                      <span id="badge-mute-{{ $rec->id }}" style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; {{ $rec->is_active ? 'background: #d7eadf; color: #156347;' : 'background: #fee2e2; color: #b91c1c;' }}">
                         {{ $rec->is_active ? 'Aktif' : 'Dibisukan' }}
                       </span>
                     </td>
@@ -980,7 +980,7 @@
 
       <!-- KARTU BAWAH: PANDUAN CEPAT 3 LANGKAH -->
       <div class="section-title">
-        <i data-lucide="help-circle" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+        <i data-lucide="help-circle" style="width: 18px; height: 18px; color: #156347;"></i>
         <span>PANDUAN MUDAH MENGHUBUNGKAN TELEGRAM</span>
       </div>
 
@@ -1022,7 +1022,7 @@
     <div class="custom-modal-box">
       <div class="custom-modal-header">
         <h5>
-          <i data-lucide="user-plus" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+          <i data-lucide="user-plus" style="width: 18px; height: 18px; color: #156347;"></i>
           <span>Tambah Penerima Notifikasi</span>
         </h5>
         <button type="button" onclick="closeModalAdd()" style="background: none; border: none; cursor: pointer; color: #64748b;">
@@ -1092,7 +1092,7 @@
       t.className = `toast-gs ${type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : ''}`;
       t.innerHTML = `
         <i data-lucide="${type === 'success' ? 'check-circle' : type === 'error' ? 'alert-circle' : 'info'}" 
-           style="width: 18px; height: 18px; color: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#0d8a7c'}; flex-shrink: 0;"></i>
+           style="width: 18px; height: 18px; color: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#156347'}; flex-shrink: 0;"></i>
         <span>${msg}</span>
       `;
       box.appendChild(t);
@@ -1123,7 +1123,7 @@
       const label = document.getElementById('monitoringStatusLabel');
       if (label) {
         label.textContent = isChecked ? 'Notifikasi Aktif' : 'Notifikasi Nonaktif';
-        label.style.color = isChecked ? '#0d8a7c' : '#64748b';
+        label.style.color = isChecked ? '#156347' : '#64748b';
       }
       saveConfig(false);
     }
@@ -1242,8 +1242,8 @@
           const icon = document.getElementById(`icon-mute-${id}`);
           if (badge) {
             badge.textContent = data.is_active ? 'Aktif' : 'Dibisukan';
-            badge.style.background = data.is_active ? '#ccfbf1' : '#fee2e2';
-            badge.style.color = data.is_active ? '#0f766e' : '#b91c1c';
+            badge.style.background = data.is_active ? '#d7eadf' : '#fee2e2';
+            badge.style.color = data.is_active ? '#156347' : '#b91c1c';
           }
           if (icon) {
             icon.setAttribute('data-lucide', data.is_active ? 'bell' : 'bell-off');

@@ -120,7 +120,7 @@
 
     .section-title {
       font-size: 13.5px;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 12px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -182,21 +182,21 @@
     }
 
     .topbar-pill .time-badge {
-      color: #0d8a7c;
+      color: #156347;
       font-weight: 700;
       font-family: 'General Sans', sans-serif;
     }
 
     /* ================= HERO PANEL BANNER (PENGATURAN PENGGUNA: PRESISI SEMPURNA) ================= */
     .hero-card {
-      background: linear-gradient(135deg, #0d8a7c 0%, #097266 100%) !important;
+      background: linear-gradient(135deg, #156347 0%, #104d37 100%) !important;
       border-radius: 14px !important;
       padding: 14px 22px !important;
       min-height: 52px !important;
       color: #ffffff !important;
       position: relative !important;
       overflow: hidden !important;
-      box-shadow: 0 4px 16px rgba(13, 138, 124, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
+      box-shadow: 0 4px 16px rgba(21, 99, 71, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.15) inset !important;
       display: flex !important;
       align-items: center !important;
       justify-content: flex-start !important;
@@ -251,20 +251,20 @@
     }
 
     .kpi-card {
-      background: #f0fdfa;
+      background: #eef7f1;
       border-radius: 16px;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .kpi-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 0 0.5px #0f766e inset, 0 8px 18px rgba(94, 234, 212, 0.35);
+      box-shadow: 0 0 0 0.5px #156347 inset, 0 8px 18px rgba(147, 229, 166, 0.35);
     }
 
     .kpi-header {
@@ -279,7 +279,7 @@
     .kpi-value {
       font-size: 24px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
     }
@@ -287,7 +287,7 @@
     .kpi-footer {
       font-size: 13px;
       font-weight: 700;
-      color: #0f766e;
+      color: #156347;
     }
 
     /* TELEMETRY CARD */
@@ -315,7 +315,7 @@
     .telemetry-title {
       font-size: 15px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       font-family: 'General Sans', sans-serif;
       display: flex;
       align-items: center;
@@ -339,7 +339,7 @@
     .info-card-header {
       font-size: 14.5px;
       font-weight: 700 !important;
-      color: #042f2e;
+      color: #143328;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
@@ -380,13 +380,13 @@
     }
 
     .role-badge-operator {
-      background: #ccfbf1;
-      color: #0d8a7c;
+      background: #d7eadf;
+      color: #156347;
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 11.5px;
       font-weight: 700;
-      box-shadow: 0 0 0 0.5px #14b8a6 inset;
+      box-shadow: 0 0 0 0.5px #228b63 inset;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -457,7 +457,7 @@
       background: #f8fafc;
       font-size: 12.5px;
       line-height: 1.45;
-      border-left: 3px solid #0d8a7c;
+      border-left: 3px solid #156347;
     }
 
     /* MODAL STYLES */
@@ -528,7 +528,7 @@
     .modal-title {
       font-size: 16px;
       font-weight: 800;
-      color: #042f2e;
+      color: #143328;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -593,8 +593,8 @@
     }
 
     .form-input:focus, .form-select:focus {
-      border-color: #0d8a7c;
-      box-shadow: 0 0 0 3px rgba(13, 138, 124, 0.15);
+      border-color: #156347;
+      box-shadow: 0 0 0 3px rgba(21, 99, 71, 0.15);
     }
 
     /* TOAST */
@@ -632,7 +632,7 @@
 
     .toast-success { border-left: 4px solid #10b981; }
     .toast-warning { border-left: 4px solid #f59e0b; }
-    .toast-info { border-left: 4px solid #0d8a7c; }
+    .toast-info { border-left: 4px solid #156347; }
 
     @media (max-width: 992px) {
       .hero-card {
@@ -740,7 +740,7 @@
           <span class="separator">|</span>
           <div class="item" style="gap: 6px;">
             <span style="font-size: 13px; color: #64748b; font-weight: 600;">Role:</span>
-            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #0d8a7c; color: #ffffff; letter-spacing: 0.3px;">
+            <span style="font-size: 12px; padding: 3px 12px; border-radius: 6px; font-weight: 700; background: #156347; color: #ffffff; letter-spacing: 0.3px;">
               {{ $isAdmin ? 'Admin' : 'User' }}
             </span>
           </div>
@@ -768,17 +768,17 @@
       <!-- 4 KPI CARDS (DENGAN 2 ROLE) -->
       <div class="kpi-grid">
         <!-- CARD 1: TOTAL PENGGUNA -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
-          <div class="kpi-header" style="color: #042f2e;">
-            <i data-lucide="users" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #228b63 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
+          <div class="kpi-header" style="color: #143328;">
+            <i data-lucide="users" style="width: 16px; height: 16px; color: #156347;"></i>
             <span>TOTAL PENGGUNA</span>
           </div>
-          <div class="kpi-value" style="color: #042f2e;" id="kpiTotalUsers">{{ $totalUsers ?: 6 }} Pengguna</div>
-          <div class="kpi-footer" style="color: #097266;">Admin &amp; Operator</div>
+          <div class="kpi-value" style="color: #143328;" id="kpiTotalUsers">{{ $totalUsers ?: 6 }} Pengguna</div>
+          <div class="kpi-footer" style="color: #104d37;">Admin &amp; Operator</div>
         </div>
 
         <!-- CARD 2: ADMINISTRATOR -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #6366f1 inset, 0 8px 20px -2px rgba(99, 102, 241, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #6366f1 inset, 0 8px 20px -2px rgba(99, 102, 241, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #3730a3;">
             <i data-lucide="shield" style="width: 16px; height: 16px; color: #4f46e5;"></i>
             <span>ADMINISTRATOR</span>
@@ -788,17 +788,17 @@
         </div>
 
         <!-- CARD 3: OPERATOR -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0d8a7c inset, 0 8px 20px -2px rgba(13, 138, 124, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #156347 inset, 0 8px 20px -2px rgba(21, 99, 71, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #065f46;">
-            <i data-lucide="activity" style="width: 16px; height: 16px; color: #0d8a7c;"></i>
+            <i data-lucide="activity" style="width: 16px; height: 16px; color: #156347;"></i>
             <span>OPERATOR</span>
           </div>
           <div class="kpi-value" style="color: #065f46;" id="kpiStaffCount">{{ $operatorCount ?: 3 }} Akun</div>
-          <div class="kpi-footer" style="color: #0d8a7c;">Akses Monitoring</div>
+          <div class="kpi-footer" style="color: #156347;">Akses Monitoring</div>
         </div>
 
         <!-- CARD 4: STATUS AKTIF -->
-        <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
+        <div class="kpi-card" style="background: #eef7f1; box-shadow: 0 0 0 1px #059669 inset, 0 8px 20px -2px rgba(5, 150, 105, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #065f46;">
             <i data-lucide="check-circle-2" style="width: 16px; height: 16px; color: #059669;"></i>
             <span>STATUS AKTIF</span>
@@ -825,14 +825,14 @@
             </div>
 
             <!-- Role Filter Select (HANYA 2 ROLE) -->
-            <select id="roleFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
+            <select id="roleFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #143328; font-weight: 600; outline: none; cursor: pointer;">
               <option value="ALL">Semua Peran</option>
               <option value="ADMINISTRATOR">Administrator</option>
               <option value="OPERATOR">Operator</option>
             </select>
 
             <!-- Status Filter Select -->
-            <select id="statusFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
+            <select id="statusFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #143328; font-weight: 600; outline: none; cursor: pointer;">
               <option value="ALL">Semua Status</option>
               <option value="AKTIF">Aktif</option>
               <option value="NONAKTIF">Nonaktif</option>
@@ -842,9 +842,9 @@
           <!-- Tombol Tambah Pengguna -->
           <div class="users-toolbar-actions" style="display: flex; align-items: center; gap: 14px;">
             <div style="font-size: 12.5px; color: #64748b; font-weight: 600;">
-              <span id="showingUsersCount" style="color: #0d8a7c; font-weight: 700;">{{ $totalUsers }}</span> / <span id="totalUsersCountText" style="font-weight: 700; color: #0f172a;">{{ $totalUsers }}</span> akun
+              <span id="showingUsersCount" style="color: #156347; font-weight: 700;">{{ $totalUsers }}</span> / <span id="totalUsersCountText" style="font-weight: 700; color: #0f172a;">{{ $totalUsers }}</span> akun
             </div>
-            <button type="button" class="users-add-btn" onclick="openAddUserModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s ease;">
+            <button type="button" class="users-add-btn" onclick="openAddUserModal()" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s ease;">
               <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i> Tambah Pengguna
             </button>
           </div>
@@ -854,7 +854,7 @@
         <div role="region" tabindex="0" aria-label="Tabel Daftar Pengguna" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
           <table id="usersTable" style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; text-align: left;">
             <thead>
-              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
+              <tr style="background: #f1f5f9; color: #143328; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
                 <th style="padding: 12px 14px; font-weight: 700; border-top-left-radius: 8px; white-space: nowrap;">ID</th>
                 <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap;">Nama Lengkap</th>
                 <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap;">Username</th>
@@ -876,7 +876,7 @@
 
                   $initials = strtoupper(substr($nameParts[0] ?? 'U', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
 
-                  $avatarColors = ['#0d8a7c', '#097266', '#0f766e', '#0284c7', '#3730a3', '#059669'];
+                  $avatarColors = ['#156347', '#104d37', '#156347', '#0284c7', '#3730a3', '#059669'];
 
                   $colorBg = $avatarColors[$user->id % count($avatarColors)];
 
@@ -886,7 +886,7 @@
 
                 <tr id="row-usr-{{ $user->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;" data-role="{{ $user->role }}" data-status="{{ $user->status }}">
 
-                  <td style="padding: 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">{{ $userCode }}</td>
+                  <td style="padding: 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #156347;">{{ $userCode }}</td>
 
                   <td style="padding: 14px;">
 
@@ -924,7 +924,7 @@
 
                     @if($user->status === 'AKTIF')
 
-                      <span class="status-badge-cell" style="background: #ccfbf1; color: #0d8a7c; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px #14b8a6 inset; display: inline-flex; align-items: center; gap: 5px;">
+                      <span class="status-badge-cell" style="background: #d7eadf; color: #156347; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px #228b63 inset; display: inline-flex; align-items: center; gap: 5px;">
 
                         <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span> AKTIF
 
@@ -1000,7 +1000,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title">
-          <i data-lucide="user-plus" id="modalHeaderIcon" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
+          <i data-lucide="user-plus" id="modalHeaderIcon" style="width: 20px; height: 20px; color: #156347;"></i>
           <span id="modalHeaderTitle">Tambah Pengguna Baru</span>
         </div>
         <button class="modal-close-btn" onclick="closeUserModal()">
@@ -1055,7 +1055,7 @@
 
         <div class="modal-footer">
           <button type="button" class="btn-action" onclick="closeUserModal()" style="padding: 9px 18px; font-size: 13.5px;">Batal</button>
-          <button type="submit" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background 0.15s ease;">
+          <button type="submit" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background 0.15s ease;">
             <span id="formSubmitBtnText">Simpan Pengguna</span>
           </button>
         </div>
@@ -1182,7 +1182,7 @@
       if (type === 'warning') iconName = 'alert-triangle';
 
       toast.innerHTML = `
-        <i data-lucide="${iconName}" style="width: 18px; height: 18px; flex-shrink: 0; color: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#0d8a7c'};"></i>
+        <i data-lucide="${iconName}" style="width: 18px; height: 18px; flex-shrink: 0; color: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#156347'};"></i>
         <div style="flex-grow: 1;">${message}</div>
       `;
 
@@ -1293,9 +1293,9 @@
           const statusCell = row.querySelector('.status-badge-cell');
           if (statusCell) {
             if (newStatus === 'AKTIF') {
-              statusCell.style.background = '#ccfbf1';
-              statusCell.style.color = '#0d8a7c';
-              statusCell.style.boxShadow = '0 0 0 0.5px #14b8a6 inset';
+              statusCell.style.background = '#d7eadf';
+              statusCell.style.color = '#156347';
+              statusCell.style.boxShadow = '0 0 0 0.5px #228b63 inset';
               statusCell.innerHTML = '<span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span> AKTIF';
             } else {
               statusCell.style.background = '#fee2e2';
@@ -1485,7 +1485,7 @@
       const li = document.createElement('li');
       li.className = 'activity-log-item';
       li.innerHTML = `
-        <i data-lucide="shield-check" style="width: 17px; height: 17px; color: #0d8a7c; flex-shrink: 0; margin-top: 2px;"></i>
+        <i data-lucide="shield-check" style="width: 17px; height: 17px; color: #156347; flex-shrink: 0; margin-top: 2px;"></i>
         <div style="flex-grow: 1;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span style="font-weight: 700; color: #0f172a;">Aktivitas Keamanan RBAC</span>

@@ -8,7 +8,7 @@
     height: 100vh !important;
     position: sticky !important;
     top: 0 !important;
-    background-color: #0d8a7c !important;
+    background-color: #123528 !important;
     padding: 24px 0 !important;
     display: flex !important;
     flex-direction: column !important;
@@ -39,7 +39,7 @@
     left: calc(100% + 14px) !important;
     width: 44px !important;
     height: 48px !important;
-    background-color: #0b786c !important;
+    background-color: #1a4737 !important;
     border-radius: 12px !important;
     border: none !important;
     display: flex !important;
@@ -55,7 +55,7 @@
   }
 
   .sidebar-floating-toggle:hover {
-    background-color: #086358 !important;
+    background-color: #235a46 !important;
     transform: translateY(-50%) scale(1.08) !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22) !important;
   }
@@ -95,7 +95,7 @@
   /* PROFIL ADMIN */
   .sidebar .admin-profile-box {
     width: 244px !important;
-    background: #097266 !important;
+    background: #1a4737 !important;
     box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.2) inset !important;
     padding: 12px 16px !important;
     border-radius: 14px !important;
@@ -113,7 +113,7 @@
   .sidebar .admin-sub-title {
     font-size: 13.5px !important;
     font-weight: 600 !important;
-    color: #ccfbf1 !important;
+    color: #d7eadf !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -169,6 +169,7 @@
     max-height: 52px !important;
     object-fit: contain !important;
     margin: 0 auto !important;
+    filter: brightness(0) invert(1) !important;
   }
 
   .sidebar .logo-icon-only {
@@ -176,6 +177,7 @@
     width: 44px !important;
     height: 44px !important;
     object-fit: contain !important;
+    filter: brightness(0) invert(1) !important;
   }
 
   .sidebar.collapsed .brand-logo-container {
@@ -304,7 +306,7 @@
   }
 
   .sidebar:not(.collapsed) .nav-item.active {
-    background: #097266 !important;
+    background: #1a4737 !important;
     box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.2) inset !important;
     color: #ffffff !important;
   }
@@ -373,7 +375,7 @@
   }
 
   .sidebar.collapsed .nav-item.active {
-    background: #097266 !important;
+    background: #1a4737 !important;
     box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.2) inset !important;
     color: #ffffff !important;
   }
@@ -461,7 +463,7 @@
     align-items: center !important;
     padding: 12px 0 16px 0 !important;
     margin-top: auto !important;
-    background-color: #0d8a7c !important;
+    background-color: #123528 !important;
     z-index: 50 !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
@@ -501,7 +503,7 @@
       align-items: center !important;
       justify-content: space-between !important;
       width: 100% !important;
-      background: #0d8a7c !important;
+      background: #123528 !important;
       color: #ffffff !important;
       padding: 7px 12px !important;
       padding-top: max(7px, env(safe-area-inset-top, 7px)) !important;
@@ -512,7 +514,7 @@
       left: 0 !important;
       right: 0 !important;
       z-index: 99990 !important;
-      box-shadow: 0 3px 12px rgba(13, 138, 124, 0.24) !important;
+      box-shadow: 0 3px 12px rgba(21, 99, 71, 0.24) !important;
       flex-shrink: 0 !important;
     }
 
@@ -547,6 +549,7 @@
       height: 22px !important;
       width: auto !important;
       object-fit: contain !important;
+      filter: brightness(0) invert(1) !important;
     }
 
     .gs-mobile-role-badge {
@@ -950,7 +953,7 @@
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'gearsenseTopProgress';
-      bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#0d8a7c,#14b8a6,#5eead4);z-index:99999999;transition:width 0.22s ease, opacity 0.2s ease;box-shadow:0 0 10px rgba(20,184,166,0.8);';
+      bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#156347,#228b63,#93e5a6);z-index:99999999;transition:width 0.22s ease, opacity 0.2s ease;box-shadow:0 0 10px rgba(20,184,166,0.8);';
       document.body.appendChild(bar);
     }
     bar.style.opacity = '1';
