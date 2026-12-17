@@ -233,7 +233,7 @@
   "PERANGKAT OFFLINE": "OFFLINE DEVICES",
   "Tidak Ada Aliran Data Saat Ini": "No Data Stream Currently",
   "TOTAL TELEMETRI": "TOTAL TELEMETRY",
-  "Akumulasi Seluruh Node ESP32": "Accumulated Across All ESP32 Nodes",
+  "Akumulasi Seluruh Node ESP32": "Across All ESP32 Nodes",
   "DAFTAR PERANGKAT NODE ESP32 TERDAFTAR": "REGISTERED ESP32 DEVICE NODES LIST",
   "Cari kode node, nama unit, atau IP...": "Search node code, unit name, or IP...",
   "Semua Status Koneksi": "All Connection Statuses",
@@ -415,6 +415,9 @@
   "Tidak Memiliki Izin Akses": "Access Permission Denied",
   "Halaman atau tindakan ini hanya dapat diakses oleh Administrator.": "This page or action can only be accessed by an Administrator.",
   "Kembali ke Dashboard": "Back to Dashboard",
+  "PERINGATAN PENGHAPUSAN DATA TELEMETRI!": "TELEMETRY DATA DELETION WARNING!",
+  "Anda akan menghapus data getaran dari database secara permanen:": "You are about to permanently delete vibration data from the database:",
+  "Apakah Anda yakin ingin melanjutkan tindakan ini? Data yang terhapus tidak dapat dipulihkan.": "Are you sure you want to continue? Deleted data cannot be recovered.",
   "Konfirmasi Hapus Akun": "Confirm Account Deletion",
   "Hapus Akun": "Delete Account"
 }

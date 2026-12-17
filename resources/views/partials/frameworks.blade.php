@@ -2,6 +2,19 @@
      GEARSENSE - FRAMEWORK INTEGRATION: BOOTSTRAP 5 ONLY
      ========================================================================= -->
 
+<!-- 0. SITE ICON / FAVICON & SOCIAL PREVIEW (GOOGLE SEARCH, BROWSER TAB, SHARE) -->
+<link rel="icon" type="image/png" sizes="any" href="{{ asset('assets/logo_icon.png') }}">
+<link rel="shortcut icon" type="image/png" href="{{ asset('assets/logo_icon.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('assets/logo_icon.png') }}">
+<meta name="theme-color" content="#123528">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gearsense Monitoring">
+<meta property="og:title" content="Gearsense - IoT Vibration Monitoring">
+<meta property="og:description" content="Real-time conveyor gear vibration monitoring & AI condition classification.">
+<meta property="og:image" content="{{ asset('assets/logo_teal_clean.png') }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="{{ asset('assets/logo_teal_clean.png') }}">
+
 <!-- 1. BOOTSTRAP 5.3.3 (CSS & JS BUNDLE WITH POPPER.JS) -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
@@ -336,8 +349,9 @@
     }
 
     .kpi-footer {
-      font-size: 9.5px !important;
+      font-size: clamp(8px, 2.2vw, 9px) !important;
       line-height: 1.2 !important;
+      text-align: center !important;
     }
 
     .kpi-grid-3 .kpi-footer,
@@ -610,6 +624,13 @@
           .replace(/^•\s*Waktu:\s*(.+)$/i, '• Time: $1')
           .replace(/^•\s*Node Sensor:\s*(.+)$/i, '• Sensor Node: $1')
           .replace(/^•\s*Hasil Diagnosis AI \(Random Forest\):\s*(.+)$/i, '• AI Diagnosis Result (Random Forest): $1')
+          .replace(/^•\s*Node ESP32:\s*SEMUA NODE ESP32$/i, '• ESP32 Node: ALL ESP32 NODES')
+          .replace(/^•\s*Node ESP32:\s*(.+)$/i, '• ESP32 Node: $1')
+          .replace(/^•\s*Cakupan Waktu:\s*SEMUA TANGGAL$/i, '• Time Range: ALL DATES')
+          .replace(/^•\s*Cakupan Waktu:\s*(.+?)\s+s\/d\s+(.+)$/i, '• Time Range: $1 to $2')
+          .replace(/^•\s*Cakupan Waktu:\s*(.+)$/i, '• Time Range: $1')
+          .replace(/^•\s*Kategori Kondisi:\s*SEMUA JENIS DATA$/i, '• Condition Category: ALL DATA TYPES')
+          .replace(/^•\s*Kategori Kondisi:\s*(.+)$/i, '• Condition Category: $1')
           .replace(/^•\s*Sumber Data:\s*Database Riil MySQL Gearsense$/i, '• Data Source: Gearsense MySQL Real Database')
           .replace(/\bMei\b/g, 'May')
           .replace(/\bAgu\b/g, 'Aug')
@@ -684,12 +705,50 @@
       }
     }
 
+    function restoreScrollAfterLangSwitch() {
+      try {
+        const raw = sessionStorage.getItem('gs_restore_scroll');
+        if (!raw) return;
+        sessionStorage.removeItem('gs_restore_scroll');
+        const saved = JSON.parse(raw);
+        if (!saved || saved.path !== window.location.pathname) return;
+
+        const applyScroll = () => {
+          const mc = document.querySelector('.main-content');
+          if (mc && typeof saved.mainTop === 'number' && saved.mainTop > 0) {
+            mc.scrollTop = saved.mainTop;
+          }
+          if (typeof saved.winY === 'number' && saved.winY > 0) {
+            window.scrollTo(0, saved.winY);
+          }
+        };
+
+        applyScroll();
+        requestAnimationFrame(applyScroll);
+        setTimeout(applyScroll, 60);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', function(e) {
+      const langLink = e.target && e.target.closest ? e.target.closest('.gs-lang-btn, .login-lang-btn') : null;
+      if (!langLink) return;
+      try {
+        const mc = document.querySelector('.main-content');
+        sessionStorage.setItem('gs_restore_scroll', JSON.stringify({
+          path: window.location.pathname,
+          mainTop: mc ? mc.scrollTop : 0,
+          winY: window.scrollY || window.pageYOffset || 0
+        }));
+      } catch (err) {}
+    }, true);
+
     function initTranslator() {
       if (document.title) {
         const nextTitle = translateText(document.title);
         if (nextTitle !== document.title) document.title = nextTitle;
       }
       translateNode(document.body);
+      restoreScrollAfterLangSwitch();
       const observer = new MutationObserver((mutations) => {
         for (const m of mutations) {
           if (m.type === 'characterData') {

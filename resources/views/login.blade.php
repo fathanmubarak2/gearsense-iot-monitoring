@@ -494,24 +494,28 @@
       font-weight: 700 !important;
     }
 
-    .login-lang-switcher {
+    .login-lang-wrap {
       position: fixed;
       top: 18px;
       right: 22px;
       z-index: 9997;
+      display: flex;
+      justify-content: center;
+    }
+
+    .login-lang-switcher {
       display: inline-flex;
       align-items: center;
-      background: rgba(18, 53, 40, 0.88);
-      border: 1px solid rgba(147, 229, 166, 0.30);
-      backdrop-filter: blur(6px);
+      background: #123528;
+      border: 1px solid rgba(147, 229, 166, 0.35);
       border-radius: 10px;
       padding: 3px;
       gap: 3px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 4px 14px rgba(18, 53, 40, 0.18);
     }
 
     .login-lang-btn {
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 7px;
       font-size: 11.5px;
       font-weight: 800;
@@ -519,6 +523,10 @@
       color: rgba(255, 255, 255, 0.82);
       text-decoration: none;
       transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .login-lang-btn:hover {
@@ -764,9 +772,22 @@
         display: none;
       }
 
-      .login-lang-switcher {
-        top: max(12px, env(safe-area-inset-top, 12px));
-        right: 12px;
+      .login-lang-wrap {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        margin-top: 10px !important;
+        z-index: 10 !important;
+      }
+
+      .login-lang-btn {
+        padding: 7px 15px !important;
+        font-size: 12px !important;
       }
 
       body.mobile-login-popup-open .mobile-popup-close-btn {
@@ -801,10 +822,6 @@
   @php
     $activeLocale = app()->getLocale();
   @endphp
-  <div class="login-lang-switcher" aria-label="{{ __('Pilih Bahasa') }}">
-    <a href="{{ route('locale.switch', 'id') }}" class="login-lang-btn {{ $activeLocale === 'id' ? 'active' : '' }}">ID</a>
-    <a href="{{ route('locale.switch', 'en') }}" class="login-lang-btn {{ $activeLocale === 'en' ? 'active' : '' }}">EN</a>
-  </div>
 
   <div id="mobileLoginBackdrop" onclick="closeMobileLoginPopup()"></div>
 
@@ -945,6 +962,13 @@
 
       </div>
     </section>
+
+    <div class="login-lang-wrap">
+      <div class="login-lang-switcher" aria-label="{{ __('Pilih Bahasa') }}">
+        <a href="{{ route('locale.switch', 'id') }}" class="login-lang-btn {{ $activeLocale === 'id' ? 'active' : '' }}">ID</a>
+        <a href="{{ route('locale.switch', 'en') }}" class="login-lang-btn {{ $activeLocale === 'en' ? 'active' : '' }}">EN</a>
+      </div>
+    </div>
 
   </div>
 
