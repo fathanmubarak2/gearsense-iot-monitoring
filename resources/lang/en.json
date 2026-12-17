@@ -418,6 +418,12 @@
   "PERINGATAN PENGHAPUSAN DATA TELEMETRI!": "TELEMETRY DATA DELETION WARNING!",
   "Anda akan menghapus data getaran dari database secara permanen:": "You are about to permanently delete vibration data from the database:",
   "Apakah Anda yakin ingin melanjutkan tindakan ini? Data yang terhapus tidak dapat dipulihkan.": "Are you sure you want to continue? Deleted data cannot be recovered.",
+  "STOP KONVEYOR!": "STOP CONVEYOR!",
+  "Ganti modul roda gigi segera.": "Replace gear module immediately.",
+  "Peringatan Keausan:": "Wear Warning:",
+  "Bersihkan debris & pelumasan NLGI #2.": "Clean debris & re-lubricate with NLGI #2.",
+  "Operasi Optimal:": "Optimal Operation:",
+  "Tidak diperlukan tindakan korektif.": "No corrective action required.",
   "Konfirmasi Hapus Akun": "Confirm Account Deletion",
   "Hapus Akun": "Delete Account"
 }

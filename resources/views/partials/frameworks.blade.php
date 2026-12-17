@@ -588,7 +588,7 @@
           .replace(/^(\d+)\s+Pengguna$/i, '$1 Users')
           .replace(/^Halaman\s+(\d+)\s+dari\s+(\d+)$/i, 'Page $1 of $2')
           .replace(/^Halaman\s+(\d+)$/i, 'Page $1')
-          .replace(/^Heartbeat:\s*(\d+s)\s+lalu$/i, 'Heartbeat: $1 ago')
+          .replace(/^Heartbeat:\s*([\d.,]+s)\s+lalu$/i, 'Heartbeat: $1 ago')
           .replace(/^Menampilkan\s+(\d+)\s+perangkat$/i, 'Showing $1 devices')
           .replace(/Real-Time\s*•\s*Baru Saja\s*WIB/i, 'Real-Time • Just Now WIB')
           .replace(/Sistem Gearsense aktif\s*•\s*Transmisi beroperasi optimal tanpa insiden/i, 'Gearsense system active • Transmission operating optimally with no incidents')
@@ -640,7 +640,7 @@
         replaced = normalized
           .replace(/^(\d+)\s+OPEN$/i, '$1 TERBUKA')
           .replace(/Real-Time\s*•/i, 'Waktu Nyata •')
-          .replace(/^Heartbeat:\s*(\d+s)\s+lalu$/i, 'Sinyal: $1 lalu')
+          .replace(/^Heartbeat:\s*([\d.,]+s)\s+lalu$/i, 'Sinyal: $1 lalu')
           .replace(/^Heartbeat:\s*Terputus$/i, 'Sinyal: Terputus');
       }
 
