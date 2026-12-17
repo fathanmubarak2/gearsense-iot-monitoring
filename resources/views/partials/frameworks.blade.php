@@ -3,9 +3,9 @@
      ========================================================================= -->
 
 <!-- 0. SITE ICON / FAVICON & SOCIAL PREVIEW (GOOGLE SEARCH, BROWSER TAB, SHARE) -->
-<link rel="icon" type="image/png" sizes="any" href="{{ asset('assets/logo_icon.png') }}">
-<link rel="shortcut icon" type="image/png" href="{{ asset('assets/logo_icon.png') }}">
-<link rel="apple-touch-icon" href="{{ asset('assets/logo_icon.png') }}">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('assets/favicon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('assets/favicon-192.png') }}">
 <meta name="theme-color" content="#123528">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gearsense Monitoring">
