@@ -540,6 +540,281 @@
     .toast-warning { border-left: 4px solid #f59e0b; }
     .toast-danger  { border-left: 4px solid #ef4444; }
     .toast-info    { border-left: 4px solid #0d8a7c; }
+
+    /* MOBILE RESPONSIVE: HALAMAN PERANGKAT ESP32 */
+    @media (max-width: 992px) {
+      .hero-card {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        padding: 12px 14px !important;
+      }
+
+      .hero-header {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-bottom: 0 !important;
+        font-size: 11.5px !important;
+        line-height: 1.3 !important;
+        width: 100% !important;
+      }
+
+      .hero-header svg {
+        width: 20px !important;
+        height: 20px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .hero-header span {
+        min-width: 0 !important;
+      }
+
+      .esp-hero-subtitle {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+      }
+
+      .esp-toolbar {
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .esp-filter-controls {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+      }
+
+      .esp-search-wrap {
+        width: 100% !important;
+      }
+
+      #espSearchInput {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 12px !important;
+        padding: 8px 12px 8px 34px !important;
+      }
+
+      #espStatusFilter {
+        width: 100% !important;
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+      }
+
+      .esp-toolbar-actions {
+        width: 100% !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .esp-count-label {
+        font-size: 11.5px !important;
+      }
+
+      .esp-add-btn,
+      .esp-bulk-btn {
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+        min-height: 36px !important;
+      }
+
+      .esp-endpoint-footer {
+        font-size: 11.5px !important;
+        line-height: 1.5 !important;
+      }
+
+      .esp-endpoint-footer > div {
+        align-items: flex-start !important;
+      }
+
+      .esp-endpoint-footer code {
+        font-size: 10.5px !important;
+        word-break: break-all !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #espTable,
+      #espTable tbody {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      #espTable thead {
+        display: none !important;
+      }
+
+      #espTable .esp-row {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto !important;
+        gap: 8px 10px !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 14px !important;
+        padding: 12px !important;
+        margin-bottom: 12px !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      }
+
+      #espTable .esp-row:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      #espTable .esp-td-check {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        align-self: center !important;
+        padding: 0 !important;
+      }
+
+      #espTable .esp-td-node {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+      }
+
+      #espTable .esp-td-node .node-icon-box {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 9px !important;
+        flex-shrink: 0 !important;
+      }
+
+      #espTable .esp-td-node .esp-node-code {
+        font-size: 12.5px !important;
+        word-break: break-word !important;
+      }
+
+      #espTable .esp-td-node .esp-node-name {
+        font-size: 11.5px !important;
+      }
+
+      #espTable .esp-td-status {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+        align-self: center !important;
+        padding: 0 !important;
+        text-align: right !important;
+      }
+
+      #espTable .esp-td-sensor,
+      #espTable .esp-td-ip,
+      #espTable .esp-td-telemetry,
+      #espTable .esp-td-timer {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 7px 10px !important;
+        border-radius: 8px !important;
+        text-align: right !important;
+      }
+
+      #espTable .esp-td-sensor,
+      #espTable .esp-td-telemetry {
+        background: #f8fafc !important;
+      }
+
+      #espTable .esp-td-sensor::before,
+      #espTable .esp-td-ip::before,
+      #espTable .esp-td-telemetry::before,
+      #espTable .esp-td-timer::before {
+        content: attr(data-label);
+        font-family: 'General Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      #espTable .esp-td-timer {
+        flex-wrap: wrap !important;
+      }
+
+      #espTable .esp-timer-wrap {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+      }
+
+      #espTable .esp-td-actions {
+        grid-column: 1 / -1 !important;
+        padding: 10px 0 0 0 !important;
+        border-top: 1px solid #f1f5f9 !important;
+        text-align: left !important;
+      }
+
+      #espTable .esp-action-group {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+
+      #espTable .esp-action-group .btn-action {
+        justify-content: center !important;
+        padding: 8px 10px !important;
+        font-size: 12px !important;
+        min-height: 36px !important;
+      }
+
+      #espTable tr:not(.esp-row) {
+        display: block !important;
+      }
+
+      #espTable tr:not(.esp-row) td {
+        display: block !important;
+        padding: 24px 12px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .modal-box {
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 16px !important;
+      }
+
+      .modal-header {
+        padding: 14px 16px !important;
+      }
+
+      .modal-title {
+        font-size: 14.5px !important;
+      }
+
+      .modal-body {
+        padding: 16px !important;
+        gap: 12px !important;
+      }
+
+      .modal-footer {
+        padding: 12px 16px !important;
+        flex-wrap: wrap !important;
+      }
+
+      .toast-container {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 16px !important;
+      }
+
+      .toast {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 12px 14px !important;
+        font-size: 12px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -578,7 +853,7 @@
           <i data-lucide="cpu"></i>
           <span>PANEL TAMBAH, KURANGI &amp; KELOLA NODE PERANGKAT ESP32</span>
         </div>
-        <div style="font-size: 12.5px; color: #ccfbf1; font-weight: 600;">
+        <div class="esp-hero-subtitle" style="font-size: 12.5px; color: #ccfbf1; font-weight: 600;">
           Mendukung Multi-Node ESP32 + ADXL345
         </div>
       </div>
@@ -646,10 +921,10 @@
 
       <!-- MAIN TABLE CARD -->
       <div class="telemetry-card">
-        <div class="telemetry-header-bar">
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div class="telemetry-header-bar esp-toolbar">
+          <div class="esp-filter-controls" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <!-- Search Input -->
-            <div style="position: relative;">
+            <div class="esp-search-wrap" style="position: relative;">
               <input type="text" id="espSearchInput" onkeyup="filterEspTable()" placeholder="Cari kode node, nama unit, atau IP..." style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px 9px 38px; font-size: 13px; width: 290px; outline: none;">
               <i data-lucide="search" style="position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94a3b8;"></i>
             </div>
@@ -663,17 +938,17 @@
           </div>
 
           <!-- Action Buttons: Kurangi Banyak & Tambah ESP -->
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <div style="font-size: 13px; color: #64748b; font-weight: 600;">
+          <div class="esp-toolbar-actions" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="esp-count-label" style="font-size: 13px; color: #64748b; font-weight: 600;">
               Menampilkan <span id="showingEspCount" style="color: #0d8a7c; font-weight: 700;">{{ $totalNodes }}</span> perangkat
             </div>
 
-            <button type="button" id="btnBulkDeleteEsp" onclick="openBulkDeleteModal()" style="display: none; background: #dc2626; color: #ffffff; border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; align-items: center; gap: 6px; cursor: pointer;">
+            <button type="button" id="btnBulkDeleteEsp" class="esp-bulk-btn" onclick="openBulkDeleteModal()" style="display: none; background: #dc2626; color: #ffffff; border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; align-items: center; gap: 6px; cursor: pointer;">
               <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
               <span>Kurangi Terpilih (<span id="selectedCountLabel">0</span>)</span>
             </button>
 
-            <button type="button" onclick="openAddEspModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button type="button" class="esp-add-btn" onclick="openAddEspModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
               <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
               <span>Tambah ESP32</span>
             </button>
@@ -715,46 +990,50 @@
                   onmouseover="this.style.background='#f8fafc'"
                   onmouseout="this.style.background='transparent'"
                 >
-                  <td style="padding: 14px; text-align: center;">
+                  <td class="esp-td-check" style="padding: 14px; text-align: center;">
                     <input type="checkbox" class="esp-checkbox" value="{{ $node->id }}" data-code="{{ $node->node_code }}" onchange="updateSelectedCount()" style="width: 16px; height: 16px; cursor: pointer; accent-color: #0d8a7c;">
                   </td>
 
-                  <td style="padding: 14px;">
+                  <td class="esp-td-node" style="padding: 14px;">
                     <div style="display: flex; align-items: center; gap: 12px;">
                       <div class="node-icon-box">
                         <i data-lucide="cpu" style="width: 18px; height: 18px;"></i>
                       </div>
-                      <div>
-                        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13.5px; color: #042f2e;">{{ $node->node_code }}</div>
-                        <div style="font-size: 12.5px; font-weight: 600; color: #475569;">{{ $node->node_name }}</div>
+                      <div style="min-width: 0;">
+                        <div class="esp-node-code" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13.5px; color: #042f2e;">{{ $node->node_code }}</div>
+                        <div class="esp-node-name" style="font-size: 12.5px; font-weight: 600; color: #475569;">{{ $node->node_name }}</div>
                       </div>
                     </div>
                   </td>
 
-                  <td style="padding: 14px;">
-                    <div style="font-weight: 600; color: #0f172a;">{{ $node->sensor_model ?: 'ADXL345' }}</div>
-                    <div style="font-size: 12px; color: #64748b; font-family: 'JetBrains Mono', monospace;">
-                      Bus: {{ $node->i2c_address ?: 'SPI (CS:5)' }} &bull; {{ $node->firmware_version ?: 'v2.0-rf-spi' }}
+                  <td class="esp-td-sensor" data-label="Sensor" style="padding: 14px;">
+                    <div>
+                      <div style="font-weight: 600; color: #0f172a;">{{ $node->sensor_model ?: 'ADXL345' }}</div>
+                      <div style="font-size: 12px; color: #64748b; font-family: 'JetBrains Mono', monospace;">
+                        Bus: {{ $node->i2c_address ?: 'SPI (CS:5)' }} &bull; {{ $node->firmware_version ?: 'v2.0-rf-spi' }}
+                      </div>
                     </div>
                   </td>
 
-                  <td style="padding: 14px; font-family: 'JetBrains Mono', monospace;">
+                  <td class="esp-td-ip" data-label="Alamat IP" style="padding: 14px; font-family: 'JetBrains Mono', monospace;">
                     <div id="espIp-{{ $node->id }}" style="font-weight: 600; color: #0f172a; font-size: 12.5px;">{{ $node->ip_address ?: 'Terdeteksi otomatis' }}</div>
                   </td>
 
-                  <td style="padding: 14px; text-align: center;">
+                  <td class="esp-td-status" style="padding: 14px; text-align: center;">
                     <span id="espStatusBadge-{{ $node->id }}" class="{{ $isOnline ? 'esp-badge-online' : 'esp-badge-offline' }}">
                       <span style="width: 7px; height: 7px; border-radius: 50%; background: {{ $isOnline ? '#16a34a' : '#dc2626' }};"></span>
                       <span id="espStatusText-{{ $node->id }}">{{ $isOnline ? 'ONLINE' : 'OFFLINE' }}</span>
                     </span>
                   </td>
 
-                  <td style="padding: 14px;">
-                    <div id="espCount-{{ $node->id }}" style="font-weight: 700; color: #0369a1;">{{ number_format($node->telemetry_count ?? 0) }} Data</div>
-                    <div id="espLastActive-{{ $node->id }}" style="font-size: 11.5px; color: #64748b;">{{ $lastActiveText }}</div>
+                  <td class="esp-td-telemetry" data-label="Telemetri" style="padding: 14px;">
+                    <div>
+                      <div id="espCount-{{ $node->id }}" style="font-weight: 700; color: #0369a1;">{{ number_format($node->telemetry_count ?? 0) }} Data</div>
+                      <div id="espLastActive-{{ $node->id }}" style="font-size: 11.5px; color: #64748b;">{{ $lastActiveText }}</div>
+                    </div>
                   </td>
 
-                  <td style="padding: 14px;">
+                  <td class="esp-td-timer" data-label="Waktu Uji" style="padding: 14px;">
                     @php
                       $timer = $node->test_timer ?? ['elapsed_seconds' => 0, 'formatted' => '00j : 00m : 00d', 'is_running' => false, 'status_label' => 'STANDBY'];
                       $timerRunning = !empty($timer['is_running']);
@@ -762,17 +1041,19 @@
                       $timerBadgeBg = $timerRunning ? '#dcfce7' : ($timerElapsed > 0 ? '#fee2e2' : '#f1f5f9');
                       $timerBadgeColor = $timerRunning ? '#166534' : ($timerElapsed > 0 ? '#991b1b' : '#64748b');
                     @endphp
-                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
-                      <strong id="espTimerVal-{{ $node->id }}" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: {{ $timerRunning ? '#047857' : '#334155' }};">{{ $timer['formatted'] }}</strong>
-                      <span id="espTimerStatus-{{ $node->id }}" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: {{ $timerBadgeBg }}; color: {{ $timerBadgeColor }};">{{ $timer['status_label'] }}</span>
-                    </div>
-                    <div>
-                      <button type="button" onclick="resetEspSensorTimer({{ $node->id }}, '{{ addslashes($node->node_code) }}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+                    <div class="esp-timer-wrap">
+                      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+                        <strong id="espTimerVal-{{ $node->id }}" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: {{ $timerRunning ? '#047857' : '#334155' }};">{{ $timer['formatted'] }}</strong>
+                        <span id="espTimerStatus-{{ $node->id }}" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: {{ $timerBadgeBg }}; color: {{ $timerBadgeColor }};">{{ $timer['status_label'] }}</span>
+                      </div>
+                      <div>
+                        <button type="button" onclick="resetEspSensorTimer({{ $node->id }}, '{{ addslashes($node->node_code) }}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+                      </div>
                     </div>
                   </td>
 
-                  <td style="padding: 14px; text-align: center;">
-                    <div style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
+                  <td class="esp-td-actions" style="padding: 14px; text-align: center;">
+                    <div class="esp-action-group" style="display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
                       <a href="{{ route('dashboard') }}?node_code={{ urlencode($node->node_code) }}" class="btn-action btn-action-monitor" title="Pantau Node Ini di Overview">
                         <i data-lucide="activity" style="width: 14px; height: 14px;"></i> Pantau
                       </a>
@@ -806,7 +1087,7 @@
           </table>
         </div>
 
-        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #64748b; font-weight: 600;">
+        <div class="esp-endpoint-footer" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #64748b; font-weight: 600;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
             <span>Endpoint Penerimaan Data ESP32: <code style="background: #f1f5f9; padding: 2px 8px; border-radius: 6px; color: #0f172a; font-family: 'JetBrains Mono', monospace;">POST /api/telemetry</code> dengan parameter <code style="background: #f1f5f9; padding: 2px 8px; border-radius: 6px; color: #0f172a; font-family: 'JetBrains Mono', monospace;">node_code</code>.</span>

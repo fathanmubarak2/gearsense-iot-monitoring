@@ -376,6 +376,7 @@
       align-items: center;
       gap: 4px;
       letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
     .role-badge-operator {
@@ -390,6 +391,7 @@
       align-items: center;
       gap: 4px;
       letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
     /* ACTION BUTTONS */
@@ -405,6 +407,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
 
@@ -630,6 +633,93 @@
     .toast-success { border-left: 4px solid #10b981; }
     .toast-warning { border-left: 4px solid #f59e0b; }
     .toast-info { border-left: 4px solid #0d8a7c; }
+
+    @media (max-width: 992px) {
+      .hero-card {
+        padding: 12px 14px !important;
+      }
+
+      .hero-header {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-bottom: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        width: 100% !important;
+      }
+
+      .hero-header svg {
+        width: 20px !important;
+        height: 20px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .hero-header span {
+        min-width: 0 !important;
+      }
+
+      .users-filter-bar {
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .users-filter-controls {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+
+      .users-search-wrap {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+      }
+
+      #userSearchInput {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 12px !important;
+        padding: 7px 12px 7px 32px !important;
+      }
+
+      #roleFilterSelect,
+      #statusFilterSelect {
+        width: 100% !important;
+        font-size: 11.5px !important;
+        padding: 7px 10px !important;
+      }
+
+      .users-toolbar-actions {
+        width: 100% !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .users-add-btn {
+        padding: 7px 12px !important;
+        font-size: 11.5px !important;
+        min-height: 34px !important;
+      }
+
+      .user-avatar-circle {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 11px !important;
+      }
+
+      .user-full-name {
+        font-size: 12px !important;
+      }
+
+      .role-badge-admin,
+      .role-badge-operator,
+      .status-badge-cell {
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -666,13 +756,13 @@
       <div class="hero-card">
         <div class="hero-header">
           <i data-lucide="users"></i>
-          <span>PANEL MANAJEMEN PENGGUNA &amp; KREDENSIAL KEAMANAN SISTEM</span>
+          <span>MANAJEMEN PENGGUNA &amp; HAK AKSES</span>
         </div>
       </div>
 
       <!-- KPI SECTION TITLE -->
       <div class="section-title">
-        <span>RINGKASAN METRIK DISTRIBUSI PERAN &amp; STATUS AKUN PENGGUNA</span>
+        <span>RINGKASAN AKUN PENGGUNA</span>
       </div>
 
       <!-- 4 KPI CARDS (DENGAN 2 ROLE) -->
@@ -684,7 +774,7 @@
             <span>TOTAL PENGGUNA</span>
           </div>
           <div class="kpi-value" style="color: #042f2e;" id="kpiTotalUsers">{{ $totalUsers ?: 6 }} Pengguna</div>
-          <div class="kpi-footer" style="color: #097266;">2 Kategori Peran: Admin &amp; Operator</div>
+          <div class="kpi-footer" style="color: #097266;">Admin &amp; Operator</div>
         </div>
 
         <!-- CARD 2: ADMINISTRATOR -->
@@ -694,7 +784,7 @@
             <span>ADMINISTRATOR</span>
           </div>
           <div class="kpi-value" style="color: #3730a3;" id="kpiAdminCount">{{ $adminCount ?: 3 }} Akun</div>
-          <div class="kpi-footer" style="color: #4f46e5;">Akses Penuh Konfigurasi &amp; Kontrol</div>
+          <div class="kpi-footer" style="color: #4f46e5;">Akses Penuh Sistem</div>
         </div>
 
         <!-- CARD 3: OPERATOR -->
@@ -704,7 +794,7 @@
             <span>OPERATOR</span>
           </div>
           <div class="kpi-value" style="color: #065f46;" id="kpiStaffCount">{{ $operatorCount ?: 3 }} Akun</div>
-          <div class="kpi-footer" style="color: #0d8a7c;">Operasional &amp; Monitoring Sinyal Getaran</div>
+          <div class="kpi-footer" style="color: #0d8a7c;">Akses Monitoring</div>
         </div>
 
         <!-- CARD 4: STATUS AKTIF -->
@@ -714,26 +804,22 @@
             <span>STATUS AKTIF</span>
           </div>
           <div class="kpi-value" style="color: #065f46;" id="kpiActivePercent">{{ $totalUsers > 0 ? round(($activeCount / $totalUsers) * 100) : 100 }}% Aktif</div>
-          <div class="kpi-footer" style="color: #059669;"><span id="kpiActiveRatio">{{ $activeCount }}/{{ $totalUsers }}</span> Akun Terverifikasi Siap Pakai</div>
+          <div class="kpi-footer" style="color: #059669;"><span id="kpiActiveRatio">{{ $activeCount }}/{{ $totalUsers }}</span> Akun Aktif</div>
         </div>
       </div>
 
-    <div>
-      <span></span>
-    </div>
-
       <!-- TABLE SECTION TITLE -->
       <div class="section-title">
-        <span>DAFTAR PENGGUNA TERDAFTAR &amp; HAK AKSES SISTEM</span>
+        <span>DAFTAR PENGGUNA</span>
       </div>
 
       <!-- MAIN DATA TABLE CARD -->
       <div class="telemetry-card">
         <!-- Filter & Search Bar in Table Header -->
-        <div class="telemetry-header-bar">
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div class="telemetry-header-bar users-filter-bar">
+          <div class="users-filter-controls" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <!-- Search Input -->
-            <div style="position: relative;">
+            <div class="users-search-wrap" style="position: relative;">
               <input type="text" id="userSearchInput" onkeyup="filterUsersTable()" placeholder="Cari nama atau username..." style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px 9px 38px; font-size: 13px; font-family: 'General Sans', sans-serif; width: 280px; outline: none;">
               <i data-lucide="search" style="position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94a3b8;"></i>
             </div>
@@ -747,35 +833,35 @@
 
             <!-- Status Filter Select -->
             <select id="statusFilterSelect" onchange="filterUsersTable()" style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'General Sans', sans-serif; color: #042f2e; font-weight: 600; outline: none; cursor: pointer;">
-              <option value="ALL">Semua Status Akun</option>
+              <option value="ALL">Semua Status</option>
               <option value="AKTIF">Aktif</option>
               <option value="NONAKTIF">Nonaktif</option>
             </select>
           </div>
 
           <!-- Tombol Tambah Pengguna -->
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="font-size: 13px; color: #64748b; font-weight: 600;">
-              Menampilkan <span id="showingUsersCount" style="color: #0d8a7c; font-weight: 700;">{{ $totalUsers }}</span> dari <span id="totalUsersCountText" style="font-weight: 700; color: #0f172a;">{{ $totalUsers }}</span> akun terdaftar
+          <div class="users-toolbar-actions" style="display: flex; align-items: center; gap: 14px;">
+            <div style="font-size: 12.5px; color: #64748b; font-weight: 600;">
+              <span id="showingUsersCount" style="color: #0d8a7c; font-weight: 700;">{{ $totalUsers }}</span> / <span id="totalUsersCountText" style="font-weight: 700; color: #0f172a;">{{ $totalUsers }}</span> akun
             </div>
-            <button type="button" onclick="openAddUserModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s ease;">
+            <button type="button" class="users-add-btn" onclick="openAddUserModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background 0.15s ease;">
               <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i> Tambah Pengguna
             </button>
           </div>
         </div>
 
         <!-- TABLE ITSELF (TANPA KOLOM SHIFT) -->
-        <div style="overflow-x: auto;">
-          <table id="usersTable" style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+        <div role="region" tabindex="0" aria-label="Tabel Daftar Pengguna" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+          <table id="usersTable" style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; text-align: left;">
             <thead>
-              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
-                <th style="padding: 12px 14px; font-weight: 700; border-top-left-radius: 8px;">ID Pengguna</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Nama Lengkap</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Username</th>
-                <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Peran</th>
-                <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status</th>
-                <th style="padding: 12px 14px; font-weight: 700;">Terakhir Login</th>
-                <th style="padding: 12px 14px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
+              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
+                <th style="padding: 12px 14px; font-weight: 700; border-top-left-radius: 8px; white-space: nowrap;">ID</th>
+                <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap;">Nama Lengkap</th>
+                <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap;">Username</th>
+                <th style="padding: 12px 14px; font-weight: 700; text-align: center; white-space: nowrap;">Peran</th>
+                <th style="padding: 12px 14px; font-weight: 700; text-align: center; white-space: nowrap;">Status</th>
+                <th style="padding: 12px 14px; font-weight: 700; white-space: nowrap;">Terakhir Login</th>
+                <th style="padding: 12px 14px; font-weight: 700; text-align: center; border-top-right-radius: 8px; white-space: nowrap;">Aksi</th>
               </tr>
             </thead>
             <tbody id="usersTableBody" style="color: #1e293b;">
@@ -904,13 +990,6 @@
 
             </tbody>
           </table>
-        </div>
-
-        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #64748b; font-weight: 600;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
-            <span>Seluruh akun terhubung dengan sistem otentikasi role-based access control.</span>
-          </div>
         </div>
       </div>
 
@@ -1152,7 +1231,7 @@
 
     // 4. HITUNG ULANG KPI PENGGUNA (ADMINISTRATOR & OPERATOR)
     function recalculateKPIs() {
-      const rows = document.querySelectorAll('#usersTableBody tr');
+      const rows = document.querySelectorAll('#usersTableBody tr[data-role]');
       let total = rows.length;
       let admins = 0;
       let operators = 0;

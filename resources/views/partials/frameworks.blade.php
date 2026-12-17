@@ -141,17 +141,19 @@
     }
 
     .main-content {
+      display: flex !important;
+      flex-direction: column !important;
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
-      padding: 10px max(10px, env(safe-area-inset-right, 10px)) max(22px, env(safe-area-inset-bottom, 22px)) max(10px, env(safe-area-inset-left, 10px)) !important;
-      gap: 8px !important;
+      padding: 16px max(12px, env(safe-area-inset-right, 12px)) max(28px, env(safe-area-inset-bottom, 28px)) max(12px, env(safe-area-inset-left, 12px)) !important;
+      gap: 18px !important;
     }
 
     .section-title {
       font-size: 10.5px !important;
-      margin: 4px 0 2px 0 !important;
-      line-height: 1.3 !important;
+      margin: 12px 0 -6px 0 !important;
+      line-height: 1.35 !important;
       letter-spacing: 0.04em !important;
     }
 
@@ -165,9 +167,9 @@
       width: 100% !important;
       max-width: 100% !important;
       flex-wrap: wrap !important;
-      border-radius: 10px !important;
-      padding: 6px 10px !important;
-      gap: 4px 8px !important;
+      border-radius: 12px !important;
+      padding: 8px 12px !important;
+      gap: 6px 10px !important;
       font-size: 11px !important;
     }
 
@@ -180,19 +182,19 @@
     .telemetry-card,
     .info-card,
     .clean-card {
-      padding: 11px 12px !important;
-      border-radius: 12px !important;
+      padding: 14px 14px !important;
+      border-radius: 14px !important;
     }
 
     .hero-card {
       flex-wrap: wrap !important;
-      gap: 6px !important;
+      gap: 10px !important;
     }
 
     .hero-header {
       font-size: 12px !important;
-      line-height: 1.3 !important;
-      margin-bottom: 4px !important;
+      line-height: 1.35 !important;
+      margin-bottom: 6px !important;
       flex-wrap: wrap !important;
       gap: 6px !important;
     }
@@ -203,15 +205,16 @@
     }
 
     .hero-details-list {
-      gap: 4px !important;
-      padding-top: 8px !important;
+      gap: 10px !important;
+      padding-top: 12px !important;
     }
 
     .hero-details-row {
       flex-direction: row !important;
       flex-wrap: wrap !important;
       align-items: center !important;
-      gap: 3px 6px !important;
+      gap: 4px 8px !important;
+      line-height: 1.4 !important;
     }
 
     .hero-details-row .label {
@@ -228,7 +231,7 @@
     .grid-two-cols,
     .responsive-2col-grid {
       grid-template-columns: 1fr !important;
-      gap: 10px !important;
+      gap: 16px !important;
     }
 
     /* 3-Card horizontal swipeable strip (Normal/Scoring/Damaged, Kriteria Klasifikasi, Panduan Telegram) */
@@ -237,12 +240,12 @@
       display: grid !important;
       grid-template-columns: none !important;
       grid-auto-flow: column !important;
-      grid-auto-columns: minmax(215px, 74%) !important;
+      grid-auto-columns: minmax(168px, 56%) !important;
       overflow-x: auto !important;
       scroll-snap-type: x mandatory !important;
       -webkit-overflow-scrolling: touch !important;
       gap: 10px !important;
-      margin: 8px 0 4px 0 !important;
+      margin: 4px 0 2px 0 !important;
       padding-bottom: 6px !important;
       scrollbar-width: thin !important;
     }
@@ -250,38 +253,47 @@
     .responsive-3col-grid > div,
     .guide-grid > div {
       scroll-snap-align: start !important;
-      padding: 11px 12px !important;
-      border-radius: 12px !important;
+      padding: 10px 11px !important;
+      border-radius: 10px !important;
+      gap: 7px !important;
     }
 
-    .responsive-3col-grid [style*="font-size: 26px"] {
-      font-size: 15px !important;
+    .responsive-3col-grid [style*="font-size: 26px"],
+    .responsive-3col-grid [style*="font-size: 20px"] {
+      font-size: 13.5px !important;
+      margin-bottom: 3px !important;
+    }
+
+    .responsive-3col-grid strong,
+    .responsive-3col-grid [style*="font-size: 13.5px"] {
+      font-size: 11.5px !important;
+    }
+
+    .responsive-3col-grid p,
+    .responsive-3col-grid [style*="font-size: 13px"],
+    .responsive-3col-grid [style*="font-size: 12.5px"],
+    .responsive-3col-grid [style*="font-size: 12px"] {
+      font-size: 10.5px !important;
+      line-height: 1.35 !important;
       margin-bottom: 4px !important;
     }
 
-    .responsive-3col-grid [style*="font-size: 13px"],
-    .responsive-3col-grid [style*="font-size: 12.5px"] {
-      font-size: 11px !important;
-      line-height: 1.35 !important;
-      margin-bottom: 6px !important;
-    }
-
-    .responsive-3col-grid [style*="font-size: 11.5px"] {
-      font-size: 10px !important;
-      padding: 3px 7px !important;
+    .responsive-3col-grid [style*="font-size: 11.5px"],
+    .responsive-3col-grid [style*="font-size: 11px"] {
+      font-size: 9.5px !important;
     }
 
     /* 4-KPI cards: 2x2 compact grid */
     .kpi-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8px !important;
+      gap: 10px !important;
     }
 
     /* 3-KPI cards (WL_z, Peak-to-Peak Z, WL_y): 3 columns horizontal side-by-side */
     .kpi-grid.kpi-grid-3,
     .kpi-grid:has(> .kpi-card:nth-child(3):last-child) {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 6px !important;
+      gap: 8px !important;
     }
 
     .kpi-card {

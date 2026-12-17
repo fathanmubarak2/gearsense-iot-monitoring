@@ -606,13 +606,200 @@
     #deleteDataModalBackdrop.show {
       display: flex !important;
     }
-  
 
-    
+    @media (max-width: 992px) {
+      .history-hero-top {
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+      }
 
-  
-    
-  
+      .history-hero-actions {
+        width: 100% !important;
+        gap: 8px !important;
+      }
+
+      #liveSyncPill {
+        padding: 5px 10px !important;
+        font-size: 11px !important;
+        border-radius: 10px !important;
+      }
+
+      .history-export-btn {
+        padding: 7px 12px !important;
+        font-size: 11.5px !important;
+        border-radius: 10px !important;
+        min-height: 32px !important;
+      }
+
+      .history-timer-pill {
+        width: 100% !important;
+        flex-wrap: nowrap !important;
+        padding: 5px 8px !important;
+        gap: 5px !important;
+        border-radius: 9px !important;
+        overflow: hidden !important;
+      }
+
+      .history-timer-node {
+        font-size: clamp(9px, 2.3vw, 11px) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        min-width: 0 !important;
+      }
+
+      .history-timer-val {
+        font-size: clamp(9.5px, 2.5vw, 11px) !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      .history-timer-badge {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      .history-timer-reset-btn {
+        position: relative !important;
+        padding: 2px 7px !important;
+        font-size: 9.5px !important;
+        min-height: 24px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      .history-timer-reset-btn::after {
+        content: "" !important;
+        position: absolute !important;
+        inset: -6px !important;
+      }
+
+      .history-chart-box {
+        height: 190px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .history-trend-header {
+        align-items: flex-start !important;
+        gap: 6px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .history-trend-title {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        gap: 6px !important;
+        row-gap: 6px !important;
+      }
+
+      #trendModeBadge {
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+      }
+
+      .history-trend-switcher {
+        padding: 2px 4px !important;
+        gap: 2px !important;
+      }
+
+      .history-trend-switcher button {
+        font-size: 10.5px !important;
+        padding: 3px 8px !important;
+      }
+
+      .history-trend-legend {
+        font-size: 10.5px !important;
+      }
+
+      .history-trend-footer {
+        justify-content: space-between !important;
+        gap: 4px 10px !important;
+        font-size: 10.5px !important;
+      }
+
+      .history-trend-sep {
+        display: none !important;
+      }
+
+      .history-dist-chart-box {
+        height: 170px !important;
+      }
+
+      .history-filter-bar {
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .history-filter-inputs {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .history-search-wrap {
+        width: 100% !important;
+      }
+
+      #tableSearchInput {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 12px !important;
+        padding: 7px 12px 7px 32px !important;
+      }
+
+      #statusFilterSelect {
+        width: 100% !important;
+        font-size: 12px !important;
+        padding: 7px 12px !important;
+      }
+
+      .history-pagination-bar {
+        margin-top: 12px !important;
+        padding-top: 10px !important;
+        gap: 8px !important;
+      }
+
+      #paginationContainer {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+      }
+
+      #paginationContainer button {
+        padding: 4px 9px !important;
+        font-size: 11px !important;
+        min-height: 28px !important;
+      }
+
+      .history-dist-legends {
+        font-size: 10.5px !important;
+        gap: 6px 10px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .history-chart-box {
+        height: 175px !important;
+      }
+
+      .history-trend-title {
+        font-size: 12px !important;
+      }
+
+      .history-trend-switcher {
+        margin-left: auto;
+      }
+
+      .history-trend-footer {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 3px !important;
+      }
+    }
     </style>
 </head>
 <body>
@@ -664,47 +851,47 @@
       
       <!-- HERO CONTROLS & FILTER CARD -->
       <div class="hero-card" style="padding: 24px 28px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
-          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-            <div class="status-badge badge-normal" style="cursor: default; padding: 9px 22px; font-size: 14.5px;">
+        <div class="history-hero-top" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="status-badge badge-normal" style="cursor: default; padding: 8px 18px; font-size: 13.5px;">
               <span class="indicator-dot" style="box-shadow: 0 0 10px #10b981;"></span>
-              <span>DATABASE LOG TELEMETRI REAL-TIME</span>
+              <span>LOG TELEMETRI</span>
             </div>
           </div>
 
           <!-- EXPORT & LIVE SYNC CONTROLS -->
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div class="history-hero-actions" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <div id="liveSyncPill" style="display: inline-flex; align-items: center; gap: 7px; background: #ecfdf5; color: #059669; border-radius: 12px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; box-shadow: 0 0 0 1px #a7f3d0 inset;">
               <span id="liveSyncDot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
               <span id="liveSyncText">Live Auto-Sync</span>
             </div>
 
-            <button type="button" onclick="openExportModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 12px; padding: 9px 20px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
+            <button type="button" class="history-export-btn" onclick="openExportModal()" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 12px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(13, 138, 124, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
               <span>Ekspor Excel (.xlsx)</span>
             </button>
           </div>
         </div>
 
-        <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 16px;">
+        <div class="hero-details-list" style="border-top: 1px solid #ccfbf1; padding-top: 14px;">
           <div class="hero-details-row">
-            <span class="label">• Sumber Telemetri &amp; Sensor :</span>
-            <span class="value" style="color: #059669; font-weight: 700;">Sensor Getaran ADXL345 &bull; {{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Semua Node ESP32' : 'Node ' . $selectedNode }}</span>
+            <span class="label">Sumber Data :</span>
+            <span class="value" style="color: #059669; font-weight: 700;">{{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Semua Node ESP32' : $selectedNode }}</span>
           </div>
-        <div class="hero-details-row">
-            <span class="label">• Total Rekaman Data Tersimpan :</span>
-            <span class="value" id="totalRecordsText"><strong id="totalRecordsCountVal">{{ number_format($totalCount) }} Data Telemetri</strong> &bull; <span id="nodeStatusSubText" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }}; font-weight: 600;">{{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Node ESP32' : $selectedNode }} {{ !empty($isOnline) ? 'Aktif' : 'Offline' }}</span></span>
+          <div class="hero-details-row">
+            <span class="label">Total Rekaman :</span>
+            <span class="value" id="totalRecordsText"><strong id="totalRecordsCountVal">{{ number_format($totalCount) }} Data</strong> &bull; <span id="nodeStatusSubText" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }}; font-weight: 600;">{{ ($selectedNode ?? 'ALL') === 'ALL' ? 'Node ESP32' : $selectedNode }} {{ !empty($isOnline) ? 'Aktif' : 'Offline' }}</span></span>
           </div>
           <div class="hero-details-row" style="align-items: center;">
-            <span class="label">• Waktu Pengujian Per Sensor :</span>
-            <div class="value" id="historySensorTimersList" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"></div>
+            <span class="label">Waktu Pengujian :</span>
+            <div class="value" id="historySensorTimersList" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%;"></div>
           </div>
         </div>
       </div>
 
       <!-- KPI SECTION TITLE -->
       <div class="section-title">
-        <span>RINGKASAN STATISTIK HISTORIS AKUMULASI SISTEM</span>
+        <span>RINGKASAN HISTORIS</span>
       </div>
 
       <!-- 4 KPI SUMMARY CARDS -->
@@ -712,90 +899,85 @@
         <!-- CARD 1: TOTAL SESI -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #0284c7 inset, 0 8px 20px -2px rgba(2, 132, 199, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #0369a1;">
-            <span>📊 TOTAL PENGUKURAN</span>
+            <span>TOTAL PENGUKURAN</span>
           </div>
           <div class="kpi-value" style="color: #0369a1;" id="summaryTotalSessions">{{ number_format($totalCount) }} Data</div>
-          <div class="kpi-footer" style="color: #0284c7;">Frekuensi Sampling 50 Hz</div>
+          <div class="kpi-footer" style="color: #0284c7;">Sampling 50 Hz</div>
         </div>
 
         <!-- CARD 2: KONDISI NORMAL -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #14b8a6 inset, 0 8px 20px -2px rgba(20, 184, 166, 0.25), 0 2px 6px -1px rgba(15, 23, 42, 0.06);">
           <div class="kpi-header" style="color: #042f2e;">
-            <span>🟢 RASIO NORMAL</span>
+            <span>RASIO NORMAL</span>
           </div>
           <div class="kpi-value" style="color: #042f2e;" id="summaryNormalRatio">{{ $totalCount > 0 ? number_format(($normalCount / $totalCount) * 100, 1) : 0 }}%</div>
-          <div class="kpi-footer" style="color: #097266;" id="summaryNormalCountFoot">{{ number_format($normalCount) }} Sesi Beroperasi Optimal</div>
+          <div class="kpi-footer" style="color: #097266;" id="summaryNormalCountFoot">{{ number_format($normalCount) }} Data Normal</div>
         </div>
 
         <!-- CARD 3: TOTAL ANOMALI -->
         <div class="kpi-card" style="background: #f0fdfa; box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px -2px rgba(217, 119, 6, 0.20), 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" style="color: #92400e;">
-            <span>🟠 TOTAL ANOMALI</span>
+            <span>TOTAL ANOMALI</span>
           </div>
           <div class="kpi-value" style="color: #92400e;" id="summaryAnomalyCount">{{ number_format($scoringCount + $damagedCount) }} Kejadian</div>
-          <div class="kpi-footer" style="color: #d97706;" id="summaryAnomalyFoot">{{ number_format($scoringCount) }} Terkikis, {{ number_format($damagedCount) }} Rusak</div>
+          <div class="kpi-footer" style="color: #d97706;" id="summaryAnomalyFoot">{{ number_format($scoringCount) }} Terkikis &bull; {{ number_format($damagedCount) }} Rusak</div>
         </div>
 
         <!-- CARD 4: STATUS PERANGKAT (REAL-TIME ONLINE/OFFLINE) -->
         <div class="kpi-card" id="summaryDeviceCard" style="background: {{ !empty($isOnline) ? '#f0fdfa' : '#fef2f2' }}; box-shadow: 0 0 0 1px {{ !empty($isOnline) ? '#059669' : '#ef4444' }} inset, 0 8px 20px -2px {{ !empty($isOnline) ? 'rgba(5, 150, 105, 0.20)' : 'rgba(239, 68, 68, 0.20)' }}, 0 2px 6px -1px rgba(15, 23, 42, 0.05);">
           <div class="kpi-header" id="summaryDeviceHeader" style="color: {{ !empty($isOnline) ? '#065f46' : '#991b1b' }};">
-            <span>⏱️ STATUS PERANGKAT</span>
+            <span>STATUS PERANGKAT</span>
           </div>
           <div class="kpi-value" style="color: {{ !empty($isOnline) ? '#065f46' : '#991b1b' }};" id="summaryUptime">{{ !empty($isOnline) ? 'ONLINE' : 'OFFLINE' }}</div>
-          <div class="kpi-footer" id="summaryDeviceFooter" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }};">{{ !empty($isOnline) ? 'Node ESP32 Aktif & Terhubung' : 'Node ESP32 Standby / Terputus' }}</div>
+          <div class="kpi-footer" id="summaryDeviceFooter" style="color: {{ !empty($isOnline) ? '#059669' : '#dc2626' }};">{{ !empty($isOnline) ? 'Aktif & Terhubung' : 'Standby / Terputus' }}</div>
         </div>
       </div>
 
       <!-- TREND CHART SECTION TITLE -->
       <div class="section-title">
-        <span>TREN HISTORIS PEAK-TO-PEAK Z</span>
+        <span>TREN PEAK-TO-PEAK Z</span>
       </div>
 
       <!-- HISTORICAL TREND CHART CARD -->
-      <div class="telemetry-card" style="padding: 24px 28px;">
-        <div class="telemetry-header-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-          <div class="telemetry-title" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span>Grafik Fluktuasi Fitur Terpilih Peak-to-Peak Z vs Waktu Operasional</span>
-            <span id="trendModeBadge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Interval Rata-rata 1 Jam</span>
+      <div class="telemetry-card history-trend-card" style="padding: 24px 28px;">
+        <div class="telemetry-header-bar history-trend-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div class="telemetry-title history-trend-title" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>Fluktuasi Peak-to-Peak Z</span>
+            <span id="trendModeBadge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Interval 1 Jam</span>
             
             <!-- Mode Switcher -->
-            <div style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; padding: 3px 6px; border-radius: 8px; box-shadow: 0 0 0 0.5px #cbd5e1 inset; margin-left: 8px;">
+            <div class="history-trend-switcher" style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; padding: 3px 6px; border-radius: 8px; box-shadow: 0 0 0 0.5px #cbd5e1 inset;">
               <button id="btnMode24h" onclick="switchTrendMode('24h')" style="background: #0d8a7c; color: #ffffff; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">24 Jam</button>
               <button id="btnModeRt" onclick="switchTrendMode('rt')" style="background: transparent; color: #64748b; border: none; border-radius: 6px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Real-Time</button>
             </div>
           </div>
-          <div style="font-size: 13px; font-weight: 700; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;">
-            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 6px;">● Nilai P2P_z Terukur (m/s&sup2;)</span>
-            <span style="color: #64748b; display: flex; align-items: center; gap: 6px; font-size: 12px;">Model Klasifikasi: Random Forest (300 Trees)</span>
+          <div class="history-trend-legend" style="font-size: 12px; font-weight: 700; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <span style="color: #0d8a7c; display: flex; align-items: center; gap: 5px;">● P2P_z (m/s&sup2;)</span>
           </div>
         </div>
 
-        <div class="chart-container-box" style="height: 270px;">
+        <div class="chart-container-box history-chart-box" style="height: 250px;">
           <canvas id="historyTrendChart"></canvas>
         </div>
 
-        <div class="telemetry-footer-bar">
-          <span>Rentang Analisis: <strong>24 Jam Terakhir</strong></span>
-          <span>|</span>
-          <span>Puncak P2P_z Tertinggi: <strong>{{ $peakP2pVal ?? 0 }} m/s&sup2; &bull; {{ $peakP2pTime ?? '-' }}</strong></span>
-          <span>|</span>
-          <span>Rata-rata P2P_z 24 Jam: <strong>{{ $avgP2p24h ?? 0 }} m/s&sup2;</strong></span>
-          <span>|</span>
-          <span>Fitur Evaluasi: <strong style="color: #059669;">WL_z, P2P_z, WL_y (m/s&sup2;)</strong></span>
+        <div class="telemetry-footer-bar history-trend-footer">
+          <span>Puncak 24J: <strong>{{ $peakP2pVal ?? 0 }} m/s&sup2; ({{ $peakP2pTime ?? '-' }})</strong></span>
+          <span class="history-trend-sep">|</span>
+          <span>Rata-rata 24J: <strong>{{ $avgP2p24h ?? 0 }} m/s&sup2;</strong></span>
         </div>
       </div>
 
       <!-- TABLE SECTION TITLE -->
       <div class="section-title">
-        <span>TABEL LOG DATA TELEMETRI &amp; RIWAYAT KEPUTUSAN DIAGNOSIS AI</span>
+        <span>RIWAYAT DATA TELEMETRI</span>
       </div>
 
       <!-- DATA TABLE CARD -->
       <div class="telemetry-card" style="padding: 24px 28px;">
         <!-- Filter & Search Bar in Table Header -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="position: relative;">
+        <div class="history-filter-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+          <div class="history-filter-inputs" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div class="history-search-wrap" style="position: relative;">
               <input type="text" id="tableSearchInput" value="{{ $searchQuery ?? '' }}" oninput="debouncedFilterTable()" placeholder="Cari ID Sesi / Tanggal / Node..." style="background: #ffffff; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 10px; padding: 8px 14px 8px 36px; font-size: 13px; font-family: 'General Sans', sans-serif; width: 260px; outline: none;">
               <i data-lucide="search" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94a3b8;"></i>
             </div>
@@ -810,14 +992,14 @@
           </div>
 
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-            <div style="font-size: 12.5px; color: #64748b; font-weight: 600;">
-              Menampilkan <span id="showingCountText" style="color: #0d8a7c; font-weight: 700;">{{ count($telemetries) }}</span> dari <span id="filteredTotalText" style="font-weight: 700; color: #0f172a;">{{ number_format($tablePaginationMeta['total'] ?? $totalCount) }}</span> rekaman database
+            <div style="font-size: 12px; color: #64748b; font-weight: 600;">
+              Menampilkan <span id="showingCountText" style="color: #0d8a7c; font-weight: 700;">{{ count($telemetries) }}</span> dari <span id="filteredTotalText" style="font-weight: 700; color: #0f172a;">{{ number_format($tablePaginationMeta['total'] ?? $totalCount) }}</span> data
             </div>
 
             @if($isAdmin)
             <!-- BUTTON HAPUS DATA RENTANG WAKTU (KALENDER) -->
-            <button type="button" onclick="openDeleteModal()" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 10px; padding: 7px 15px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08);">
-              <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+            <button type="button" onclick="openDeleteModal()" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 10px; padding: 7px 14px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08);">
+              <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
               <span>Hapus Data</span>
             </button>
             @endif
@@ -825,17 +1007,17 @@
         </div>
 
         <!-- TABLE ITSELF -->
-        <div style="overflow-x: auto;">
-          <table id="historyTable" style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left;">
+        <div role="region" tabindex="0" aria-label="Tabel Riwayat Pengukuran" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+          <table id="historyTable" style="width: 100%; min-width: 740px; border-collapse: collapse; font-size: 12.5px; text-align: left;">
             <thead>
-              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1;">
-                <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px;">ID Sesi</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Waktu &amp; Tanggal WIB</th>
-                <th style="padding: 10px 12px; font-weight: 700;">WL_z (m/s&sup2;)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">Peak-to-Peak Z (m/s&sup2;)</th>
-                <th style="padding: 10px 12px; font-weight: 700;">WL_y (m/s&sup2;)</th>
-                <th style="padding: 10px 12px; font-weight: 700; text-align: center;">Hasil Diagnosis AI</th>
-                <th style="padding: 10px 12px; font-weight: 700; text-align: center; border-top-right-radius: 8px;">Aksi</th>
+              <tr style="background: #f1f5f9; color: #042f2e; border-bottom: 2px solid #cbd5e1; white-space: nowrap;">
+                <th style="padding: 10px 12px; font-weight: 700; border-top-left-radius: 8px; white-space: nowrap;">ID Sesi</th>
+                <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">Waktu WIB</th>
+                <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">WL_z (m/s&sup2;)</th>
+                <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">Peak-to-Peak Z (m/s&sup2;)</th>
+                <th style="padding: 10px 12px; font-weight: 700; white-space: nowrap;">WL_y (m/s&sup2;)</th>
+                <th style="padding: 10px 12px; font-weight: 700; text-align: center; white-space: nowrap;">Kondisi</th>
+                <th style="padding: 10px 12px; font-weight: 700; text-align: center; border-top-right-radius: 8px; white-space: nowrap;">Aksi</th>
               </tr>
             </thead>
             <tbody id="historyTableBody" style="color: #1e293b;">
@@ -853,18 +1035,18 @@
                   $wayFmt = number_format((float)$t->wamp_y, 4);
                 @endphp
                 <tr id="row-tel-{{ $t->id }}" data-id="{{ $t->id }}" style="border-bottom: 1px solid #f1f5f9; background: #ffffff;">
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c; white-space: nowrap;">
                     <div>{{ $sessionId }}</div>
                     <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}</div>
                   </td>
-                  <td style="padding: 10px 12px;">{{ $timeFormatted }}</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wazFmt }} m/s&sup2;</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">{{ number_format($t->p2p_z, 4) }} m/s&sup2;</td>
-                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">{{ $wayFmt }} m/s&sup2;</td>
-                  <td style="padding: 10px 12px; text-align: center;">
-                    <span style="background: {{ $condBg }}; color: {{ $condColor }}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px {{ $condBorder }} inset;">● {{ $condText }} ({{ number_format($t->confidence_score, 1) }}%)</span>
+                  <td style="padding: 10px 12px; white-space: nowrap;">{{ $timeFormatted }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1; white-space: nowrap;">{{ $wazFmt }} m/s&sup2;</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669; white-space: nowrap;">{{ number_format($t->p2p_z, 4) }} m/s&sup2;</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1; white-space: nowrap;">{{ $wayFmt }} m/s&sup2;</td>
+                  <td style="padding: 10px 12px; text-align: center; white-space: nowrap;">
+                    <span style="display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1.2; background: {{ $condBg }}; color: {{ $condColor }}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px {{ $condBorder }} inset;">● {{ $condText }} ({{ number_format($t->confidence_score, 1) }}%)</span>
                   </td>
-                  <td style="padding: 10px 12px; text-align: center;">
+                  <td style="padding: 10px 12px; text-align: center; white-space: nowrap;">
                     <button onclick="viewSessionDetail('{{ $sessionId }}', '{{ $condText }}', '{{ $wazFmt }}', '{{ number_format($t->p2p_z, 4) }}', '{{ $wayFmt }}', '{{ $timeFormatted }}', '{{ $t->node_code ?? 'ESP32-GEARSENSE-01' }}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
                   </td>
                 </tr>
@@ -878,7 +1060,7 @@
         </div>
 
         <!-- PAGINATION BAR -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+        <div class="history-pagination-bar" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
           <span id="pageInfoText" style="font-size: 12px; color: #64748b;">Halaman 1</span>
           <div id="paginationContainer" style="display: flex; align-items: center; gap: 6px;">
             <button id="btnPrevPage" onclick="changeHistoryPage('prev')" style="background: #f8fafc; border: none; box-shadow: 0 0 0 0.5px #cbd5e1 inset; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer;">Sebelumnya</button>
@@ -894,25 +1076,25 @@
 
       <!-- DISTRIBUSI KELAS KONDISI RODA GIGI -->
       <div class="section-title">
-        <span>DISTRIBUSI KELAS KONDISI TOTAL RODA GIGI</span>
+        <span>DISTRIBUSI KONDISI RODA GIGI</span>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr;">
         <!-- HORIZONTAL BAR CHART DISTRIBUSI KONDISI -->
         <div class="info-card">
-          <div class="info-card-header" style="justify-content: space-between;">
+          <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <i data-lucide="bar-chart-3" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
-              <span>DISTRIBUSI KONDISI TOTAL RODA GIGI</span>
+              <span>TOTAL DISTRIBUSI KONDISI</span>
             </div>
             <span id="donutTotalCount" style="font-size: 11.5px; color: #0d8a7c; font-weight: 700; background: #ccfbf1; padding: 2px 8px; border-radius: 6px;">{{ number_format($totalCount) }} Sampel</span>
           </div>
 
-          <div class="chart-container-box" style="width: 100%; height: 210px; position: relative;">
+          <div class="chart-container-box history-dist-chart-box" style="width: 100%; height: 210px; position: relative;">
             <canvas id="conditionDistributionChart"></canvas>
           </div>
 
-          <div class="model-info-footer" style="display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px;">
+          <div class="model-info-footer history-dist-legends" style="display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px;">
             <span id="legendNormal" style="color: #059669;">● Normal: {{ number_format($normalCount) }} ({{ $totalCount > 0 ? number_format(($normalCount / $totalCount) * 100, 1) : 0 }}%)</span>
             <span id="legendScoring" style="color: #d97706;">● Terkikis: {{ number_format($scoringCount) }} ({{ $totalCount > 0 ? number_format(($scoringCount / $totalCount) * 100, 1) : 0 }}%)</span>
             <span id="legendDamaged" style="color: #ef4444;">● Rusak: {{ number_format($damagedCount) }} ({{ $totalCount > 0 ? number_format(($damagedCount / $totalCount) * 100, 1) : 0 }}%)</span>
@@ -1269,6 +1451,9 @@
     const trendRtLabels = {!! json_encode(count($chartRtLabels ?? []) > 0 ? $chartRtLabels : ['20:30:00', '20:30:01']) !!};
     const trendRtP2p = {!! json_encode(count($chartRtP2p ?? []) > 0 ? $chartRtP2p : [0.05, 0.06]) !!};
 
+    const trendMobileMq = window.matchMedia('(max-width: 640px)');
+    const isTrendMobile = () => trendMobileMq.matches;
+
     const ctxTrend = document.getElementById('historyTrendChart').getContext('2d');
     const trendChart = new Chart(ctxTrend, {
       type: 'line',
@@ -1280,10 +1465,11 @@
             data: trend24hP2p,
             borderColor: '#0d8a7c',
             backgroundColor: 'rgba(13, 138, 124, 0.08)',
-            borderWidth: 2.2,
+            borderWidth: isTrendMobile() ? 1.8 : 2.2,
             tension: 0.35,
             fill: true,
-            pointRadius: 3,
+            pointRadius: isTrendMobile() ? 2 : 3,
+            pointHoverRadius: isTrendMobile() ? 4 : 5,
             pointBackgroundColor: '#0d8a7c'
           }
         ]
@@ -1291,10 +1477,25 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: {
+          padding: {
+            top: 4,
+            right: isTrendMobile() ? 4 : 8,
+            bottom: 0,
+            left: 0
+          }
+        },
         scales: {
           x: {
             grid: { color: '#f8fafc' },
-            ticks: { color: '#64748b', font: { size: 10, family: 'General Sans' } }
+            ticks: {
+              color: '#64748b',
+              autoSkip: true,
+              maxRotation: 0,
+              minRotation: 0,
+              maxTicksLimit: isTrendMobile() ? 5 : 12,
+              font: { size: isTrendMobile() ? 9 : 10, family: 'General Sans' }
+            }
           },
           y: {
             min: 0,
@@ -1302,8 +1503,11 @@
             grid: { color: '#f1f5f9' },
             ticks: {
               color: '#0f172a',
-              font: { size: 11, weight: 'bold', family: 'General Sans' },
-              callback: function(v) { return v.toFixed(2) + ' m/s²'; }
+              maxTicksLimit: isTrendMobile() ? 5 : 7,
+              font: { size: isTrendMobile() ? 9.5 : 11, weight: 'bold', family: 'General Sans' },
+              callback: function(v) {
+                return isTrendMobile() ? v.toFixed(2) : (v.toFixed(2) + ' m/s²');
+              }
             }
           }
         },
@@ -1312,6 +1516,26 @@
         }
       }
     });
+
+    function applyTrendChartResponsiveOptions() {
+      const mobile = isTrendMobile();
+      const ds = trendChart.data.datasets[0];
+      ds.borderWidth = mobile ? 1.8 : 2.2;
+      ds.pointRadius = mobile ? 2 : 3;
+      ds.pointHoverRadius = mobile ? 4 : 5;
+      trendChart.options.layout.padding.right = mobile ? 4 : 8;
+      trendChart.options.scales.x.ticks.maxTicksLimit = mobile ? 5 : 12;
+      trendChart.options.scales.x.ticks.font.size = mobile ? 9 : 10;
+      trendChart.options.scales.y.ticks.maxTicksLimit = mobile ? 5 : 7;
+      trendChart.options.scales.y.ticks.font.size = mobile ? 9.5 : 11;
+      trendChart.update('none');
+    }
+
+    if (typeof trendMobileMq.addEventListener === 'function') {
+      trendMobileMq.addEventListener('change', applyTrendChartResponsiveOptions);
+    } else if (typeof trendMobileMq.addListener === 'function') {
+      trendMobileMq.addListener(applyTrendChartResponsiveOptions);
+    }
 
     let currentTrendMode = '24h';
 
@@ -1438,18 +1662,18 @@
 
       const nodeCode = item.node_code || 'ESP32-GEARSENSE-01';
       tr.innerHTML = `
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c;">
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0d8a7c; white-space: nowrap;">
           <div>${escapeHtmlAttr(item.session_id)}</div>
           <div style="font-size: 10.5px; font-weight: 600; color: #64748b;">${escapeHtmlAttr(nodeCode)}</div>
         </td>
-        <td style="padding: 10px 12px;">${escapeHtmlAttr(item.time_formatted)}</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wl_z ?? item.wamp_z)} m/s&sup2;</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669;">${escapeHtmlAttr(item.p2p_z)} m/s&sup2;</td>
-        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1;">${escapeHtmlAttr(item.wl_y ?? item.wamp_y)} m/s&sup2;</td>
-        <td style="padding: 10px 12px; text-align: center;">
-          <span style="background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${escapeHtmlAttr(item.condition_text)} (${escapeHtmlAttr(item.confidence_score)}%)</span>
+        <td style="padding: 10px 12px; white-space: nowrap;">${escapeHtmlAttr(item.time_formatted)}</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1; white-space: nowrap;">${escapeHtmlAttr(item.wl_z ?? item.wamp_z)} m/s&sup2;</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #059669; white-space: nowrap;">${escapeHtmlAttr(item.p2p_z)} m/s&sup2;</td>
+        <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0369a1; white-space: nowrap;">${escapeHtmlAttr(item.wl_y ?? item.wamp_y)} m/s&sup2;</td>
+        <td style="padding: 10px 12px; text-align: center; white-space: nowrap;">
+          <span style="display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1.2; background: ${item.cond_bg}; color: ${item.cond_color}; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 6px; box-shadow: 0 0 0 0.5px ${item.cond_border} inset;">● ${escapeHtmlAttr(item.condition_text)} (${escapeHtmlAttr(item.confidence_score)}%)</span>
         </td>
-        <td style="padding: 10px 12px; text-align: center;">
+        <td style="padding: 10px 12px; text-align: center; white-space: nowrap;">
           <button onclick="viewSessionDetail('${escapeHtmlAttr(item.session_id)}', '${escapeHtmlAttr(item.condition_text)}', '${escapeHtmlAttr(item.wl_z ?? item.wamp_z)}', '${escapeHtmlAttr(item.p2p_z)}', '${escapeHtmlAttr(item.wl_y ?? item.wamp_y)}', '${escapeHtmlAttr(item.time_formatted)}', '${escapeHtmlAttr(nodeCode)}')" style="background: transparent; border: none; color: #0284c7; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Detail</button>
         </td>
       `;
@@ -1702,11 +1926,11 @@
         const badgeBorder = running ? '#10b981' : '#cbd5e1';
 
         return `
-          <div style="display: inline-flex; align-items: center; gap: 8px; background: ${badgeBg}; border: 1px solid ${badgeBorder}; border-radius: 10px; padding: 4px 10px; font-size: 12px;">
-            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">${t.node_code}</span>
-            <strong style="font-family: 'JetBrains Mono', monospace; color: ${meta.textColor};">${formatSensorTestDuration(t.elapsed_seconds)}</strong>
-            <span style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: ${meta.bg}; color: ${meta.color};">${meta.label}</span>
-            <button type="button" onclick="resetHistorySensorTimer('${t.node_code}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+          <div class="history-timer-pill" style="display: inline-flex; align-items: center; gap: 8px; background: ${badgeBg}; border: 1px solid ${badgeBorder}; border-radius: 10px; padding: 4px 10px; font-size: 12px;">
+            <span class="history-timer-node" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">${t.node_code}</span>
+            <strong class="history-timer-val" style="font-family: 'JetBrains Mono', monospace; color: ${meta.textColor};">${formatSensorTestDuration(t.elapsed_seconds)}</strong>
+            <span class="history-timer-badge" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: ${meta.bg}; color: ${meta.color};">${meta.label}</span>
+            <button type="button" class="history-timer-reset-btn" onclick="resetHistorySensorTimer('${t.node_code}')" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
           </div>
         `;
       }).join('');
@@ -2046,7 +2270,7 @@
             }
             if (summaryDeviceHeader) summaryDeviceHeader.style.color = '#065f46';
             if (summaryDeviceFooter) {
-              summaryDeviceFooter.innerText = 'Node ESP32 Aktif & Terhubung';
+              summaryDeviceFooter.innerText = 'Aktif & Terhubung';
               summaryDeviceFooter.style.color = '#059669';
             }
             if (nodeStatusSubText) {
@@ -2064,7 +2288,7 @@
             }
             if (summaryDeviceHeader) summaryDeviceHeader.style.color = '#991b1b';
             if (summaryDeviceFooter) {
-              summaryDeviceFooter.innerText = 'Node ESP32 Standby / Terputus';
+              summaryDeviceFooter.innerText = 'Standby / Terputus';
               summaryDeviceFooter.style.color = '#dc2626';
             }
             if (nodeStatusSubText) {
@@ -2105,7 +2329,7 @@
           // Perbarui teks total rekaman
           const totalRecordsCountVal = document.getElementById('totalRecordsCountVal');
           if (totalRecordsCountVal && typeof data.total_count !== 'undefined') {
-            totalRecordsCountVal.innerText = `${data.total_count.toLocaleString('id-ID')} Data Telemetri`;
+            totalRecordsCountVal.innerText = `${data.total_count.toLocaleString('id-ID')} Data`;
           }
 
           // Perbarui KPI Summary Cards
@@ -2120,13 +2344,13 @@
           }
 
           const summaryNormalCountFoot = document.getElementById('summaryNormalCountFoot');
-          if (summaryNormalCountFoot) summaryNormalCountFoot.innerText = `${data.normal_count.toLocaleString('id-ID')} Sesi Beroperasi Optimal`;
+          if (summaryNormalCountFoot) summaryNormalCountFoot.innerText = `${data.normal_count.toLocaleString('id-ID')} Data Normal`;
 
           const summaryAnomalyCount = document.getElementById('summaryAnomalyCount');
           if (summaryAnomalyCount) summaryAnomalyCount.innerText = `${(data.scoring_count + data.damaged_count).toLocaleString('id-ID')} Kejadian`;
 
           const summaryAnomalyFoot = document.getElementById('summaryAnomalyFoot');
-          if (summaryAnomalyFoot) summaryAnomalyFoot.innerText = `${data.scoring_count.toLocaleString('id-ID')} Terkikis, ${data.damaged_count.toLocaleString('id-ID')} Rusak`;
+          if (summaryAnomalyFoot) summaryAnomalyFoot.innerText = `${data.scoring_count.toLocaleString('id-ID')} Terkikis • ${data.damaged_count.toLocaleString('id-ID')} Rusak`;
 
           // Perbarui opsi dropdown filter status
           const filterSelect = document.getElementById('statusFilterSelect');

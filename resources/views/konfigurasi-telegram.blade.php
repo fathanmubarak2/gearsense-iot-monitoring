@@ -538,6 +538,249 @@
     .toast-gs.show { transform: translateY(0); opacity: 1; }
     .toast-gs.toast-success { border-left-color: #10b981; }
     .toast-gs.toast-error { border-left-color: #ef4444; }
+
+    /* MOBILE RESPONSIVE: KONFIGURASI TELEGRAM */
+    @media (max-width: 992px) {
+      .status-banner-text h4 {
+        font-size: 13.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      .status-banner-text p {
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
+      }
+
+      .switch-container {
+        width: 100% !important;
+        justify-content: space-between !important;
+        padding-top: 8px !important;
+        border-top: 1px solid rgba(13, 138, 124, 0.14) !important;
+      }
+
+      #monitoringStatusLabel {
+        font-size: 12.5px !important;
+      }
+
+      .clean-card-header {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+        padding-bottom: 10px !important;
+      }
+
+      .tg-add-recipient-btn {
+        padding: 7px 12px !important;
+        font-size: 12px !important;
+        min-height: 34px !important;
+      }
+
+      .form-label {
+        font-size: 12.5px !important;
+      }
+
+      .form-input {
+        height: 40px !important;
+        font-size: 13px !important;
+      }
+
+      .form-help {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+
+      .checkbox-pill {
+        padding: 9px 12px !important;
+      }
+
+      .checkbox-pill span {
+        font-size: 12.5px !important;
+      }
+
+      .tg-guide-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-auto-flow: row !important;
+        grid-auto-columns: auto !important;
+        overflow-x: visible !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      .tg-guide-grid .guide-box {
+        padding: 12px 14px !important;
+        border-radius: 12px !important;
+        gap: 10px !important;
+      }
+
+      .tg-guide-grid .guide-step-num {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 12.5px !important;
+      }
+
+      .tg-guide-grid .guide-box h5 {
+        font-size: 13px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .tg-guide-grid .guide-box p {
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tg-recipients-scroll {
+        max-height: none !important;
+        overflow-x: visible !important;
+      }
+
+      .recipients-table,
+      .recipients-table tbody {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .recipients-table thead {
+        display: none !important;
+      }
+
+      .recipients-table tbody tr {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: 8px 10px !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .recipients-table tbody tr:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .recipients-table td {
+        border-bottom: none !important;
+        padding: 0 !important;
+      }
+
+      .recipients-table td.tg-rec-name {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        min-width: 0 !important;
+      }
+
+      .recipients-table td.tg-rec-status {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        align-self: start !important;
+        text-align: right !important;
+      }
+
+      .recipients-table td.tg-rec-chatid {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        padding: 7px 10px !important;
+        font-size: 12.5px !important;
+      }
+
+      .recipients-table td.tg-rec-chatid::before {
+        content: attr(data-label);
+        font-family: 'General Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+      }
+
+      .recipients-table td.tg-rec-actions {
+        grid-column: 1 / -1 !important;
+        padding-top: 4px !important;
+      }
+
+      .tg-rec-action-group {
+        display: grid !important;
+        grid-template-columns: 1fr auto auto !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+
+      .tg-rec-action-group button {
+        justify-content: center !important;
+        min-height: 34px !important;
+        padding: 6px 12px !important;
+      }
+
+      .recipients-table tr#emptyRow {
+        display: block !important;
+        background: #f8fafc !important;
+      }
+
+      .recipients-table tr#emptyRow td {
+        display: block !important;
+        padding: 20px 12px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .tg-form-actions {
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin-top: 18px !important;
+      }
+
+      .tg-form-actions .btn-primary-gs,
+      .tg-form-actions .btn-outline-gs {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+      }
+
+      .custom-modal-box {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+        border-radius: 16px !important;
+      }
+
+      .custom-modal-header {
+        padding: 14px 16px !important;
+      }
+
+      .custom-modal-body {
+        padding: 16px !important;
+      }
+
+      .custom-modal-footer {
+        padding: 12px 16px !important;
+        flex-wrap: wrap !important;
+      }
+
+      .toast-container-gs {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 16px !important;
+      }
+
+      .toast-gs {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 11px 14px !important;
+        font-size: 12.5px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -656,7 +899,7 @@
               </div>
             </div>
 
-            <div style="display: flex; gap: 10px; margin-top: 24px;">
+            <div class="tg-form-actions" style="display: flex; gap: 10px; margin-top: 24px;">
               <button type="submit" class="btn-primary-gs">
                 <i data-lucide="check" style="width: 17px; height: 17px;"></i>
                 <span>Simpan Pengaturan</span>
@@ -676,13 +919,13 @@
               <i data-lucide="users" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
               <span>Daftar Penerima Notifikasi</span>
             </div>
-            <button type="button" class="btn-primary-gs" onclick="openModalAdd()" style="padding: 8px 16px; font-size: 13px;">
+            <button type="button" class="btn-primary-gs tg-add-recipient-btn" onclick="openModalAdd()" style="padding: 8px 16px; font-size: 13px;">
               <i data-lucide="user-plus" style="width: 15px; height: 15px;"></i>
               <span>Tambah Kontak</span>
             </button>
           </div>
 
-          <div style="overflow-x: auto; max-height: 380px;">
+          <div class="tg-recipients-scroll" style="overflow-x: auto; max-height: 380px;">
             <table class="recipients-table">
               <thead>
                 <tr>
@@ -695,20 +938,20 @@
               <tbody id="recipientsBody">
                 @forelse($recipients as $rec)
                   <tr id="row-rec-{{ $rec->id }}">
-                    <td>
+                    <td class="tg-rec-name">
                       <div style="font-weight: 700; color: #0f172a;">{{ $rec->recipient_name }}</div>
                       <div style="font-size: 11px; color: #64748b;">{{ $rec->type === 'GROUP' ? 'Grup Telegram' : 'Akun Pribadi' }}</div>
                     </td>
-                    <td style="font-family: monospace; font-weight: 700; color: #0d8a7c;">
+                    <td class="tg-rec-chatid" data-label="Chat ID" style="font-family: monospace; font-weight: 700; color: #0d8a7c;">
                       {{ $rec->chat_id }}
                     </td>
-                    <td style="text-align: center;">
+                    <td class="tg-rec-status" style="text-align: center;">
                       <span id="badge-mute-{{ $rec->id }}" style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; {{ $rec->is_active ? 'background: #ccfbf1; color: #0f766e;' : 'background: #fee2e2; color: #b91c1c;' }}">
                         {{ $rec->is_active ? 'Aktif' : 'Dibisukan' }}
                       </span>
                     </td>
-                    <td style="text-align: center;">
-                      <div style="display: flex; gap: 6px; justify-content: center;">
+                    <td class="tg-rec-actions" style="text-align: center;">
+                      <div class="tg-rec-action-group" style="display: flex; gap: 6px; justify-content: center;">
                         <button type="button" class="btn-sm-ping" onclick="pingTarget('{{ $rec->chat_id }}', '{{ addslashes($rec->recipient_name) }}')" title="Kirim Pesan Tes">
                           <i data-lucide="send" style="width: 12px; height: 12px;"></i> Tes
                         </button>
@@ -742,29 +985,29 @@
       </div>
 
       <div class="clean-card" style="margin-bottom: 24px;">
-        <div class="guide-grid">
+        <div class="guide-grid tg-guide-grid">
           
           <div class="guide-box">
             <div class="guide-step-num">1</div>
             <div>
-              <h5>Buat Bot, Simpan &amp; Aktifkan</h5>
-              <p>Buka Telegram, cari <strong>@BotFather</strong> dan ketik <code>/newbot</code>. Salin <strong>Bot Token API</strong> ke form di atas, aktifkan switch <strong>Notifikasi Aktif</strong>, pilih pemicu (<strong>Scoring</strong>/<strong>Damaged</strong>), lalu klik <strong>Simpan Pengaturan</strong>.</p>
+              <h5>Buka &amp; Aktifkan @gearsensebot</h5>
+              <p>Buka aplikasi Telegram, cari username <strong>@gearsensebot</strong>, lalu tekan tombol <strong>Start</strong> (atau ketik <code>/start</code>). Langkah ini <strong>wajib</strong> agar bot diizinkan mengirim pesan ke akun Anda. Untuk notifikasi tim, undang <strong>@gearsensebot</strong> ke dalam grup Telegram.</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">2</div>
             <div>
-              <h5>Tekan Start di Bot &amp; Isi Chat ID</h5>
-              <p><strong>Wajib:</strong> buka chat bot milik Anda lalu tekan <strong>Start</strong> (atau undang bot ke grup). Ambil Chat ID pribadi dari <strong>@userinfobot</strong> (atau <code>-100xxx</code> grup via <strong>@RawDataBot</strong>), lalu tambahkan lewat <strong>Tambah Kontak</strong>.</p>
+              <h5>Ambil Chat ID &amp; Tambah Kontak</h5>
+              <p>Cari <strong>@userinfobot</strong> di Telegram lalu tekan <strong>Start</strong> untuk mendapatkan <strong>Chat ID</strong> pribadi Anda (untuk grup, gunakan ID berawalan <code>-100</code> via <strong>@RawDataBot</strong>). Klik <strong>+ Tambah Kontak</strong> di atas, masukkan nama &amp; Chat ID, lalu simpan.</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">3</div>
             <div>
-              <h5>Uji Kirim &amp; Siap Memantau</h5>
-              <p>Klik <strong>Uji Kirim Pesan</strong> (atau ikon kirim di baris kontak). Jika pesan uji masuk ke Telegram Anda, sistem otomatis mengirim peringatan saat terdeteksi anomali <strong>SCORING</strong> / <strong>DAMAGED</strong>.</p>
+              <h5>Aktifkan Notifikasi &amp; Uji Kirim</h5>
+              <p>Pastikan switch <strong>Notifikasi Aktif</strong> menyala dan pemicu (<strong>Scoring</strong> / <strong>Damaged</strong>) sudah dicentang. Klik tombol <strong>Tes</strong> pada kontak Anda (atau <strong>Uji Kirim Pesan</strong>). Jika pesan masuk dari <strong>@gearsensebot</strong>, sistem siap memantau otomatis.</p>
             </div>
           </div>
 

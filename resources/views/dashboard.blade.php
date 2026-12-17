@@ -664,13 +664,156 @@
     .kpi-card:hover {
       transform: translateY(-3px);
     }
-  
 
-    
+    @media (max-width: 992px) {
+      .dash-kpi-header-row {
+        margin-bottom: 0 !important;
+        gap: 10px !important;
+      }
 
-  
-    
-  
+      .dash-status-pills {
+        width: 100% !important;
+        gap: 8px !important;
+      }
+
+      .dash-uptime-pill {
+        width: 100% !important;
+        padding: 6px 10px !important;
+        font-size: 10px !important;
+        gap: 5px !important;
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+      }
+
+      .dash-uptime-pill > svg {
+        width: 13px !important;
+        height: 13px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .dash-uptime-label {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        min-width: 0 !important;
+      }
+
+      #kpiUptimeVal {
+        font-size: clamp(9.5px, 2.5vw, 11px) !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      #dashTimerStatusBadge {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      .dash-timer-reset-btn {
+        position: relative !important;
+        padding: 2px 7px !important;
+        font-size: 9.5px !important;
+        min-height: 24px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      .dash-timer-reset-btn::after {
+        content: "" !important;
+        position: absolute !important;
+        inset: -6px !important;
+      }
+
+      .dash-anomali-pill {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        gap: 6px !important;
+      }
+
+      .dash-telemetry-section-title {
+        margin-top: 16px !important;
+      }
+
+      #classificationLiveStatusBadge {
+        font-size: 10.5px !important;
+        padding: 4px 10px !important;
+      }
+
+      .dash-class-card-tag {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+        border-radius: 4px !important;
+      }
+
+      .dash-class-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        grid-auto-columns: auto !important;
+        overflow-x: visible !important;
+        gap: 6px !important;
+        margin: 8px 0 0 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      .dash-class-grid > div {
+        padding: 8px 7px !important;
+        border-radius: 10px !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+      }
+
+      .dash-class-grid .dash-class-top {
+        margin-bottom: 3px !important;
+        gap: 3px !important;
+        align-items: flex-start !important;
+      }
+
+      .dash-class-grid .dash-class-rf {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0 !important;
+      }
+
+      .dash-class-grid .dash-class-dot {
+        width: 7px !important;
+        height: 7px !important;
+        flex-shrink: 0 !important;
+        margin-top: 2px !important;
+      }
+
+      .dash-class-grid .dash-class-name {
+        font-size: 11.5px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .dash-class-grid .dash-class-desc {
+        font-size: 9.5px !important;
+        line-height: 1.3 !important;
+      }
+
+      .model-info-footer {
+        font-size: 11px !important;
+        padding-top: 8px !important;
+      }
+
+      .incident-log-item {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+        gap: 8px !important;
+      }
+
+      .btn-resolve-incident {
+        align-self: flex-end !important;
+        padding: 4px 10px !important;
+        font-size: 10.5px !important;
+        min-height: 28px !important;
+      }
+    }
     </style>
 </head>
 <body>
@@ -723,53 +866,38 @@
       <!-- HERO STATUS CARD -->
       <div class="hero-card">
         <div class="hero-header">KONDISI RODA GIGI SAAT INI :</div>
-        
-        <div class="condition-badges-row">
-          <div class="status-badge badge-normal" id="badgeNormal" style="opacity: 0.35;">
-            <span class="indicator-dot"></span>
-            <span>NORMAL</span>
-          </div>
-          <div class="status-badge badge-damaged" id="badgeDamaged" style="opacity: 0.35;">
-            <span class="indicator-dot"></span>
-            <span>DAMAGED</span>
-          </div>
-          <div class="status-badge badge-scoring" id="badgeScoring" style="opacity: 0.35;">
-            <span class="indicator-dot"></span>
-            <span>SCORING</span>
-          </div>
-        </div>
 
         <div class="hero-details-list">
           <div class="hero-details-row">
             <span class="label">Tingkat Keyakinan :</span>
-            <span class="value" id="aiConfidenceVal">98.5%</span>
+            <span class="value" id="aiConfidenceVal">--</span>
           </div>
           <div class="hero-details-row">
             <span class="label">Terakhir Diperbarui :</span>
-            <span class="value" id="lastUpdatedVal">1 detik yang lalu</span>
+            <span class="value" id="lastUpdatedVal">Menunggu data sensor...</span>
           </div>
           <div class="hero-details-row">
-            <span class="label">Rekomendasi Preskriptif :</span>
-            <span class="value" id="prescriptiveAdviceVal">Kondisi transmisi gear beroperasi optimal. Tidak diperlukan tindakan perbaikan saat ini.</span>
+            <span class="label">Saran Tindakan :</span>
+            <span class="value" id="prescriptiveAdviceVal">Menunggu koneksi ESP32 dan sensor ADXL345.</span>
           </div>
         </div>
       </div>
 
       <!-- KPI SECTION HEADER WITH OPERATIONAL STATUS PILLS -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+      <div class="dash-kpi-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
         <div class="section-title" style="margin: 0;">
           <i data-lucide="activity" style="width: 18px; height: 18px; color: #0d8a7c; display: inline-block; vertical-align: middle; margin-right: 6px;"></i>
-          <span>KARTU METRIK UTAMA: FITUR PARAMETER SINYAL GETARAN</span>
+          <span>METRIK GETARAN REAL-TIME</span>
         </div>
-        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-          <div style="background: #ffffff; padding: 5px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div class="dash-status-pills" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <div class="dash-uptime-pill" style="background: #ffffff; padding: 5px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="clock" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
-            <span style="color: #64748b; font-weight: 600;">Uptime (<span id="dashTimerNodeCode" style="color: #0f172a; font-family: 'JetBrains Mono', monospace;">ESP32-GEARSENSE-01</span>):</span>
+            <span class="dash-uptime-label" style="color: #64748b; font-weight: 600;">Uptime (<span id="dashTimerNodeCode" style="color: #0f172a; font-family: 'JetBrains Mono', monospace;">ESP32-GEARSENSE-01</span>):</span>
             <strong id="kpiUptimeVal" style="color: #64748b; font-family: 'JetBrains Mono', monospace;">00j : 00m : 00d</strong>
             <span id="dashTimerStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f1f5f9; color: #64748b;">STANDBY</span>
-            <button type="button" onclick="resetDashboardSensorTimer()" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
+            <button type="button" class="dash-timer-reset-btn" onclick="resetDashboardSensorTimer()" style="background: #f1f5f9; color: #475569; border: none; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Reset</button>
           </div>
-          <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+          <div class="dash-anomali-pill" style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <i data-lucide="bell" style="width: 15px; height: 15px; color: #0d8a7c;"></i>
             <span style="color: #64748b; font-weight: 600;">Anomali Hari Ini:</span>
             <strong id="kpiAnomaliVal" style="color: {{ ($anomaliesToday ?? 0) > 0 ? '#dc2626' : '#059669' }};">
@@ -787,7 +915,7 @@
             <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_z</span>
           </div>
           <div class="kpi-value" id="kpiWampVal">-- m/s&sup2;</div>
-          <div class="kpi-footer" id="kpiWampFooter">Waveform Length Sumbu Z</div>
+          <div class="kpi-footer" id="kpiWampFooter">Waveform Sumbu Z</div>
         </div>
 
         <!-- CARD 2: PEAK-TO-PEAK Z -->
@@ -796,7 +924,7 @@
             <i data-lucide="zap" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>PEAK-TO-PEAK Z</span>
           </div>
           <div class="kpi-value" id="kpiP2pVal">-- m/s&sup2;</div>
-          <div class="kpi-footer" id="kpiP2pFooter">Amplitudo Puncak Sumbu Z</div>
+          <div class="kpi-footer" id="kpiP2pFooter">Amplitudo Puncak Z</div>
         </div>
 
         <!-- CARD 3: WL_y -->
@@ -805,78 +933,82 @@
             <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: #0d8a7c;"></i><span>WL_y</span>
           </div>
           <div class="kpi-value" id="kpiWampYVal">-- m/s&sup2;</div>
-          <div class="kpi-footer" id="kpiWampYFooter">Waveform Length Sumbu Y</div>
+          <div class="kpi-footer" id="kpiWampYFooter">Waveform Sumbu Y</div>
         </div>
       </div>
 
       <!-- TELEMETRY SECTION TITLE -->
-      <div class="section-title">
-        <span>STATUS &amp; DETAIL KLASIFIKASI KERUSAKAN RODA GIGI</span>
+      <div class="section-title dash-telemetry-section-title" style="margin-top: 8px;">
+        <span>STATUS KLASIFIKASI RODA GIGI</span>
       </div>
 
       <!-- TELEMETRY PREVIEW CARD -->
       <div class="telemetry-card">
-        <div class="telemetry-header-bar">
-          <div class="telemetry-title" style="display: flex; align-items: center; gap: 10px;">
-            <i data-lucide="shield-check" style="width: 20px; height: 20px; color: #0d8a7c;"></i>
-            <span>Evaluasi Kondisi Transmisi Roda Gigi</span>
+        <div class="telemetry-header-bar" style="flex-wrap: wrap; gap: 8px;">
+          <div class="telemetry-title" style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
+            <span>Kondisi Roda Gigi</span>
           </div>
-                    <div id="classificationLiveStatusBadge" style="font-size: 13px; font-weight: 700; background: #ecfdf5; color: #065f46; padding: 4px 14px; border-radius: 8px; box-shadow: 0 0 0 0.5px #10b981 inset; display: flex; align-items: center; gap: 8px;">
+          <div id="classificationLiveStatusBadge" style="font-size: 12.5px; font-weight: 700; background: #ecfdf5; color: #065f46; padding: 4px 12px; border-radius: 8px; box-shadow: 0 0 0 0.5px #10b981 inset; display: flex; align-items: center; gap: 7px;">
             <span id="classificationLiveDot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
-            <span id="classificationLiveBadgeText">MEMERIKSA KONEKSI SENSOR...</span>
+            <span id="classificationLiveBadgeText">MEMERIKSA SENSOR...</span>
           </div>
         </div>
 
         <!-- 3 KLASIFIKASI CARDS BERDAMPINGAN -->
-        <div class="responsive-3col-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0;">
+        <div class="responsive-3col-grid dash-class-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 0 0;">
           
           <!-- KELAS 1: NORMAL -->
-          <div id="cardClassNormal" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span style="font-size: 12.5px; font-weight: 800; color: #065f46; letter-spacing: 0.05em; text-transform: uppercase;">&bull; NORMAL</span>
-              <span id="dotClassNormal" style="width: 12px; height: 12px; border-radius: 50%; background: #94a3b8;"></span>
+          <div id="cardClassNormal" style="border-radius: 14px; padding: 16px 18px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="dash-class-top" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="dash-class-rf" style="font-size: 11.5px; font-weight: 800; color: #065f46; letter-spacing: 0.04em; text-transform: uppercase;">&bull; Kelas RF 0</span>
+                <span class="dash-class-dot" id="dotClassNormal" style="width: 10px; height: 10px; border-radius: 50%; background: #94a3b8;"></span>
+              </div>
+              <div class="dash-class-name" style="font-size: 20px; font-weight: 800; color: #065f46; margin-bottom: 6px;">NORMAL</div>
+              <div class="dash-class-desc" style="font-size: 12.5px; color: #166534; font-weight: 600; line-height: 1.45;">Kondisi sehat, getaran stabil dan bebas keausan.</div>
             </div>
-            <div style="font-size: 26px; font-weight: 800; color: #065f46; margin-bottom: 8px;">NORMAL</div>
-            <div style="font-size: 13px; color: #166534; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Kondisi Baru / Beroperasi Optimal. Bebas keausan permukaan dan fluktuasi rendah.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #047857; background: #dcfce7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 0: Normal | WL_z, P2P_z, WL_y Stabil</div>
+            <div>
+              <span class="dash-class-card-tag" style="font-size: 11px; font-weight: 700; color: #047857; background: #dcfce7; padding: 3px 9px; border-radius: 6px; display: inline-block;">Aman &amp; Optimal</span>
+            </div>
           </div>
 
           <!-- KELAS 2: SCORING -->
-          <div id="cardClassScoring" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span style="font-size: 12.5px; font-weight: 800; color: #92400e; letter-spacing: 0.05em; text-transform: uppercase;">&bull; TERKIKIS</span>
-              <span id="dotClassScoring" style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b;"></span>
+          <div id="cardClassScoring" style="border-radius: 14px; padding: 16px 18px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="dash-class-top" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="dash-class-rf" style="font-size: 11.5px; font-weight: 800; color: #92400e; letter-spacing: 0.04em; text-transform: uppercase;">&bull; Kelas RF 2: Terkikis</span>
+                <span class="dash-class-dot" id="dotClassScoring" style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></span>
+              </div>
+              <div class="dash-class-name" style="font-size: 20px; font-weight: 800; color: #92400e; margin-bottom: 6px;">SCORING</div>
+              <div class="dash-class-desc" style="font-size: 12.5px; color: #78350f; font-weight: 600; line-height: 1.45;">Keausan ringan pada permukaan gigi. Perlu pelumasan.</div>
             </div>
-            <div style="font-size: 26px; font-weight: 800; color: #92400e; margin-bottom: 8px;">SCORING</div>
-            <div style="font-size: 13px; color: #78350f; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Peringatan Dini: Erosi addendum &amp; goresan permukaan gigi. Butuh pembersihan debris &amp; pelumasan ulang.</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 2: Terkikis | Keausan Permukaan Gigi</div>
+            <div>
+              <span class="dash-class-card-tag" style="font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 6px; display: inline-block;">Peringatan Dini</span>
+            </div>
           </div>
 
           <!-- KELAS 3: DAMAGED -->
-          <div id="cardClassDamaged" style="border-radius: 14px; padding: 22px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span style="font-size: 12.5px; font-weight: 800; color: #991b1b; letter-spacing: 0.05em; text-transform: uppercase;">&bull; RUSAK</span>
-              <span id="dotClassDamaged" style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></span>
+          <div id="cardClassDamaged" style="border-radius: 14px; padding: 16px 18px; border: 1px solid #cbd5e1; background: #ffffff; opacity: 0.45; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div class="dash-class-top" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="dash-class-rf" style="font-size: 11.5px; font-weight: 800; color: #991b1b; letter-spacing: 0.04em; text-transform: uppercase;">&bull; Kelas RF 1: Rusak</span>
+                <span class="dash-class-dot" id="dotClassDamaged" style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
+              </div>
+              <div class="dash-class-name" style="font-size: 20px; font-weight: 800; color: #991b1b; margin-bottom: 6px;">DAMAGED</div>
+              <div class="dash-class-desc" style="font-size: 12.5px; color: #7f1d1d; font-weight: 600; line-height: 1.45;">Retak atau patah gigi. Hentikan konveyor segera!</div>
             </div>
-            <div style="font-size: 26px; font-weight: 800; color: #991b1b; margin-bottom: 8px;">DAMAGED</div>
-            <div style="font-size: 13px; color: #7f1d1d; font-weight: 600; line-height: 1.5; margin-bottom: 14px;">Bahaya Kritis: Retak gigi atau patah pada dedendum. Konveyor harus segera dihentikan untuk ganti gear!</div>
-            <div style="font-size: 11.5px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 10px; border-radius: 6px; display: inline-block;">Kelas RF 1: Rusak | Lonjakan Ekstrem WL_z, P2P_z, WL_y</div>
+            <div>
+              <span class="dash-class-card-tag" style="font-size: 11px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 3px 9px; border-radius: 6px; display: inline-block;">Bahaya Kritis</span>
+            </div>
           </div>
 
-        </div>
-
-        <div class="telemetry-footer-bar">
-          <span id="sensorStatusLabel">Indikator Sensor: <span id="sensorStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span> <strong id="sensorStatusText" style="color: #0d8a7c;">ADXL345 ONLINE</strong></span>
-          <span>|</span>
-          <span id="sensorSamplingRate">Sampling: 50 Hz</span>
-          <span>|</span>
-          <span id="sensorBufferWindow">Buffer: 50 Sampel / 1.0 Detik</span>
         </div>
       </div>
 
       <!-- BOTTOM SECTION TITLE -->
       <div class="section-title">
-        <span>DUA KOLOM INFORMASI BAWAH:</span>
+        <span>ANALISIS AI &amp; LOG INSIDEN</span>
       </div>
 
       <!-- TWO COLUMNS BOTTOM -->
@@ -885,7 +1017,7 @@
         <!-- KOLOM KIRI: DISTRIBUSI PROBABILITAS -->
         <div class="info-card">
           <div class="info-card-header">
-            <i data-lucide="cpu" style="width: 18px; height: 18px; color: #0d8a7c;"></i><span>DISTRIBUSI PROBABILITAS MODEL AI</span>
+            <i data-lucide="cpu" style="width: 18px; height: 18px; color: #0d8a7c;"></i><span>PROBABILITAS KLASIFIKASI AI</span>
           </div>
 
           <div class="prob-rows-list">
@@ -918,7 +1050,7 @@
           </div>
 
           <div class="model-info-footer">
-            Model: Random Forest (300 Trees) | Fitur: WL_z, P2P_z, WL_y (m/s&sup2;)
+            Model: Random Forest (300 Trees)
           </div>
         </div>
 
@@ -942,7 +1074,7 @@
           <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #0d8a7c;"></i>
-              <span>LOG AKTIVITAS &amp; INSIDEN TERAKHIR</span>
+              <span>LOG INSIDEN TERAKHIR</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <span id="openIncidentBadge" class="open-incident-count-badge" style="{{ $resolvedOpenCount > 0 ? 'background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;' : 'background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;' }}">
@@ -1184,8 +1316,6 @@
         const isOnline = (data && data.status === 'ONLINE' && data.is_online !== false);
         latestTelemetryState.isOnline = isOnline;
 
-        const dot = document.getElementById('sensorStatusDot');
-        const txt = document.getElementById('sensorStatusText');
         const liveDot = document.getElementById('classificationLiveDot');
         const liveBadge = document.getElementById('classificationLiveStatusBadge');
         const liveBadgeTxt = document.getElementById('classificationLiveBadgeText');
@@ -1198,19 +1328,12 @@
           latestTelemetryState.wampY = parseFloat(data.wl_y ?? data.wamp_y) || 0;
           latestTelemetryState.fisScore = parseFloat(data.rf_score ?? data.fis_score) || 0;
 
-          if (dot && txt) {
-            dot.style.background = '#10b981';
-            dot.style.boxShadow = '0 0 8px #10b981';
-            txt.innerText = 'ADXL345 ONLINE';
-            txt.style.color = '#0d8a7c';
-          }
-
           if (liveDot && liveBadge && liveBadgeTxt) {
             liveDot.style.background = '#10b981';
             liveDot.style.boxShadow = '0 0 8px #10b981';
             liveBadge.style.background = '#ecfdf5';
             liveBadge.style.color = '#065f46';
-            liveBadgeTxt.innerText = 'KLASIFIKASI AKTIF: ' + latestTelemetryState.condition;
+            liveBadgeTxt.innerText = 'AKTIF: ' + latestTelemetryState.condition;
           }
 
           // Update KPI Cards (3 Fitur Parameter Sinyal Getaran Terpilih: WL_z, P2P_z, WL_y dalam m/s^2)
@@ -1240,16 +1363,6 @@
           }
 
           syncDashboardTimerFromApi(data);
-
-          // Update sampling rate dan buffer window secara dinamis dari sensor ESP32
-          const sRate = document.getElementById('sensorSamplingRate');
-          if (sRate) {
-            sRate.innerText = 'Sampling: ' + (data.sampling_rate_hz || 50) + ' Hz';
-          }
-          const sBuf = document.getElementById('sensorBufferWindow');
-          if (sBuf) {
-            sBuf.innerText = 'Buffer: ' + (data.sampling_rate_hz || 50) + ' Sampel / 1.0 Detik';
-          }
 
           // Update Condition Badges di Hero Banner
           const bNormal = document.getElementById('badgeNormal');
@@ -1328,24 +1441,16 @@
 
         } else {
           // Hardware OFFLINE / STANDBY: Redupkan semua kartu kondisi (tidak ada yang aktif)
-          const dot = document.getElementById('sensorStatusDot');
-          const txt = document.getElementById('sensorStatusText');
           const liveDot = document.getElementById('classificationLiveDot');
           const liveBadge = document.getElementById('classificationLiveStatusBadge');
           const liveBadgeTxt = document.getElementById('classificationLiveBadgeText');
 
-          if (dot && txt) {
-            dot.style.background = '#ef4444';
-            dot.style.boxShadow = '0 0 8px #ef4444';
-            txt.innerText = 'ADXL345 OFFLINE';
-            txt.style.color = '#ef4444';
-          }
           if (liveDot && liveBadge && liveBadgeTxt) {
             liveDot.style.background = '#ef4444';
             liveDot.style.boxShadow = '0 0 8px #ef4444';
             liveBadge.style.background = '#fef2f2';
             liveBadge.style.color = '#991b1b';
-            liveBadgeTxt.innerText = 'STANDBY: SENSOR / ESP32 BELUM TERHUBUNG';
+            liveBadgeTxt.innerText = 'STANDBY (OFFLINE)';
           }
 
           // Matikan glow pada seluruh kartu 3 status klasifikasi
@@ -1378,7 +1483,7 @@
 
           if (aiConf) aiConf.innerText = '--';
           if (lastUp) lastUp.innerText = 'Sensor Terputus';
-          if (presc) presc.innerText = 'Perangkat keras ESP32 dan sensor ADXL345 belum terhubung. Silakan pasang kabel dan nyalakan ESP32 untuk memulai klasifikasi getaran.';
+          if (presc) presc.innerText = 'ESP32 & sensor belum terhubung. Nyalakan perangkat untuk memulai pemantauan.';
 
           // Reset KPI cards ke status Standby (3 Fitur Parameter Sinyal Getaran Terpilih)
           const kpiP2p = document.getElementById('kpiP2pVal');

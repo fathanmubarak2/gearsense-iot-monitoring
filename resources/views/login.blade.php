@@ -166,7 +166,7 @@
     .login-title {
       font-size: 28px;
       font-weight: 800;
-      color: #000000;
+      color: #ffffff;
       margin-bottom: 6px;
       letter-spacing: -0.4px;
     }
@@ -175,7 +175,7 @@
       font-family: 'General Sans', sans-serif !important;
       font-weight: 700 !important;
       font-size: 15px;
-      color: #ffffff;
+      color: #ccfbf1;
       margin-bottom: 30px;
       letter-spacing: 0.2px;
     }
