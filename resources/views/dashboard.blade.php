@@ -813,6 +813,35 @@
         font-size: 10.5px !important;
         min-height: 28px !important;
       }
+
+      .dash-incident-header {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+
+      .dash-incident-title {
+        font-size: 10.5px !important;
+        white-space: nowrap !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+      }
+
+      .dash-incident-controls {
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .open-incident-count-badge {
+        font-size: 9.5px !important;
+        padding: 3px 6px !important;
+        white-space: nowrap !important;
+      }
+
+      .incident-filter-select {
+        font-size: 10.5px !important;
+        padding: 3px 6px !important;
+        min-height: 28px !important;
+      }
     }
     </style>
 </head>
@@ -1071,12 +1100,12 @@
               : collect($incidentItems)->where('is_resolved', false)->count();
         @endphp
         <div class="info-card">
-          <div class="info-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #156347;"></i>
+          <div class="info-card-header dash-incident-header" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div class="dash-incident-title" style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: #156347; flex-shrink: 0;"></i>
               <span>LOG INSIDEN TERAKHIR</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="dash-incident-controls" style="display: flex; align-items: center; gap: 8px;">
               <span id="openIncidentBadge" class="open-incident-count-badge" style="{{ $resolvedOpenCount > 0 ? 'background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;' : 'background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;' }}">
                 {{ $resolvedOpenCount }} OPEN
               </span>

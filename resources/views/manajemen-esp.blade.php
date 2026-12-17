@@ -1242,7 +1242,7 @@
         <p style="font-size: 13px; color: #475569; margin: 0;">
           Sesuaikan identitas node berikut pada kode firmware ESP32 di Arduino IDE agar data getaran terpetakan tepat ke unit <strong id="snippetUnitName">...</strong>:
         </p>
-        <div class="code-snippet-box" id="snippetCodeContent"></div>
+        <div class="code-snippet-box" id="snippetCodeContent" data-no-translate></div>
       </div>
 
       <div class="modal-footer">

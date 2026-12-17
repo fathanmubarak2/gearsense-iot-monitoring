@@ -1084,7 +1084,7 @@
 
         <div class="form-group">
           <label class="form-label">Kata Sandi Baru</label>
-          <input type="password" id="newPasswordInput" class="form-input" placeholder="Masukkan kata sandi baru (min 8 karakter)">
+          <input type="password" id="newPasswordInput" class="form-input" placeholder="Masukkan kata sandi baru (min 6 karakter)">
         </div>
 
         <div class="form-group">

@@ -497,6 +497,65 @@
     display: none;
   }
 
+  .gs-lang-switcher {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+    gap: 3px !important;
+  }
+
+  .gs-lang-btn {
+    padding: 4px 10px !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+    line-height: 1.2 !important;
+  }
+
+  .gs-lang-btn:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+  }
+
+  .gs-lang-btn.active {
+    background: #93e5a6 !important;
+    color: #123528 !important;
+  }
+
+  .sidebar-lang-wrap {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 10px !important;
+  }
+
+  .sidebar.collapsed .sidebar-lang-wrap {
+    display: none !important;
+  }
+
+  .gs-mobile-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .gs-mobile-header .gs-lang-switcher {
+    padding: 2px !important;
+    border-radius: 8px !important;
+  }
+
+  .gs-mobile-header .gs-lang-btn {
+    padding: 3px 7px !important;
+    font-size: 10px !important;
+  }
+
   @media (max-width: 992px) {
     .gs-mobile-header {
       display: flex !important;
@@ -696,7 +755,16 @@
       <img src="{{ asset('assets/logo_teal_clean.png') }}" alt="Gearsense Logo" onerror="this.src='{{ asset('assets/logo.png') }}'">
     </div>
   </div>
-  <span class="gs-mobile-role-badge">{{ $isAdmin ? 'ADMIN' : 'OPERATOR' }}</span>
+  @php
+    $activeLocale = app()->getLocale();
+  @endphp
+  <div class="gs-mobile-header-right">
+    <div class="gs-lang-switcher" aria-label="{{ __('Pilih Bahasa') }}">
+      <a href="{{ route('locale.switch', 'id') }}" class="gs-lang-btn {{ $activeLocale === 'id' ? 'active' : '' }}">ID</a>
+      <a href="{{ route('locale.switch', 'en') }}" class="gs-lang-btn {{ $activeLocale === 'en' ? 'active' : '' }}">EN</a>
+    </div>
+    <span class="gs-mobile-role-badge">{{ $isAdmin ? 'ADMIN' : 'OPERATOR' }}</span>
+  </div>
 </header>
 
 <div class="gs-mobile-backdrop" id="gsMobileBackdrop" onclick="closeMobileSidebar()"></div>
@@ -742,28 +810,28 @@
   </div>
 
   <!-- 1. MENU PEMANTAUAN (ADMIN) -->
-  <div class="menu-category-title">Menu pemantauan</div>
+  <div class="menu-category-title">{{ __('Menu pemantauan') }}</div>
   <ul class="nav-list">
     <li>
-      <a href="{{ route('dashboard') }}" class="nav-item {{ $activePage === 'dashboard' ? 'active' : '' }}" data-tooltip="Overview">
+      <a href="{{ route('dashboard') }}" class="nav-item {{ $activePage === 'dashboard' ? 'active' : '' }}" data-tooltip="{{ __('Overview') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="20" x2="18" y2="10"></line>
           <line x1="12" y1="20" x2="12" y2="4"></line>
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
-        <span>Overview</span>
+        <span>{{ __('Overview') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('live-monitoring') }}" class="nav-item {{ $activePage === 'live-monitoring' ? 'active' : '' }}" data-tooltip="Live Monitoring">
+      <a href="{{ route('live-monitoring') }}" class="nav-item {{ $activePage === 'live-monitoring' ? 'active' : '' }}" data-tooltip="{{ __('Live Monitoring') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
-        <span>Live Monitoring</span>
+        <span>{{ __('Live Monitoring') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('riwayat-pengukuran') }}" class="nav-item {{ $activePage === 'riwayat-pengukuran' ? 'active' : '' }}" data-tooltip="Riwayat Pengukuran">
+      <a href="{{ route('riwayat-pengukuran') }}" class="nav-item {{ $activePage === 'riwayat-pengukuran' ? 'active' : '' }}" data-tooltip="{{ __('Riwayat pengukuran') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
@@ -771,27 +839,27 @@
           <line x1="16" y1="17" x2="8" y2="17"></line>
           <polyline points="10 9 9 9 8 9"></polyline>
         </svg>
-        <span>Riwayat pengukuran</span>
+        <span>{{ __('Riwayat pengukuran') }}</span>
       </a>
     </li>
   </ul>
 
   <!-- 2. MENU ADMINISTRATOR (HANYA MUNCUL DI DASHBOARD ADMIN) -->
-  <div class="menu-category-title" style="margin-top: 14px;">Menu Administrator</div>
+  <div class="menu-category-title" style="margin-top: 14px;">{{ __('Menu Administrator') }}</div>
   <ul class="nav-list">
     <li>
-      <a href="{{ route('manajemen-pengguna') }}" class="nav-item {{ $activePage === 'manajemen-pengguna' ? 'active' : '' }}" data-tooltip="Manajemen Pengguna">
+      <a href="{{ route('manajemen-pengguna') }}" class="nav-item {{ $activePage === 'manajemen-pengguna' ? 'active' : '' }}" data-tooltip="{{ __('Manajemen Pengguna') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
           <circle cx="9" cy="7" r="4"></circle>
           <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
           <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
-        <span>Manajemen Pengguna</span>
+        <span>{{ __('Manajemen Pengguna') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('manajemen-esp') }}" class="nav-item {{ $activePage === 'manajemen-esp' ? 'active' : '' }}" data-tooltip="Perangkat ESP32">
+      <a href="{{ route('manajemen-esp') }}" class="nav-item {{ $activePage === 'manajemen-esp' ? 'active' : '' }}" data-tooltip="{{ __('Perangkat ESP32') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
           <rect x="9" y="9" width="6" height="6"></rect>
@@ -804,16 +872,16 @@
           <line x1="1" y1="9" x2="4" y2="9"></line>
           <line x1="1" y1="14" x2="4" y2="14"></line>
         </svg>
-        <span>Perangkat ESP32</span>
+        <span>{{ __('Perangkat ESP32') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('konfigurasi-telegram') }}" class="nav-item {{ $activePage === 'konfigurasi-telegram' ? 'active' : '' }}" data-tooltip="Konfigurasi Telegram">
+      <a href="{{ route('konfigurasi-telegram') }}" class="nav-item {{ $activePage === 'konfigurasi-telegram' ? 'active' : '' }}" data-tooltip="{{ __('Konfigurasi Telegram') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
           <path d="M19 2H5a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3v3.5a.5.5 0 0 0 .8.4L13 18h6a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm-11 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
           <circle cx="19.5" cy="4.5" r="2.5" fill="currentColor"/>
         </svg>
-        <span>Konfigurasi Telegram</span>
+        <span>{{ __('Konfigurasi Telegram') }}</span>
       </a>
     </li>
   </ul>
@@ -826,28 +894,28 @@
   </div>
 
   <!-- MENU PEMANTAUAN (USER) -->
-  <div class="menu-category-title">Menu pemantauan</div>
+  <div class="menu-category-title">{{ __('Menu pemantauan') }}</div>
   <ul class="nav-list">
     <li>
-      <a href="{{ route('dashboard') }}" class="nav-item {{ $activePage === 'dashboard' ? 'active' : '' }}" data-tooltip="Overview">
+      <a href="{{ route('dashboard') }}" class="nav-item {{ $activePage === 'dashboard' ? 'active' : '' }}" data-tooltip="{{ __('Overview') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="20" x2="18" y2="10"></line>
           <line x1="12" y1="20" x2="12" y2="4"></line>
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
-        <span>Overview</span>
+        <span>{{ __('Overview') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('live-monitoring') }}" class="nav-item {{ $activePage === 'live-monitoring' ? 'active' : '' }}" data-tooltip="Live Monitoring">
+      <a href="{{ route('live-monitoring') }}" class="nav-item {{ $activePage === 'live-monitoring' ? 'active' : '' }}" data-tooltip="{{ __('Live Monitoring') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
-        <span>Live Monitoring</span>
+        <span>{{ __('Live Monitoring') }}</span>
       </a>
     </li>
     <li>
-      <a href="{{ route('riwayat-pengukuran') }}" class="nav-item {{ $activePage === 'riwayat-pengukuran' ? 'active' : '' }}" data-tooltip="Riwayat Pengukuran">
+      <a href="{{ route('riwayat-pengukuran') }}" class="nav-item {{ $activePage === 'riwayat-pengukuran' ? 'active' : '' }}" data-tooltip="{{ __('Riwayat pengukuran') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
@@ -855,7 +923,7 @@
           <line x1="16" y1="17" x2="8" y2="17"></line>
           <polyline points="10 9 9 9 8 9"></polyline>
         </svg>
-        <span>Riwayat pengukuran</span>
+        <span>{{ __('Riwayat pengukuran') }}</span>
       </a>
     </li>
   </ul>
@@ -864,18 +932,23 @@
   
   </div>
 
-  <!-- SIDEBAR FOOTER (LOGOUT) -->
-    <!-- SIDEBAR FOOTER SELALU MUNCUL DI BAWAH (DETACHED FROM SCROLL) -->
-  <div class="sidebar-footer">
+  <!-- SIDEBAR FOOTER (LANGUAGE + LOGOUT) -->
+  <div class="sidebar-footer" style="flex-direction: column;">
+    <div class="sidebar-lang-wrap">
+      <div class="gs-lang-switcher" aria-label="{{ __('Pilih Bahasa') }}">
+        <a href="{{ route('locale.switch', 'id') }}" class="gs-lang-btn {{ $activeLocale === 'id' ? 'active' : '' }}">ID</a>
+        <a href="{{ route('locale.switch', 'en') }}" class="gs-lang-btn {{ $activeLocale === 'en' ? 'active' : '' }}">EN</a>
+      </div>
+    </div>
     <form id="sidebarLogoutForm" action="{{ route('logout') }}" method="POST" style="width: 100%; display: flex; justify-content: center; align-items: center; margin: 0;">
       @csrf
-      <button type="submit" class="logout-btn" title="Logout">
+      <button type="submit" class="logout-btn" title="{{ __('Keluar') }}">
         <svg class="menu-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
           <polyline points="16 17 21 12 16 7"></polyline>
           <line x1="21" y1="12" x2="9" y2="12"></line>
         </svg>
-        <span>Logout</span>
+        <span>{{ __('Logout') }}</span>
       </button>
     </form>
   </div>

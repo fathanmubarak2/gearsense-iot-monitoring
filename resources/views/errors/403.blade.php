@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>403 - Akses Ditolak | Gearsense Monitoring</title>
+  <title>{{ __('403 - Akses Ditolak | Gearsense Monitoring') }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700,800&display=swap" rel="stylesheet">
@@ -75,11 +75,11 @@
 </head>
 <body>
   <div class="card">
-    <div class="code">HTTP 403 &bull; AKSES DITOLAK</div>
-    <h1>Tidak Memiliki Izin Akses</h1>
-    <p>{{ $message ?? 'Halaman atau tindakan ini hanya dapat diakses oleh Administrator.' }}</p>
+    <div class="code">{{ __('HTTP 403 • AKSES DITOLAK') }}</div>
+    <h1>{{ __('Tidak Memiliki Izin Akses') }}</h1>
+    <p>{{ $message ?? __('Halaman atau tindakan ini hanya dapat diakses oleh Administrator.') }}</p>
     <div class="actions">
-      <a href="{{ route('dashboard') }}" class="btn-primary">Kembali ke Dashboard</a>
+      <a href="{{ route('dashboard') }}" class="btn-primary">{{ __('Kembali ke Dashboard') }}</a>
     </div>
   </div>
 </body>

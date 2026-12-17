@@ -526,3 +526,186 @@
     }
   }
 </style>
+
+<script>
+  window.GS_LOCALE = @json(app()->getLocale());
+  (function() {
+    const locale = window.GS_LOCALE || 'id';
+    const dict = {!! file_exists(resource_path('lang/' . app()->getLocale() . '.json')) ? file_get_contents(resource_path('lang/' . app()->getLocale() . '.json')) : '{}' !!};
+    const skipTags = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'NOSCRIPT']);
+
+    const lowerDict = {};
+    for (const [k, v] of Object.entries(dict)) {
+      lowerDict[k.toLowerCase()] = v;
+    }
+
+    function translateText(raw) {
+      if (!raw) return raw;
+      const trimmed = raw.trim();
+      if (!trimmed) return raw;
+      const normalized = trimmed.replace(/\s+/g, ' ');
+      if (Object.prototype.hasOwnProperty.call(dict, normalized)) {
+        return raw.replace(trimmed, dict[normalized]);
+      }
+      const lower = normalized.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(lowerDict, lower)) {
+        return raw.replace(trimmed, lowerDict[lower]);
+      }
+
+      let replaced = normalized;
+      if (locale === 'en') {
+        replaced = normalized
+          .replace(/^(\d+)j\s*:\s*(\d+)m\s*:\s*(\d+)d$/i, '$1h : $2m : $3s')
+          .replace(/^(\d+)\s+Unit$/i, '$1 Units')
+          .replace(/^(\d+)\s+Aktif$/i, '$1 Active')
+          .replace(/^1\s+Akun$/i, '1 Account')
+          .replace(/^(\d+)\s+Akun$/i, '$1 Accounts')
+          .replace(/^([\d.,]+%)\s+Aktif$/i, '$1 Active')
+          .replace(/^([\d.,]+)\s+Data$/i, '$1 Records')
+          .replace(/^([\d.,]+)\s+Data Normal$/i, '$1 Normal Records')
+          .replace(/^([\d.,]+)\s+Data Ditemukan$/i, '$1 Records Found')
+          .replace(/^([\d.,]+)\s+Telemetri\s*&\s*([\d.,]+)\s+Insiden\s+Ditemukan$/i, '$1 Telemetry & $2 Incidents Found')
+          .replace(/^([\d.,]+)\s+Kejadian$/i, '$1 Events')
+          .replace(/^([\d.,]+)\s+Sampel$/i, '$1 Samples')
+          .replace(/^([\d.,]+)\s+Terkikis\s*•\s*([\d.,]+)\s+Rusak$/i, '$1 Scoring • $2 Damaged')
+          .replace(/^●\s*Terkikis:/i, '● Scoring:')
+          .replace(/^●\s*Rusak:/i, '● Damaged:')
+          .replace(/^(\d+)\s+Insiden$/i, '$1 Incidents')
+          .replace(/^(\d+)\s+Pengguna$/i, '$1 Users')
+          .replace(/^Halaman\s+(\d+)\s+dari\s+(\d+)$/i, 'Page $1 of $2')
+          .replace(/^Halaman\s+(\d+)$/i, 'Page $1')
+          .replace(/^Heartbeat:\s*(\d+s)\s+lalu$/i, 'Heartbeat: $1 ago')
+          .replace(/^Menampilkan\s+(\d+)\s+perangkat$/i, 'Showing $1 devices')
+          .replace(/Real-Time\s*•\s*Baru Saja\s*WIB/i, 'Real-Time • Just Now WIB')
+          .replace(/Sistem Gearsense aktif\s*•\s*Transmisi beroperasi optimal tanpa insiden/i, 'Gearsense system active • Transmission operating optimally with no incidents')
+          .replace(/^([A-Za-z0-9_-]+)\s+Aktif$/i, '$1 Active')
+          .replace(/^✓\s*Ditangani oleh\s+(.+?)\s+pada\s+(.+)$/i, '✓ Handled by $1 on $2')
+          .replace(/Peringatan keausan \/ erosi permukaan roda gigi terdeteksi\.?\s*Lakukan pembersihan debris.*/i, 'Gear surface wear / erosion warning detected. Clean debris and re-lubricate...')
+          .replace(/Peringatan keausan roda gigi terdeteksi\.?\s*Lakukan pembersihan debris.*/i, 'Gear wear warning detected. Clean debris and re-lubricate...')
+          .replace(/Peringatan kerusakan parah roda gigi!?\s*Hentikan konveyor segera.*/i, 'Severe gear damage alert! Stop conveyor immediately...')
+          .replace(/^Pesan uji coba berhasil terkirim ke\s+(.+)!$/i, 'Test message successfully sent to $1!')
+          .replace(/^Mengirim pesan tes ke\s+(.+?)\.\.\.$/i, 'Sending test message to $1...')
+          .replace(/^Apakah Anda yakin ingin menghapus kontak "(.+)"\?$/i, 'Are you sure you want to delete contact "$1"?')
+          .replace(/^Kontak "(.+)" berhasil dihapus\.$/i, 'Contact "$1" deleted successfully.')
+          .replace(/^Penerima notifikasi\s+(.+?)\s+berhasil didaftarkan\.$/i, 'Notification recipient $1 registered successfully.')
+          .replace(/^Penerima notifikasi\s+(.+?)\s+berhasil dihapus dari sistem\.$/i, 'Notification recipient $1 deleted from system.')
+          .replace(/^Status penerima\s+(.+?)\s+berhasil\s+(.+)$/i, 'Recipient status for $1 successfully updated ($2)')
+          .replace(/^Gagal kirim ke\s+(.+?):\s*(.+)$/i, 'Failed to send to $1: $2')
+          .replace(/^Gagal menghubungi Telegram API(?:\s+Gateway)?:\s*(.+)$/i, 'Failed to contact Telegram API: $1')
+          .replace(/^Terlalu banyak percobaan login gagal\. Silakan coba lagi dalam (\d+) detik\.$/i, 'Too many failed login attempts. Please try again in $1 seconds.')
+          .replace(/^Akun\s+(.+?)\s+berstatus Nonaktif\. Hubungi Administrator\.$/i, 'Account $1 is Inactive. Contact Administrator.')
+          .replace(/^Node ESP32\s+(.+?)\s+berhasil ditambahkan.*$/i, 'ESP32 node $1 added successfully.')
+          .replace(/^Konfigurasi node\s+(.+?)\s+berhasil diperbarui.*$/i, 'Node $1 configuration updated successfully.')
+          .replace(/^Node ESP32\s+(.+?)\s+berhasil dihapus dari sistem\.?$/i, 'ESP32 node $1 removed from system.')
+          .replace(/^(\d+)\s+perangkat ESP32 berhasil dihapus.*$/i, '$1 ESP32 device(s) deleted successfully.')
+          .replace(/^Kata sandi untuk\s+(.+?)\s+berhasil diatur ulang di database\.$/i, 'Password for $1 has been reset successfully.')
+          .replace(/^Akun\s+(.+?)\s+berhasil dihapus dari sistem\.$/i, 'Account $1 has been deleted from the system.')
+          .replace(/^Kesalahan server:\s*(.+)$/i, 'Server error: $1')
+          .replace(/^Gagal menghubungi server:\s*(.+)$/i, 'Failed to connect to server: $1')
+          .replace(/^Sukses:\s*(.+)$/i, 'Success: $1')
+          .replace(/^Gagal:\s*(.+)$/i, 'Failed: $1')
+          .replace(/^Token tersimpan \((.+?)\)\s*—\s*isi hanya untuk mengganti$/i, 'Saved token ($1) — fill only to replace')
+          .replace(/^Contoh:\s*(.+)$/i, 'Example: $1')
+          .replace(/^Detail Rekaman Telemetri:\s*(.+)$/i, 'Telemetry Record Details: $1')
+          .replace(/^•\s*Waktu:\s*(.+)$/i, '• Time: $1')
+          .replace(/^•\s*Node Sensor:\s*(.+)$/i, '• Sensor Node: $1')
+          .replace(/^•\s*Hasil Diagnosis AI \(Random Forest\):\s*(.+)$/i, '• AI Diagnosis Result (Random Forest): $1')
+          .replace(/^•\s*Sumber Data:\s*Database Riil MySQL Gearsense$/i, '• Data Source: Gearsense MySQL Real Database')
+          .replace(/\bMei\b/g, 'May')
+          .replace(/\bAgu\b/g, 'Aug')
+          .replace(/\bOkt\b/g, 'Oct')
+          .replace(/\bDes\b/g, 'Dec');
+      } else {
+        replaced = normalized
+          .replace(/^(\d+)\s+OPEN$/i, '$1 TERBUKA')
+          .replace(/Real-Time\s*•/i, 'Waktu Nyata •')
+          .replace(/^Heartbeat:\s*(\d+s)\s+lalu$/i, 'Sinyal: $1 lalu')
+          .replace(/^Heartbeat:\s*Terputus$/i, 'Sinyal: Terputus');
+      }
+
+      if (replaced !== normalized) {
+        return raw.replace(trimmed, replaced);
+      }
+      return raw;
+    }
+
+    // Bungkus alert() dan confirm() agar dialog native browser ikut terjemah
+    const nativeAlert = window.alert.bind(window);
+    window.alert = function(msg) {
+      if (typeof msg === 'string') {
+        msg = msg.split('\n').map(translateText).join('\n');
+      }
+      return nativeAlert(msg);
+    };
+
+    const nativeConfirm = window.confirm.bind(window);
+    window.confirm = function(msg) {
+      if (typeof msg === 'string') {
+        msg = msg.split('\n').map(translateText).join('\n');
+      }
+      return nativeConfirm(msg);
+    };
+
+    function translateNode(root) {
+      if (!root) return;
+      if (root.nodeType === Node.TEXT_NODE) {
+        const parent = root.parentElement;
+        if (!parent || skipTags.has(parent.tagName) || parent.closest('[data-no-translate]')) return;
+        const nextVal = translateText(root.nodeValue);
+        if (nextVal !== root.nodeValue) root.nodeValue = nextVal;
+        return;
+      }
+      if (root.nodeType !== Node.ELEMENT_NODE) return;
+      if (skipTags.has(root.tagName) || root.hasAttribute('data-no-translate')) return;
+
+      if (root.hasAttribute('placeholder')) {
+        const ph = root.getAttribute('placeholder');
+        const nextPh = translateText(ph);
+        if (nextPh !== ph) root.setAttribute('placeholder', nextPh);
+      }
+      if (root.hasAttribute('title')) {
+        const tt = root.getAttribute('title');
+        const nextTt = translateText(tt);
+        if (nextTt !== tt) root.setAttribute('title', nextTt);
+      }
+      if (root.hasAttribute('data-label')) {
+        const dl = root.getAttribute('data-label');
+        const nextDl = translateText(dl);
+        if (nextDl !== dl) root.setAttribute('data-label', nextDl);
+      }
+      if (root.hasAttribute('data-tooltip')) {
+        const dt = root.getAttribute('data-tooltip');
+        const nextDt = translateText(dt);
+        if (nextDt !== dt) root.setAttribute('data-tooltip', nextDt);
+      }
+
+      for (let i = 0; i < root.childNodes.length; i++) {
+        translateNode(root.childNodes[i]);
+      }
+    }
+
+    function initTranslator() {
+      if (document.title) {
+        const nextTitle = translateText(document.title);
+        if (nextTitle !== document.title) document.title = nextTitle;
+      }
+      translateNode(document.body);
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === 'characterData') {
+            translateNode(m.target);
+          } else if (m.type === 'childList') {
+            m.addedNodes.forEach((n) => translateNode(n));
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTranslator);
+    } else {
+      initTranslator();
+    }
+  })();
+</script>

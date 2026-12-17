@@ -25,6 +25,13 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
+// Switch Language (ID / EN)
+Route::get('/locale/{lang}', function (string $lang) {
+    $locale = in_array($lang, ['id', 'en'], true) ? $lang : 'id';
+    session(['gearsense_locale' => $locale]);
+    return redirect()->back()->withCookie(cookie('gearsense_locale', $locale, 60 * 24 * 365));
+})->name('locale.switch');
+
 // Halaman Login
 Route::get('/login', function () {
     if (session()->has('gearsense_user_id') && session()->has('gearsense_role')) {

@@ -869,7 +869,7 @@
                 <input type="password" id="inputBotToken" class="form-input" style="padding-right: 42px; font-family: monospace;" 
                        value="" autocomplete="new-password"
                        placeholder="{{ $hasBotToken ? 'Token tersimpan (' . $maskedBotToken . ') — isi hanya untuk mengganti' : 'Contoh: 7129845120:AAHq_3uXk-...' }}">
-                <button type="button" onclick="toggleTokenView()" style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; color: #64748b;" title="Lihat/Sembunyikan input token baru">
+                <button type="button" onclick="toggleTokenView()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; color: #64748b;" title="Lihat/Sembunyikan input token baru">
                   <i data-lucide="eye" id="tokenViewIcon" style="width: 18px; height: 18px;"></i>
                 </button>
               </div>
@@ -990,24 +990,24 @@
           <div class="guide-box">
             <div class="guide-step-num">1</div>
             <div>
-              <h5>Buka &amp; Aktifkan @gearsensebot</h5>
-              <p>Buka aplikasi Telegram, cari username <strong>@gearsensebot</strong>, lalu tekan tombol <strong>Start</strong> (atau ketik <code>/start</code>). Langkah ini <strong>wajib</strong> agar bot diizinkan mengirim pesan ke akun Anda. Untuk notifikasi tim, undang <strong>@gearsensebot</strong> ke dalam grup Telegram.</p>
+              <h5>{{ __('Buka & Aktifkan @gearsensebot') }}</h5>
+              <p>{!! __('tg_guide_step1_html') !== 'tg_guide_step1_html' ? __('tg_guide_step1_html') : 'Buka aplikasi Telegram, cari username <strong>@gearsensebot</strong>, lalu tekan tombol <strong>Start</strong> (atau ketik <code>/start</code>). Langkah ini <strong>wajib</strong> agar bot diizinkan mengirim pesan ke akun Anda. Untuk notifikasi tim, undang <strong>@gearsensebot</strong> ke dalam grup Telegram.' !!}</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">2</div>
             <div>
-              <h5>Ambil Chat ID &amp; Tambah Kontak</h5>
-              <p>Cari <strong>@userinfobot</strong> di Telegram lalu tekan <strong>Start</strong> untuk mendapatkan <strong>Chat ID</strong> pribadi Anda (untuk grup, gunakan ID berawalan <code>-100</code> via <strong>@RawDataBot</strong>). Klik <strong>+ Tambah Kontak</strong> di atas, masukkan nama &amp; Chat ID, lalu simpan.</p>
+              <h5>{{ __('Ambil Chat ID & Tambah Kontak') }}</h5>
+              <p>{!! __('tg_guide_step2_html') !== 'tg_guide_step2_html' ? __('tg_guide_step2_html') : 'Cari <strong>@userinfobot</strong> di Telegram lalu tekan <strong>Start</strong> untuk mendapatkan <strong>Chat ID</strong> pribadi Anda (untuk grup, gunakan ID berawalan <code>-100</code> via <strong>@RawDataBot</strong>). Klik <strong>+ Tambah Kontak</strong> di atas, masukkan nama &amp; Chat ID, lalu simpan.' !!}</p>
             </div>
           </div>
 
           <div class="guide-box">
             <div class="guide-step-num">3</div>
             <div>
-              <h5>Aktifkan Notifikasi &amp; Uji Kirim</h5>
-              <p>Pastikan switch <strong>Notifikasi Aktif</strong> menyala dan pemicu (<strong>Scoring</strong> / <strong>Damaged</strong>) sudah dicentang. Klik tombol <strong>Tes</strong> pada kontak Anda (atau <strong>Uji Kirim Pesan</strong>). Jika pesan masuk dari <strong>@gearsensebot</strong>, sistem siap memantau otomatis.</p>
+              <h5>{{ __('Aktifkan Notifikasi & Uji Kirim') }}</h5>
+              <p>{!! __('tg_guide_step3_html') !== 'tg_guide_step3_html' ? __('tg_guide_step3_html') : 'Pastikan switch <strong>Notifikasi Aktif</strong> menyala dan pemicu (<strong>Scoring</strong> / <strong>Damaged</strong>) sudah dicentang. Klik tombol <strong>Tes</strong> pada kontak Anda (atau <strong>Uji Kirim Pesan</strong>). Jika pesan masuk dari <strong>@gearsensebot</strong>, sistem siap memantau otomatis.' !!}</p>
             </div>
           </div>
 

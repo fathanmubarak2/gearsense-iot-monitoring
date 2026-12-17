@@ -494,6 +494,48 @@
       font-weight: 700 !important;
     }
 
+    .login-lang-switcher {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 9997;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(18, 53, 40, 0.88);
+      border: 1px solid rgba(147, 229, 166, 0.30);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .login-lang-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .login-lang-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .login-lang-btn.active {
+      background: #93e5a6;
+      color: #123528;
+    }
+
+    #mobileLoginBackdrop,
+    .mobile-popup-close-btn {
+      display: none;
+    }
+
     /* RESPONSIVE MOBILE & TABLET LOGIN */
     @media (max-width: 960px) {
       html, body {
@@ -679,6 +721,70 @@
         font-size: 11px !important;
         color: #d7eadf !important;
       }
+
+      /* POPUP MODE SAAT FIELD USERNAME / PASSWORD DITEKAN DI MOBILE */
+      #mobileLoginBackdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 36, 27, 0.58);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        z-index: 9998;
+      }
+
+      body.mobile-login-popup-open {
+        overflow: hidden !important;
+      }
+
+      body.mobile-login-popup-open #mobileLoginBackdrop {
+        display: block;
+      }
+
+      body.mobile-login-popup-open .right-section {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 400px !important;
+        max-height: calc(100dvh - 24px) !important;
+        overflow-y: auto !important;
+        z-index: 9999 !important;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(147, 229, 166, 0.25) inset !important;
+        animation: mobilePopupIn 0.2s ease-out;
+      }
+
+      @keyframes mobilePopupIn {
+        from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); }
+        to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      }
+
+      .mobile-popup-close-btn {
+        display: none;
+      }
+
+      .login-lang-switcher {
+        top: max(12px, env(safe-area-inset-top, 12px));
+        right: 12px;
+      }
+
+      body.mobile-login-popup-open .mobile-popup-close-btn {
+        display: inline-flex !important;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2;
+      }
     }
 
     @supports (-webkit-touch-callout: none) {
@@ -692,6 +798,16 @@
 </head>
 <body>
 
+  @php
+    $activeLocale = app()->getLocale();
+  @endphp
+  <div class="login-lang-switcher" aria-label="{{ __('Pilih Bahasa') }}">
+    <a href="{{ route('locale.switch', 'id') }}" class="login-lang-btn {{ $activeLocale === 'id' ? 'active' : '' }}">ID</a>
+    <a href="{{ route('locale.switch', 'en') }}" class="login-lang-btn {{ $activeLocale === 'en' ? 'active' : '' }}">EN</a>
+  </div>
+
+  <div id="mobileLoginBackdrop" onclick="closeMobileLoginPopup()"></div>
+
   <div class="login-container">
     
     <!-- LEFT SIDE: LOGO & TAGLINE -->
@@ -699,7 +815,7 @@
       <div class="branding-box">
         <div class="brand-pill">
           <span class="brand-pill-dot"></span>
-          <span>Industrial IoT &bull; Edge Vibration Monitoring</span>
+          <span>{{ __('Industrial IoT • Edge Vibration Monitoring') }}</span>
         </div>
 
         <!-- Logo Bersih Gearsense Transparan -->
@@ -707,9 +823,9 @@
         
         <!-- Tagline 3 Baris -->
         <p class="brand-tagline">
-          Pantau kondisi mesin secara real-time,<br>
-          deteksi potensi kerusakan lebih awal,<br>
-          dan tingkatkan efisiensi operasional
+          {{ __('Pantau kondisi mesin secara real-time,') }}<br>
+          {{ __('deteksi potensi kerusakan lebih awal,') }}<br>
+          {{ __('dan tingkatkan efisiensi operasional') }}
         </p>
 
         <!-- 3 Highlight Cards -->
@@ -719,33 +835,36 @@
               <i data-lucide="cpu" style="width: 17px; height: 17px;"></i>
             </div>
             <div class="brand-highlight-title">ESP32 + ADXL345</div>
-            <div class="brand-highlight-desc">Akuisisi sinyal getaran 3-sumbu secara real-time.</div>
+            <div class="brand-highlight-desc">{{ __('Akuisisi sinyal getaran 3-sumbu secara real-time.') }}</div>
           </div>
           <div class="brand-highlight-card">
             <div class="brand-highlight-icon">
               <i data-lucide="activity" style="width: 17px; height: 17px;"></i>
             </div>
             <div class="brand-highlight-title">Random Forest AI</div>
-            <div class="brand-highlight-desc">Klasifikasi kondisi Normal, Scoring, hingga Damaged.</div>
+            <div class="brand-highlight-desc">{{ __('Klasifikasi kondisi Normal, Scoring, hingga Damaged.') }}</div>
           </div>
           <div class="brand-highlight-card">
             <div class="brand-highlight-icon">
               <i data-lucide="bell-ring" style="width: 17px; height: 17px;"></i>
             </div>
-            <div class="brand-highlight-title">Notifikasi Telegram</div>
-            <div class="brand-highlight-desc">Peringatan dini otomatis saat anomali terdeteksi.</div>
+            <div class="brand-highlight-title">{{ __('Notifikasi Telegram') }}</div>
+            <div class="brand-highlight-desc">{{ __('Peringatan dini otomatis saat anomali terdeteksi.') }}</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- RIGHT SIDE: TEAL LOGIN CARD -->
-    <section class="right-section">
+    <section class="right-section" id="loginCardSection" style="position: relative;">
+      <button type="button" class="mobile-popup-close-btn" onclick="closeMobileLoginPopup()" aria-label="{{ __('Tutup popup login') }}">
+        <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+      </button>
       <div class="login-form-wrapper">
         
         <!-- Title & Subtitle -->
-        <h1 class="login-title">Selamat datang di Gearsense</h1>
-        <p class="login-subtitle">Masuk ke akun anda</p>
+        <h1 class="login-title">{{ __('Selamat datang di Gearsense') }}</h1>
+        <p class="login-subtitle">{{ __('Masuk ke akun anda') }}</p>
 
         <!-- Form Login -->
         @if(session('error') || $errors->any())
@@ -764,14 +883,14 @@
               <i data-lucide="user" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="input-content">
-              <label for="usernameInput" class="input-label">Username</label>
+              <label for="usernameInput" class="input-label">{{ __('Username') }}</label>
               <div class="input-divider"></div>
               <input 
                 type="text" 
                 id="usernameInput" name="username" 
                 value="{{ old('username') }}"
                 class="input-field" 
-                placeholder="Masukan username anda" 
+                placeholder="{{ __('Masukan username anda') }}" 
                 required 
                 autocomplete="username"
               >
@@ -784,19 +903,19 @@
               <i data-lucide="lock" style="width: 24px; height: 24px;"></i>
             </div>
             <div class="input-content">
-              <label for="passwordInput" class="input-label">Password</label>
+              <label for="passwordInput" class="input-label">{{ __('Password') }}</label>
               <div class="input-divider"></div>
               <input 
                 type="password" 
                 id="passwordInput" name="password" 
                 class="input-field" 
-                placeholder="Masukan password anda" 
+                placeholder="{{ __('Masukan password anda') }}" 
                 required 
                 autocomplete="current-password"
               >
             </div>
             <!-- Toggle Eye Visibility -->
-            <button type="button" class="toggle-password-btn" id="togglePasswordBtn" title="Lihat Kata Sandi">
+            <button type="button" class="toggle-password-btn" id="togglePasswordBtn" title="{{ __('Lihat Kata Sandi') }}">
               <i data-lucide="eye" id="eyeIcon" style="width: 20px; height: 20px;"></i>
             </button>
           </div>
@@ -806,20 +925,20 @@
             <label class="remember-me-label">
               <input type="checkbox" id="rememberMe" class="remember-checkbox-input" checked>
               <span class="custom-checkbox-box"></span>
-              <span>Ingat saya</span>
+              <span>{{ __('Ingat saya') }}</span>
             </label>
-            <a href="#" class="forgot-password-link" onclick="handleForgotPassword(event)">Lupa password ?</a>
+            <a href="#" class="forgot-password-link" onclick="handleForgotPassword(event)">{{ __('Lupa password ?') }}</a>
           </div>
 
           <!-- SUBMIT BUTTON -->
           <button type="submit" class="submit-login-btn">
-            <span>Masuk</span>
+            <span>{{ __('Masuk') }}</span>
             <i data-lucide="arrow-right" class="arrow-icon"></i>
           </button>
 
           <!-- FOOTER NOTE -->
           <div class="admin-note-text">
-            Hubungi Admin jika lupa kata sandi
+            {{ __('Hubungi Admin jika lupa kata sandi') }}
           </div>
 
         </form>
@@ -859,7 +978,61 @@
     // Handle Lupa Password
     function handleForgotPassword(e) {
       e.preventDefault();
-      alert('Silakan hubungi administrator lab atau dosen pembimbing untuk melakukan reset kata sandi akun Gearsense.');
+      alert(@json(__('Silakan hubungi administrator lab atau dosen pembimbing untuk melakukan reset kata sandi akun Gearsense.')));
+    }
+
+    // Mobile Popup Login saat field username atau password ditekan
+    const mobileLoginMq = window.matchMedia('(max-width: 960px)');
+    const loginCardSection = document.getElementById('loginCardSection');
+    const usernameInputEl = document.getElementById('usernameInput');
+
+    function syncMobilePopupCenter() {
+      if (!document.body.classList.contains('mobile-login-popup-open') || !loginCardSection) return;
+      if (window.visualViewport) {
+        const vv = window.visualViewport;
+        const centerY = vv.offsetTop + (vv.height / 2);
+        loginCardSection.style.setProperty('top', centerY + 'px', 'important');
+        loginCardSection.style.setProperty('max-height', Math.max(260, vv.height - 20) + 'px', 'important');
+      }
+    }
+
+    function openMobileLoginPopup() {
+      if (!mobileLoginMq.matches) return;
+      document.body.classList.add('mobile-login-popup-open');
+      syncMobilePopupCenter();
+    }
+
+    function closeMobileLoginPopup() {
+      document.body.classList.remove('mobile-login-popup-open');
+      if (loginCardSection) {
+        loginCardSection.style.removeProperty('top');
+        loginCardSection.style.removeProperty('max-height');
+      }
+      if (document.activeElement && (document.activeElement === usernameInputEl || document.activeElement === passwordInput)) {
+        document.activeElement.blur();
+      }
+    }
+
+    if (usernameInputEl) {
+      usernameInputEl.addEventListener('focus', openMobileLoginPopup);
+    }
+    if (passwordInput) {
+      passwordInput.addEventListener('focus', openMobileLoginPopup);
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncMobilePopupCenter);
+      window.visualViewport.addEventListener('scroll', syncMobilePopupCenter);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMobileLoginPopup();
+    });
+
+    if (typeof mobileLoginMq.addEventListener === 'function') {
+      mobileLoginMq.addEventListener('change', function(e) {
+        if (!e.matches) closeMobileLoginPopup();
+      });
     }
   </script>
 </body>

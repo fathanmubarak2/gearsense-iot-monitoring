@@ -1461,7 +1461,7 @@
         labels: trend24hLabels,
         datasets: [
           {
-            label: 'P2P_z Terukur (m/s²)',
+            label: window.GS_LOCALE === 'en' ? 'Measured P2P_z (m/s²)' : 'P2P_z Terukur (m/s²)',
             data: trend24hP2p,
             borderColor: '#156347',
             backgroundColor: 'rgba(21, 99, 71, 0.08)',
@@ -1569,9 +1569,9 @@
     const distChart = new Chart(ctxDist, {
       type: 'bar',
       data: {
-        labels: ['Normal', 'Terkikis', 'Rusak'],
+        labels: window.GS_LOCALE === 'en' ? ['Normal', 'Scoring', 'Damaged'] : ['Normal', 'Terkikis', 'Rusak'],
         datasets: [{
-          label: 'Jumlah Data',
+          label: window.GS_LOCALE === 'en' ? 'Record Count' : 'Jumlah Data',
           data: [{{ $normalCount }}, {{ $scoringCount }}, {{ $damagedCount }}],
           backgroundColor: [
             'rgba(21, 99, 71, 0.88)',
