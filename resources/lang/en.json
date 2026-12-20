@@ -424,6 +424,12 @@
   "Bersihkan debris & pelumasan NLGI #2.": "Clean debris & re-lubricate with NLGI #2.",
   "Operasi Optimal:": "Optimal Operation:",
   "Tidak diperlukan tindakan korektif.": "No corrective action required.",
+  "BERJALAN": "RUNNING",
+  "BERHENTI": "STOPPED",
+  "SIAGA": "STANDBY",
+  "akun": "accounts",
+  "Silakan pilih periode rekaman telemetri getaran yang ingin diekspor:": "Please select the vibration telemetry recording period to export:",
+  "Silakan pilih jenis data kondisi roda gigi yang ingin diekspor:": "Please select the gear condition data type to export:",
   "Konfirmasi Hapus Akun": "Confirm Account Deletion",
   "Hapus Akun": "Delete Account"
 }
