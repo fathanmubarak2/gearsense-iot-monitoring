@@ -647,11 +647,13 @@
       width: 280px !important;
       height: 100dvh !important;
       max-height: 100dvh !important;
-      padding: 18px 0 !important;
+      padding: 16px 0 0 0 !important;
       z-index: 999999 !important;
       transform: translateX(-105%) !important;
       transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      overflow-y: auto !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
     }
 
     .sidebar.mobile-open {
@@ -660,12 +662,22 @@
     }
 
     /* Pastikan isi menu tampil penuh saat drawer mobile terbuka meski di desktop pernah di-collapse */
+    .sidebar .brand-logo-container,
     .sidebar.collapsed .brand-logo-container {
       width: 244px !important;
-      height: 60px !important;
+      height: 52px !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      padding-right: 44px !important;
+      margin: 0 auto 16px auto !important;
+      flex-shrink: 0 !important;
     }
+    .sidebar .logo-full-img,
     .sidebar.collapsed .logo-full-img {
       display: block !important;
+      max-width: 165px !important;
+      max-height: 40px !important;
+      margin: 0 !important;
     }
     .sidebar.collapsed .logo-icon-only {
       display: none !important;
@@ -700,10 +712,19 @@
       gap: 16px !important;
       text-align: left !important;
     }
+    .sidebar.collapsed .nav-item i,
+    .sidebar.collapsed .nav-item svg,
+    .sidebar.collapsed .nav-item .menu-icon-svg {
+      margin: 0 !important;
+    }
     .sidebar.collapsed .nav-item span {
       display: inline-block !important;
       visibility: visible !important;
       width: auto !important;
+      height: auto !important;
+    }
+    .sidebar.collapsed .sidebar-lang-wrap {
+      display: flex !important;
     }
     .sidebar.collapsed .logout-btn {
       width: 244px !important;
@@ -711,6 +732,8 @@
     }
     .sidebar.collapsed .logout-btn span {
       display: inline-block !important;
+      visibility: visible !important;
+      width: auto !important;
     }
 
     .gs-mobile-close-btn {
