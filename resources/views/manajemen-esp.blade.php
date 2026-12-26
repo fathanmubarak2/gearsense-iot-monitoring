@@ -649,7 +649,7 @@
       }
 
       #espTable .esp-row {
-        display: grid !important;
+        display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto !important;
         gap: 8px 10px !important;
         background: #ffffff !important;

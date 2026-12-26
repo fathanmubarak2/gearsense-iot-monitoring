@@ -426,6 +426,7 @@
   "Tidak diperlukan tindakan korektif.": "No corrective action required.",
   "BERJALAN": "RUNNING",
   "BERHENTI": "STOPPED",
+  "TERHENTI": "STOPPED",
   "SIAGA": "STANDBY",
   "akun": "accounts",
   "Silakan pilih periode rekaman telemetri getaran yang ingin diekspor:": "Please select the vibration telemetry recording period to export:",
