@@ -10,7 +10,6 @@
   "Konfigurasi Telegram": "Telegram Configuration",
   "Keluar": "Logout",
   "Logout": "Logout",
-
   "Industrial IoT • Edge Vibration Monitoring": "Industrial IoT • Edge Vibration Monitoring",
   "Pantau kondisi mesin secara real-time,": "Monitor machine conditions in real-time,",
   "deteksi potensi kerusakan lebih awal,": "detect potential damage earlier,",
@@ -32,13 +31,11 @@
   "Masuk": "Sign In",
   "Hubungi Admin jika lupa kata sandi": "Contact Admin if you forgot your password",
   "Silakan hubungi administrator lab atau dosen pembimbing untuk melakukan reset kata sandi akun Gearsense.": "Please contact the lab administrator or supervisor to reset your Gearsense account password.",
-
   "Operator:": "Operator:",
   "Role:": "Role:",
   "User": "User",
   "Admin": "Admin",
   "Semua Node": "All Nodes",
-
   "KONDISI RODA GIGI SAAT INI :": "CURRENT GEAR CONDITION :",
   "Tingkat Keyakinan :": "Confidence Level :",
   "Terakhir Diperbarui :": "Last Updated :",
@@ -101,7 +98,6 @@
   "Kondisi transmisi gear beroperasi optimal. Tidak diperlukan tindakan perbaikan saat ini.": "Gear transmission is operating optimally. No corrective action required.",
   "Peringatan keausan roda gigi terdeteksi. Lakukan pembersihan debris dan pelumasan ulang NLGI #2.": "Gear wear warning detected. Clean debris and re-lubricate with NLGI #2.",
   "Peringatan kerusakan parah roda gigi! Hentikan konveyor segera dan ganti modul gigi.": "Severe gear damage alert! Stop the conveyor immediately and replace the gear module.",
-
   "MEMERIKSA KONEKSI SENSOR ESP32...": "CHECKING ESP32 SENSOR CONNECTION...",
   "Jeda Live Stream": "Pause Live Stream",
   "Lanjutkan Live Stream": "Resume Live Stream",
@@ -144,7 +140,6 @@
   "Retak atau patah gigi. Segera hentikan konveyor!": "Cracked or broken teeth. Stop conveyor immediately!",
   "Kritis": "Critical",
   "Stop & ganti gear": "Stop & replace gear",
-
   "LOG TELEMETRI": "TELEMETRY LOG",
   "Live Auto-Sync": "Live Auto-Sync",
   "Ekspor CSV": "Export CSV",
@@ -209,6 +204,7 @@
   "Hanya rekaman kegagalan kritis / retak atau patah dedendum gigi": "Only critical failure / gear tooth crack or fracture records",
   "Kembali": "Back",
   "Unduh Excel (.xlsx)": "Download Excel (.xlsx)",
+  "Unduh CSV (.csv)": "Download CSV (.csv)",
   "Hapus Data Telemetri & Log AI": "Delete Telemetry Data & AI Logs",
   "Hapus data berdasarkan rentang waktu kalender & kondisi": "Delete data by calendar date range & condition",
   "Hapus Semua Tanggal": "Delete All Dates",
@@ -221,7 +217,6 @@
   "Perhatian:": "Warning:",
   "Tindakan ini permanen. Seluruh data telemetri dan riwayat keputusan diagnosis AI pada rentang tanggal dan kondisi terpilih akan dihapus permanen dari database.": "This action is permanent. All telemetry data and AI diagnosis history for the selected date range and condition will be permanently deleted from the database.",
   "Hapus Data Terpilih": "Delete Selected Data",
-
   "Perangkat ESP32 - Gearsense Monitoring": "ESP32 Devices - Gearsense Monitoring",
   "PANEL TAMBAH, KURANGI & KELOLA NODE PERANGKAT ESP32": "ADD, REMOVE & MANAGE ESP32 DEVICE NODES PANEL",
   "Mendukung Multi-Node ESP32 + ADXL345": "Supports Multi-Node ESP32 + ADXL345",
@@ -273,7 +268,6 @@
   "Hapus sekalian seluruh riwayat telemetri & log insiden milik seluruh node yang dipilih": "Also delete all telemetry history & incident logs belonging to all selected nodes",
   "Konfigurasi Kode Arduino untuk": "Arduino Code Configuration for",
   "Tutup": "Close",
-
   "PENGATURAN NOTIFIKASI TELEGRAM": "TELEGRAM NOTIFICATION SETTINGS",
   "Status Sistem Peringatan Dini Telegram": "Telegram Early Warning System Status",
   "Saat aktif, sistem otomatis mengirim notifikasi ke ponsel Anda jika sensor mendeteksi roda gigi abnormal/rusak.": "When active, the system automatically sends notifications to your phone if the sensor detects abnormal/damaged gears.",
@@ -308,7 +302,6 @@
   "tg_guide_step1_html": "Open Telegram, search for <strong>@gearsensebot</strong>, then press <strong>Start</strong> (or type <code>/start</code>). This step is <strong>required</strong> so the bot is allowed to message your account. For team alerts, invite <strong>@gearsensebot</strong> to your Telegram group.",
   "tg_guide_step2_html": "Search for <strong>@userinfobot</strong> on Telegram and press <strong>Start</strong> to get your personal <strong>Chat ID</strong> (for groups, use the <code>-100</code> prefixed ID via <strong>@RawDataBot</strong>). Click <strong>+ Add Contact</strong> above, enter the name &amp; Chat ID, then save.",
   "tg_guide_step3_html": "Make sure the <strong>Notifications Active</strong> switch is on and triggers (<strong>Scoring</strong> / <strong>Damaged</strong>) are checked. Click <strong>Test</strong> on your contact (or <strong>Test Send Message</strong>). If a message arrives from <strong>@gearsensebot</strong>, the system is ready.",
-
   "Manajemen Pengguna - Gearsense Monitoring": "User Management - Gearsense Monitoring",
   "MANAJEMEN PENGGUNA & HAK AKSES": "USER & ACCESS MANAGEMENT",
   "RINGKASAN AKUN PENGGUNA": "USER ACCOUNT SUMMARY",

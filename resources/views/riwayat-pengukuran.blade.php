@@ -1237,9 +1237,13 @@
             <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
             <span>Kembali</span>
           </button>
-          <div style="display: flex; gap: 10px;">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
             <button type="button" class="btn-action" onclick="closeExportModal()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
-            <button type="button" onclick="executeExportCsv()" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
+            <button type="button" onclick="executeExportCsv('csv')" style="background: #ffffff; color: #156347; border: 1.5px solid #156347; border-radius: 10px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+              <span>Unduh CSV (.csv)</span>
+            </button>
+            <button type="button" onclick="executeExportCsv('xlsx')" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
               <span>Unduh Excel (.xlsx)</span>
             </button>
@@ -1970,14 +1974,14 @@
       window.location.href = url.toString();
     }
 
-    function executeExportCsv() {
+    function executeExportCsv(format = 'xlsx') {
       closeExportModal();
       const nodeParam = (selectedHistoryNode && selectedHistoryNode !== 'ALL')
         ? `&node_code=${encodeURIComponent(selectedHistoryNode)}`
         : '';
-      window.location.href = `/riwayat-pengukuran/export-csv?range=${selectedExportRange}&condition=${selectedExportCondition}${nodeParam}`;
+      window.location.href = `/riwayat-pengukuran/export-csv?range=${selectedExportRange}&condition=${selectedExportCondition}&format=${encodeURIComponent(format)}${nodeParam}`;
     }
-
+    
     /**
      * =========================================================================
      * MODAL & LOGIKA PENGHAPUSAN DATA RENTANG WAKTU (KALENDER)

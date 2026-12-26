@@ -666,6 +666,7 @@ class TelemetryController extends Controller
         $range = $request->query('range', 'all');
         $condition = strtolower($request->query('condition', 'all'));
         $nodeCode = trim((string) $request->query('node_code', 'ALL'));
+        $format = strtolower($request->query('format', 'xlsx'));
         $filterByNode = ($nodeCode !== '' && strtoupper($nodeCode) !== 'ALL');
 
         $query = VibrationTelemetry::orderBy('id', 'desc');
@@ -698,6 +699,36 @@ class TelemetryController extends Controller
             'ID', 'Node Code', 'Timestamp (WIB)', 'Condition', 'WL_z (m/s^2)', 'P2P_z (m/s^2)',
             'WL_y (m/s^2)', 'RF Score (%)', 'Confidence (%)', 'Sampling Rate (Hz)'
         ];
+        
+        if ($format === 'csv') {
+          $csvFileName = 'gearsense_telemetri_' . $range . $nodeSuffix . $condSuffix . '_' . date('Ymd_His') . '.csv';
+
+        return response()->streamDownload(function () use ($columns, $records) {
+        $handle = fopen('php://output', 'w');
+        // Tambahkan UTF-8 BOM agar karakter rapi saat dibuka di Microsoft Excel
+        fwrite($handle, "\xEF\xBB\xBF");
+        fputcsv($handle, $columns);
+
+        foreach ($records as $row) {
+            $r = $this->formatExportRow($row);
+            fputcsv($handle, [
+                $r['id'],
+                $r['node_code'],
+                $r['timestamp_wib'],
+                $r['condition'],
+                $r['wl_z'],
+                $r['p2p_z'],
+                $r['wl_y'],
+                $r['rf_score'],
+                $r['confidence'],
+                $r['sampling_rate'],
+            ]);
+                }
+                fclose($handle);
+            },  $csvFileName, [
+                'Content-Type' => 'text/csv; charset=UTF-8',
+            ]);
+        }
 
         $xlsxRows = $records->map(function (VibrationTelemetry $row) {
             $r = $this->formatExportRow($row);
