@@ -424,6 +424,10 @@
   "akun": "accounts",
   "Silakan pilih periode rekaman telemetri getaran yang ingin diekspor:": "Please select the vibration telemetry recording period to export:",
   "Silakan pilih jenis data kondisi roda gigi yang ingin diekspor:": "Please select the gear condition data type to export:",
+  "Ekspor Data": "Export Data",
+  "Ekspor Data: Pilih Rentang Waktu (1/2)": "Export Data: Select Time Range (1/2)",
+  "Ekspor Data: Pilih Jenis Data (2/2)": "Export Data: Select Data Type (2/2)",
+  "Unduh CSV (.csv)": "Download CSV (.csv)",
   "Konfirmasi Hapus Akun": "Confirm Account Deletion",
   "Hapus Akun": "Delete Account"
 }

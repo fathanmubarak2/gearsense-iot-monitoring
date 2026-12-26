@@ -799,6 +799,25 @@
         align-items: flex-start !important;
         gap: 3px !important;
       }
+
+      .export-step2-footer {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        padding: 14px 16px !important;
+      }
+
+      .export-step2-actions {
+        display: contents !important;
+      }
+
+      .export-step2-footer .export-step2-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 9px 10px !important;
+        font-size: 12px !important;
+        min-height: 38px !important;
+      }
     }
     </style>
 </head>
@@ -868,7 +887,7 @@
 
             <button type="button" class="history-export-btn" onclick="openExportModal()" style="background: #156347; color: #ffffff; border: none; border-radius: 12px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
               <i data-lucide="download" style="width: 16px; height: 16px;"></i>
-              <span>Ekspor Excel (.xlsx)</span>
+              <span>Ekspor Data</span>
             </button>
           </div>
         </div>
@@ -1114,7 +1133,7 @@
           <div style="width: 36px; height: 36px; border-radius: 10px; background: #d7eadf; display: flex; align-items: center; justify-content: center;">
             <i data-lucide="file-spreadsheet" style="width: 20px; height: 20px; color: #156347;"></i>
           </div>
-          <span id="exportModalTitle">Ekspor Excel: Pilih Rentang Waktu (1/2)</span>
+          <span id="exportModalTitle">Ekspor Data: Pilih Rentang Waktu (1/2)</span>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeExportModal()" style="background: transparent; border: none; color: #94a3b8; cursor: pointer; padding: 4px; border-radius: 8px;">
           <i data-lucide="x" style="width: 20px; height: 20px;"></i>
@@ -1232,19 +1251,19 @@
           </div>
         </div>
 
-        <div class="modal-footer" style="padding: 16px 24px; border-top: 1px solid #f1f5f9; background: #f8fafc; display: flex; justify-content: space-between; align-items: center;">
-          <button type="button" class="btn-action" onclick="goToExportStep1()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <div class="modal-footer export-step2-footer" style="padding: 14px 20px; border-top: 1px solid #f1f5f9; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action export-step2-btn" onclick="goToExportStep1()" style="padding: 8px 13px; font-size: 12.5px; border-radius: 9px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; height: 36px;">
+            <i data-lucide="arrow-left" style="width: 15px; height: 15px; flex-shrink: 0;"></i>
             <span>Kembali</span>
           </button>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
-            <button type="button" class="btn-action" onclick="closeExportModal()" style="padding: 9px 18px; font-size: 13.5px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
-            <button type="button" onclick="executeExportCsv('csv')" style="background: #ffffff; color: #156347; border: 1.5px solid #156347; border-radius: 10px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-              <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+          <div class="export-step2-actions" style="display: flex; gap: 8px; flex-wrap: nowrap; justify-content: flex-end;">
+            <button type="button" class="btn-action export-step2-btn" onclick="closeExportModal()" style="padding: 8px 13px; font-size: 12.5px; border-radius: 9px; background: #ffffff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; height: 36px;">Batal</button>
+            <button type="button" class="export-step2-btn" onclick="executeExportCsv('csv')" style="background: #ffffff; color: #156347; border: 1.5px solid #156347; border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; height: 36px;">
+              <i data-lucide="file-text" style="width: 15px; height: 15px; flex-shrink: 0;"></i>
               <span>Unduh CSV (.csv)</span>
             </button>
-            <button type="button" onclick="executeExportCsv('xlsx')" style="background: #156347; color: #ffffff; border: none; border-radius: 10px; padding: 9px 22px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25);">
-              <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+            <button type="button" class="export-step2-btn" onclick="executeExportCsv('xlsx')" style="background: #156347; color: #ffffff; border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(21, 99, 71, 0.25); white-space: nowrap; height: 36px;">
+              <i data-lucide="download" style="width: 15px; height: 15px; flex-shrink: 0;"></i>
               <span>Unduh Excel (.xlsx)</span>
             </button>
           </div>
@@ -1858,7 +1877,7 @@
       const title = document.getElementById('exportModalTitle');
       if (step1) step1.style.display = 'block';
       if (step2) step2.style.display = 'none';
-      if (title) title.innerText = 'Ekspor Excel: Pilih Rentang Waktu (1/2)';
+      if (title) title.innerText = 'Ekspor Data: Pilih Rentang Waktu (1/2)';
     }
 
     function goToExportStep2() {
@@ -1869,7 +1888,7 @@
 
       if (step1) step1.style.display = 'none';
       if (step2) step2.style.display = 'block';
-      if (title) title.innerText = 'Ekspor Excel: Pilih Jenis Data (2/2)';
+      if (title) title.innerText = 'Ekspor Data: Pilih Jenis Data (2/2)';
       if (summaryText) summaryText.innerText = rangeDisplayNames[selectedExportRange] || 'Hari Ini';
 
       if (window.lucide && typeof lucide.createIcons === 'function') {
